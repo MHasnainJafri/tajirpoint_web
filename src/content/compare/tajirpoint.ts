@@ -15,8 +15,8 @@ export const TP = {
     href: "/pricing",
   },
   offlineRetail: {
-    mark: "partial",
-    text: "Shop counter keeps selling offline and syncs later. Offline for restaurant tables and the kitchen screen is not released yet.",
+    mark: "yes",
+    text: "Counter and restaurant tills keep selling offline on the desktop app, kitchen screens work over the shop Wi-Fi, and sales sync later.",
     href: "/features/offline",
   },
   offlineShop: {

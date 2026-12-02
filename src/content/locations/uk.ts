@@ -58,7 +58,7 @@ const page: LocationPage = {
     {
       label: "Internet drops",
       value:
-        "The counter keeps selling offline and syncs when the connection is back. Offline for tables and the kitchen screen is not released yet.",
+        "The desktop app keeps every till taking orders offline, kitchen screens keep working over the shop Wi-Fi, and sales sync when the connection is back.",
     },
   ],
   tax: {

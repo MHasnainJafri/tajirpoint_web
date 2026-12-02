@@ -537,7 +537,7 @@ const restaurants: Business = {
   faqs: [
     {
       q: "Does the restaurant POS work without internet?",
-      a: "The retail counter keeps selling offline today. Full offline mode for restaurant tables and the kitchen display is being finished and is not released yet, so plan on a stable connection for table service for now.",
+      a: "Yes, on the desktop app for Windows and Mac: every till keeps taking table, takeaway and delivery orders with no internet, kitchen screens keep working over the shop Wi-Fi, and sales sync when the connection is back. Online orders need the internet to arrive.",
     },
     {
       q: "Do I need special hardware for the kitchen display?",
@@ -701,7 +701,7 @@ const cafesBakeries: Business = {
     },
     {
       q: "Does it work offline?",
-      a: "Retail-style counter sales keep working offline and sync when the connection returns. Offline mode for table service and kitchen screens is coming soon.",
+      a: "Yes. On the desktop app every counter keeps selling with no internet, kitchen screens keep working over the shop Wi-Fi, and sales sync when the connection returns.",
     },
   ],
   cta: {

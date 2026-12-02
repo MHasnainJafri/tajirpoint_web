@@ -20,6 +20,8 @@ import {
 } from "@/content/locations";
 import { BRAND_NAME } from "@/lib/config/brand";
 import { RelatedGuides } from "@/components/marketing/guides/RelatedGuides";
+import { industriesFor, industryPath } from "@/content/industries";
+import { isPageShown } from "@/lib/config/pages";
 
 const TONE: Record<SupportTone, { bg: string; fg: string; dot: string }> = {
   ready: { bg: "#E4FAEF", fg: "#05603A", dot: "#00A862" },
@@ -27,7 +29,7 @@ const TONE: Record<SupportTone, { bg: string; fg: string; dot: string }> = {
   no: { bg: "#F2F3F5", fg: "#4B5058", dot: "#8A8F98" },
 };
 
-function ToneBadge({ tone, label }: { tone: SupportTone; label: string }) {
+export function ToneBadge({ tone, label }: { tone: SupportTone; label: string }) {
   const s = TONE[tone];
   return (
     <span
@@ -85,6 +87,11 @@ export function LocationView({
   const parent = ancestors.at(-1);
   const country = ancestors.find((a) => a.kind === "country");
   const track = `location_${page.slug.replace(/-/g, "_")}`;
+  // Country pages for one kind of business (/pos/pakistan/restaurants…), linked
+  // from the country page and every province and city page under it.
+  const industries = industriesFor(country?.slug ?? page.slug).filter((p) =>
+    isPageShown(industryPath(p))
+  );
   const waText = `Hi, I'd like to know how ${BRAND_NAME} works for my business in ${page.kind === "city" ? page.name : page.slug === "uk" ? "the UK" : page.name}.`;
 
   const crumbs = [
@@ -331,6 +338,28 @@ export function LocationView({
               );
             })}
           </ul>
+          {industries.length > 0 && (
+            <nav aria-labelledby="industries-title" className="mt-8">
+              <h3
+                id="industries-title"
+                className="text-[15px] font-semibold text-[var(--color-muted)]"
+              >
+                In depth for {country?.name ?? page.name}
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {industries.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={industryPath(p)}
+                      className="inline-block rounded-full border border-[var(--color-line-2)] bg-white px-[14px] py-[8px] text-[13.5px] font-semibold text-[var(--color-ink-3)] transition-colors hover:border-[var(--color-mint-line)] hover:text-[var(--color-ink)]"
+                    >
+                      {p.seo.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </section>
 
         {/* ── Local notes ──────────────────────────────────────── */}

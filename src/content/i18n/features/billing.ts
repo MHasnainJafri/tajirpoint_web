@@ -69,7 +69,7 @@ export const BILLING_COPY: Localized<FeaturePageCopy> = {
       {
         question: "Does billing work without internet?",
         answer:
-          "Yes at the shop counter: it keeps billing offline and syncs the sales when the connection is back, with no duplicates. Offline for restaurant tables and the kitchen screen is not released yet.",
+          "Yes: the counter keeps billing offline and syncs the sales when the connection is back, with no duplicates. In a restaurant, the desktop app keeps every till taking orders offline and kitchen screens working over the shop Wi-Fi.",
       },
       {
         question: "Which printers can I use?",

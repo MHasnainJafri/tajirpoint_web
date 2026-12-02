@@ -458,7 +458,7 @@ export const cashRegister: Comparison = {
     {
       question: "What happens if the internet goes down?",
       answer:
-        "The shop counter keeps selling offline and syncs when the connection returns. Offline mode for restaurant tables and the kitchen screen is not released yet.",
+        "The counter keeps selling offline and syncs when the connection returns. In a restaurant, the desktop app keeps every till taking orders offline and kitchen screens working over the shop Wi-Fi.",
     },
   ],
   sources: [],

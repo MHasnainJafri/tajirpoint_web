@@ -15,8 +15,8 @@ import { BRAND_NAME } from "@/lib/config/brand";
 // - Foodics: its site lists KSA, UAE, Egypt, Kuwait, Jordan, Oman, Qatar; no
 //   Pakistan. So it is a note, not a row.
 // TajirPoint side: plans API (api.tajirpoint.com/api/v1/public/plans/, USD,
-// 16 Nov 2026), src/content/compare/tajirpoint.ts (offline for tables and the
-// kitchen screen not released; FBR coming soon; PRA/SRB/KPRA not built; iOS
+// 16 Nov 2026), src/content/compare/tajirpoint.ts (offline tills and kitchen
+// screens over shop Wi-Fi on the desktop app since 8 Nov; FBR coming soon; PRA/SRB/KPRA not built; iOS
 // coming soon) and src/lib/marketing/businesses.ts (pharmacy batches/FEFO,
 // clothing variants, grocery carton/kg/piece, van sales).
 const guide: Guide = {
@@ -246,7 +246,7 @@ const guide: Guide = {
             ],
             [
               BRAND_NAME,
-              "Shop counter yes; tables and kitchen screen offline not released yet",
+              "Yes: counter and restaurant tills on the desktop app; kitchen screens over shop Wi-Fi",
               "Yes, app and receipts",
               "FBR coming soon; PRA, SRB and KPRA not built",
               "Yes: running balances, limits, aging, reminders",
@@ -517,7 +517,6 @@ const guide: Guide = {
           items: [
             "**FBR integration is coming soon.** It is not open to shops yet. If you must be integrated today, choose a system that already is.",
             "PRA, SRB and KPRA links are not built.",
-            "The shop counter keeps selling offline, but offline mode for restaurant tables and the kitchen screen is not released yet.",
             "The iOS app is coming soon. Android, Windows and the browser work today.",
           ],
         },

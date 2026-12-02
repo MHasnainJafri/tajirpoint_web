@@ -192,7 +192,7 @@ export const loyverse: Comparison = {
     },
     {
       question: "Which one works offline?",
-      answer: `Both keep selling at the counter offline and sync later. ${BRAND_NAME}'s offline mode for restaurant tables and the kitchen screen is not released yet.`,
+      answer: `Both keep selling at the counter offline and sync later. ${BRAND_NAME}'s desktop app also keeps restaurant tills taking orders offline, with kitchen screens working over the shop Wi-Fi.`,
     },
   ],
   sources: [
@@ -585,7 +585,6 @@ export const cornPos: Comparison = {
   ],
   otherStrengths: [
     `Tax links today: its site lists FBR, SRB, PRA and KPRA integration. ${BRAND_NAME}'s FBR connector is coming soon and provincial links are not built.`,
-    `Full offline mode, with data on a local server and its live server. ${BRAND_NAME}'s offline mode for restaurant tables and the kitchen screen is not released yet.`,
     `Apps for iPad and iOS as well as Android. ${BRAND_NAME}'s iOS app is coming soon.`,
     `A branded customer ordering app for iOS and Android. ${BRAND_NAME}'s branded customer app is coming soon.`,
     "Built for restaurants, with plans from new restaurants up to multi-location chains and franchises.",
@@ -687,12 +686,11 @@ export const cornPos: Comparison = {
     {
       question: `Does ${BRAND_NAME} work offline in a restaurant?`,
       answer:
-        "The counter keeps selling offline today. Full offline mode for restaurant tables and the kitchen display is being finished and is not released yet, so plan on a stable connection for table service for now.",
+        "Yes, on the desktop app for Windows and Mac: every till keeps taking table, takeaway and delivery orders with no internet, kitchen screens keep working over the shop Wi-Fi, and sales sync when the connection is back. Online orders need the internet to arrive.",
     },
     {
       question: `Can I try ${BRAND_NAME} before paying?`,
-      answer:
-        "Yes, and you can book a free demo with your own menu first.",
+      answer: "Yes, and you can book a free demo with your own menu first.",
     },
   ],
   sources: [

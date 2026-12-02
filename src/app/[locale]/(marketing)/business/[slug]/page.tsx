@@ -20,6 +20,8 @@ import { DESKTOP, DOWNLOADS_PATH } from "@/lib/marketing/downloads";
 import { buildMetadata, canonicalUrl } from "@/lib/seo/metadata";
 import { breadcrumbSchema, faqSchema, verticalSoftwareSchema } from "@/lib/seo/schemas";
 import { RelatedGuides } from "@/components/marketing/guides/RelatedGuides";
+import { INDUSTRY_PAGES, industryPath } from "@/content/industries";
+import { CUSTOMER_STORIES, storyPath } from "@/content/customers";
 
 /** Only the catalog's slugs exist; anything else is a 404, not a render. */
 export const dynamicParams = false;
@@ -288,6 +290,47 @@ export default async function BusinessPage({ params }: { params: Params }) {
             ))}
           </div>
         </section>
+
+        {/* ── Pakistan pages and customer stories for this business ── */}
+        {(() => {
+          const local = INDUSTRY_PAGES.filter(
+            (p) => p.business === b.slug && isPageShown(industryPath(p))
+          );
+          const stories = CUSTOMER_STORIES.filter(
+            (s) =>
+              local.some((p) => industryPath(p) === s.businessPath) &&
+              isPageShown(storyPath(s.slug))
+          );
+          if (local.length === 0) return null;
+          return (
+            <nav
+              aria-label="In Pakistan"
+              lang={locale === "en" ? undefined : "en"}
+              dir={locale === "en" ? undefined : "ltr"}
+              className="mx-auto mt-[clamp(48px,7vw,80px)] max-w-[860px] text-center"
+            >
+              <h2 className="text-[15px] font-semibold text-[var(--color-muted)]">In Pakistan</h2>
+              <ul className="mt-4 flex flex-wrap justify-center gap-2">
+                {[
+                  ...local.map((p) => ({ href: industryPath(p), label: p.seo.title })),
+                  ...stories.map((s) => ({
+                    href: storyPath(s.slug),
+                    label: `Customer story: ${s.name}, ${s.city}`,
+                  })),
+                ].map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="inline-block rounded-full border border-[var(--color-line-2)] bg-white px-[14px] py-[8px] text-[13.5px] font-semibold text-[var(--color-ink-3)] transition-colors hover:border-[var(--color-mint-line)] hover:text-[var(--color-ink)]"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          );
+        })()}
       </div>
 
       <RelatedGuides path={`/business/${slug}`} locale={locale} />

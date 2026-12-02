@@ -18,6 +18,8 @@
 import { BUSINESSES } from "@/lib/marketing/businesses";
 import { COMPARE_HUB, COMPARISONS } from "@/content/compare";
 import { LOCATIONS, LOCATIONS_HUB, locationPath } from "@/content/locations";
+import { INDUSTRY_PAGES, industryPath } from "@/content/industries";
+import { CUSTOMER_STORIES, storyPath } from "@/content/customers";
 import { GUIDE_CARD_BY_PATH, GUIDE_OG_CARDS } from "@/content/guides/og";
 import { TOOL_CARD_BY_PATH, TOOL_OG_CARDS } from "@/content/tools/og";
 import { BRAND_NAME } from "@/lib/config/brand";
@@ -178,6 +180,10 @@ export const OG_CARDS: Record<string, OgCard> = {
   ...Object.fromEntries(COMPARISONS.map((c) => [`compare-${c.slug}`, c.og satisfies OgCard])),
   pos: { ...LOCATIONS_HUB.og, pills: [...LOCATIONS_HUB.og.pills] },
   ...Object.fromEntries(LOCATIONS.map((l) => [`pos-${l.slug}`, l.og satisfies OgCard])),
+  ...Object.fromEntries(
+    INDUSTRY_PAGES.map((p) => [`pos-${p.place}-${p.slug}`, p.og satisfies OgCard])
+  ),
+  ...Object.fromEntries(CUSTOMER_STORIES.map((s) => [`customer-${s.slug}`, s.og satisfies OgCard])),
   ...GUIDE_OG_CARDS,
   ...TOOL_OG_CARDS,
 };
@@ -277,6 +283,8 @@ const CARD_BY_PATH: Record<string, string> = {
   ...Object.fromEntries(COMPARISONS.map((c) => [`/compare/${c.slug}`, `compare-${c.slug}`])),
   [LOCATIONS_HUB.path]: "pos",
   ...Object.fromEntries(LOCATIONS.map((l) => [locationPath(l.slug), `pos-${l.slug}`])),
+  ...Object.fromEntries(INDUSTRY_PAGES.map((p) => [industryPath(p), `pos-${p.place}-${p.slug}`])),
+  ...Object.fromEntries(CUSTOMER_STORIES.map((s) => [storyPath(s.slug), `customer-${s.slug}`])),
   ...GUIDE_CARD_BY_PATH,
   ...TOOL_CARD_BY_PATH,
 };

@@ -61,7 +61,6 @@ export const oscar: Comparison = {
   otherStrengths: [
     `Tax links today: it says every invoice is reported to FBR in real time, with SRB and PRA included and no integrator fee. ${BRAND_NAME}'s FBR connector is coming soon and provincial links are not built.`,
     `A free POS and a free card machine for restaurants, paid for through card fees (1.2% + Rs 10 per card payment on its Free POS page). ${BRAND_NAME} has paid plans from $29 a month.`,
-    `Offline mode for restaurant service: orders, KOTs and billing keep going without internet. ${BRAND_NAME}'s offline mode for tables and the kitchen screen is not released yet.`,
     `Accounting and Oscar AI reports are listed as built in. ${BRAND_NAME}'s accounting is an add-on and its AI tools are coming soon.`,
     `An iPhone and iPad app today. ${BRAND_NAME}'s iOS app is coming soon.`,
     "Foodpanda and other delivery-app orders sync straight into the POS.",
@@ -265,7 +264,7 @@ export const oscar: Comparison = {
     {
       heading: "Offline in a restaurant",
       paragraphs: [
-        `Oscar says its POS keeps taking orders, sending KOTs and billing when the internet drops, then syncs. ${BRAND_NAME}'s counter keeps selling offline today, but offline mode for restaurant tables and the kitchen screen is not released yet. If your connection is unreliable during service, that matters.`,
+        `Oscar says its POS keeps taking orders, sending KOTs and billing when the internet drops, then syncs. ${BRAND_NAME} does too: on its desktop app every till keeps taking table, takeaway and delivery orders with no internet, kitchen screens keep working over the shop Wi-Fi, and everything syncs when the line is back. Online orders still need the internet to arrive.`,
       ],
     },
   ],

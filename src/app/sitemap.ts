@@ -7,6 +7,8 @@ import { SHOWN_BUSINESS_SLUGS } from "@/lib/marketing/businesses";
 import { getAddonCatalogue } from "@/lib/marketing/addons";
 import { COMPARISONS } from "@/content/compare";
 import { LOCATIONS, LOCATIONS_HUB, locationPath } from "@/content/locations";
+import { INDUSTRY_PAGES, industryPath } from "@/content/industries";
+import { CUSTOMERS_HUB, CUSTOMER_STORIES, storyPath } from "@/content/customers";
 import { GUIDES, GUIDES_HUB } from "@/content/guides";
 import { TOOL_SLUGS } from "@/content/tools/tools";
 import { CHANGELOG_UPDATED } from "@/content/changelog/entries";
@@ -109,6 +111,33 @@ const LOCATION_PAGES: Page[] = [
       updated: l.updated,
     })
   ),
+  // One kind of business in one country: /pos/pakistan/restaurants…
+  ...INDUSTRY_PAGES.map(
+    (p): Page => ({
+      path: industryPath(p),
+      priority: 0.8,
+      changeFrequency: "monthly",
+      updated: p.updated,
+    })
+  ),
+];
+
+/** Customer stories (own brand only, src/lib/config/pages.ts). */
+const CUSTOMER_PAGES: Page[] = [
+  {
+    path: CUSTOMERS_HUB.path,
+    priority: 0.6,
+    changeFrequency: "monthly",
+    updated: CUSTOMERS_HUB.updated,
+  },
+  ...CUSTOMER_STORIES.map(
+    (s): Page => ({
+      path: storyPath(s.slug),
+      priority: 0.6,
+      changeFrequency: "monthly",
+      updated: s.dateModified,
+    })
+  ),
 ];
 
 const GUIDE_PAGES: Page[] = [
@@ -147,6 +176,7 @@ const PAGES: Page[] = [
   ...FEATURE_PAGES,
   ...COMPARE_PAGES,
   ...LOCATION_PAGES,
+  ...CUSTOMER_PAGES,
   ...GUIDE_PAGES,
   ...TOOL_PAGES,
   ...DOCS_PAGES,
