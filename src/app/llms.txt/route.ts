@@ -5,6 +5,8 @@ import { getPlans, planSummary } from "@/lib/api/plans";
 import { STATUS_LABEL, getAddonCatalogue, type Addon } from "@/lib/marketing/addons";
 import { COMPARISONS } from "@/content/compare";
 import { LOCATIONS, LOCATIONS_HUB, locationPath } from "@/content/locations";
+import { INDUSTRY_PAGES, industryPath } from "@/content/industries";
+import { CUSTOMERS_HUB, CUSTOMER_STORIES, storyPath } from "@/content/customers";
 import { GUIDES } from "@/content/guides";
 import { TOOLS } from "@/content/tools/tools";
 import { BRAND_NAME, brand } from "@/lib/config/brand";
@@ -130,6 +132,12 @@ ${BUSINESSES.map((b) => link(b.name, `/business/${b.slug}`, b.navLine)).join("\n
 
 ${link("Locations", LOCATIONS_HUB.path, "Pakistan by province (PRA, SRB, KPRA) and main city, and UK takeaways: currency, tax authority and our honest status, payments and languages for each place. Not available yet for the UAE or Saudi Arabia (no UAE e-invoicing or ZATCA)")}
 ${LOCATIONS.map((l) => link(l.seo.title, locationPath(l.slug), l.summary)).join("\n")}
+${INDUSTRY_PAGES.map((p) => link(p.seo.title, industryPath(p), p.summary)).join("\n")}
+
+## Customer stories
+
+${link("Customer stories", CUSTOMERS_HUB.path, "Real businesses on " + BRAND_NAME + ", written with their permission")}
+${CUSTOMER_STORIES.map((s) => link(s.seo.title, storyPath(s.slug), s.summary)).join("\n")}
 
 ## Add-ons
 

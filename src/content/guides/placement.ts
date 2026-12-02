@@ -41,6 +41,18 @@ export const GUIDE_PLACEMENT: Readonly<Record<string, readonly string[]>> = {
   "/features/offline": ["choose-restaurant-pos"],
   "/features/van-sales": ["digital-khata", "stock-counting"],
 
+  "/pos/pakistan/restaurants": [
+    "pra-srb-pos-integration",
+    "choose-restaurant-pos",
+    "restaurant-food-cost",
+  ],
+  "/pos/pakistan/laptop-shops": [
+    "best-pos-software-pakistan",
+    "stock-counting",
+    "fbr-pos-integration",
+  ],
+  "/pos/pakistan/mobile-shops": ["best-pos-software-pakistan", "stock-counting", "digital-khata"],
+
   "/pos/pakistan": ["best-pos-software-pakistan", "fbr-pos-integration", "digital-khata"],
   "/pos/lahore": ["best-pos-software-pakistan", "pra-srb-pos-integration", "fbr-pos-integration"],
   "/pos/karachi": ["best-pos-software-pakistan", "pra-srb-pos-integration", "fbr-pos-integration"],

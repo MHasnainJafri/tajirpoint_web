@@ -3,7 +3,7 @@ import { Tick } from "@/components/marketing/landing/Stroke";
 import { legal, whatsappLink } from "@/lib/config/site";
 import { CALLBACK_SECTION_COPY } from "@/content/i18n/lead-pages/pages";
 import { pickCopy } from "@/content/i18n/page-copy";
-import { CallbackForm } from "./CallbackForm";
+import { LazyCallbackForm } from "./LazyCallbackForm";
 import { businessTypeOptions } from "@/content/i18n/lead-pages/business-types";
 import { BRAND_NAME } from "@/lib/config/brand";
 
@@ -65,7 +65,7 @@ export function CallbackSection({ id = "call-back", location }: { id?: string; l
         </div>
 
         <div className="min-w-0 rounded-[22px] border border-[var(--color-line-2)] bg-white p-[clamp(16px,3.4vw,32px)] shadow-[var(--shadow-card)]">
-          <CallbackForm
+          <LazyCallbackForm
             idPrefix={id}
             location={location}
             typeOptions={businessTypeOptions(locale)}

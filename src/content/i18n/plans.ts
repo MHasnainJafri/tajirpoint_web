@@ -65,8 +65,7 @@ const UR: Dict = {
 
 const AR: Dict = {
   // Taglines
-  "Everything to open your shop":
-    "كل ما تحتاجه لافتتاح متجرك",
+  "Everything to open your shop": "كل ما تحتاجه لافتتاح متجرك",
   "For a shop that sells every day": "لمتجر يبيع كل يوم",
   "For businesses with several branches": "للأنشطة التي لديها عدة فروع",
   "Chains and franchises": "السلاسل والامتيازات التجارية",

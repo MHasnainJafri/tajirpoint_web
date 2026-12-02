@@ -63,7 +63,6 @@ export const moneypex: Comparison = {
   otherStrengths: [
     `Tax links today: its FBR page says each invoice goes to FBR in real time with a QR code customers can check in the Tax Asaan app, and its retail and restaurant pages list PRA integration. FBR is a paid add-on. ${BRAND_NAME}'s FBR connector is coming soon and provincial links are not built.`,
     "Low published prices in rupees: retail POS from PKR 1,500 a month and restaurant POS at PKR 32,400 a year, with a 7-day free trial. You add only the add-ons you need.",
-    `Offline billing for restaurants: it says sales and printed bills keep going when the internet is down, then sync. ${BRAND_NAME}'s offline mode for tables and the kitchen screen is not released yet.`,
     "A pharmacy setup with 25,000+ medicines registered in Pakistan already loaded, generic-formula search, sale by tablet, strip or box, and expiry alerts 30, 60 and 90 days ahead.",
     "A mobile shop setup with IMEI tracking, repair tickets and installment plans.",
     `A wider product range: manufacturing with bills of materials and work orders, HR and payroll, rental management and accounting. ${BRAND_NAME} does not plan production or manage bills of materials today.`,

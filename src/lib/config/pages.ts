@@ -39,7 +39,11 @@ const FOR_BUSINESS_TYPES: Record<string, readonly string[]> = {
 };
 
 /** Pages only our own build has (the installers are ours: src/lib/marketing/downloads.ts). */
-const OWN_BRAND_ONLY = ["/downloads"];
+const OWN_BRAND_ONLY = [
+  "/downloads",
+  // Our own customers' stories (Meer's Cafe is a Tajir Point customer).
+  "/customers",
+];
 
 function under(path: string, prefix: string): boolean {
   return path === prefix || path.startsWith(`${prefix}/`);
