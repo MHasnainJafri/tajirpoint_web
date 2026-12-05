@@ -1,15 +1,11 @@
 "use server";
 
-import { headers } from "next/headers";
 import { z } from "zod";
 import { getBusiness } from "@/lib/marketing/businesses";
 import { attributionFromForm, normalizePhone } from "@/lib/marketing/demo";
 import { phoneFromForm } from "@/lib/marketing/phone";
-import { brand } from "@/lib/config/brand";
 import { SEND_FAILED, SERVER_UNREACHABLE } from "@/lib/marketing/contact-fallback";
-
-// Server-side so there's no CORS and the backend URL stays out of the bundle.
-const API_BASE = brand.apiOrigin;
+import { API_BASE, forwardHeaders } from "@/lib/marketing/lead-request";
 
 export type ContactState = {
   ok?: boolean;
@@ -63,16 +59,14 @@ export async function submitContact(
   // Honeypot: look successful, send nothing.
   if (data.company) return { ok: true, businessType };
 
-  const h = await headers();
-  const fwd = h.get("x-forwarded-for") ?? h.get("x-real-ip");
-
   try {
+    // Stored as a Lead (kind=contact) before the team is emailed, so the
+    // console's Leads list has it even when the email fails. Same headers as
+    // the demo and call-back forms (visitor IP for the throttle, user agent
+    // for the bot check).
     const res = await fetch(`${API_BASE}/api/v1/public/contact/`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(fwd ? { "X-Forwarded-For": fwd } : {}),
-      },
+      headers: await forwardHeaders(),
       body: JSON.stringify({
         name: data.name,
         email: data.email,

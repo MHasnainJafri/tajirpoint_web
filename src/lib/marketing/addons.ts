@@ -314,6 +314,33 @@ export const getAddonCatalogue = cache(async (): Promise<AddonCatalogue> => {
   return { addons: addons.filter((a) => isPageShown(`/extensions/${a.slug}`)), source };
 });
 
+/**
+ * Slugs of the add-ons that have a page, for the header menu (TP-580: the Hey
+ * Orders menu linked HR, PayPal, Razorpay and Square, which its own backend
+ * does not list, so those pages were 404s).
+ *
+ * Read once per build (`force-cache`, tag `addons`) rather than every 10
+ * minutes like the catalogue pages: the menu sits in the shared layout, and a
+ * timed fetch there would turn every static page into an ISR page. The same
+ * fallback as the catalogue: our snapshot for our build, nothing for another
+ * brand's (whose add-on pages are then 404s too).
+ */
+export const getMenuAddonSlugs = cache(async (): Promise<string[]> => {
+  let addons: Addon[] = [];
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/public/extensions/`, {
+      cache: "force-cache",
+      next: { tags: ["addons"] },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) addons = buildCatalogue(await res.json());
+  } catch {
+    // Fall through to the snapshot.
+  }
+  if (addons.length === 0 && brand.isDefault) addons = buildCatalogue({ results: ADDON_SNAPSHOT });
+  return addons.map((a) => a.slug).filter((slug) => isPageShown(`/extensions/${slug}`));
+});
+
 async function readAddonCatalogue(): Promise<AddonCatalogue> {
   try {
     const res = await fetch(`${API_BASE}/api/v1/public/extensions/`, {

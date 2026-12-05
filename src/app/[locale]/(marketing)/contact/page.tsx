@@ -10,6 +10,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { CONTACT_COPY } from "@/content/i18n/lead-pages/pages";
 import { forwardArrow, pickCopy } from "@/content/i18n/page-copy";
 import { ContactForm } from "./ContactForm";
+import { businessTypeOptions } from "@/content/i18n/lead-pages/business-types";
 import { BRAND_NAME } from "@/lib/config/brand";
 
 export async function generateMetadata({
@@ -117,7 +118,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </p>
         </div>
         <div className="min-w-0 rounded-[24px] border border-[var(--color-line-2)] bg-white p-[clamp(18px,3.4vw,36px)] shadow-[var(--shadow-card)]">
-          <ContactForm />
+          <ContactForm typeOptions={businessTypeOptions(locale)} />
         </div>
       </section>
     </div>

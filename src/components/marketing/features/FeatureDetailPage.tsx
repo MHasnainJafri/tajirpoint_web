@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { PillBadge, MintButton, GhostButton, CtaPanel } from "@/components/design/primitives";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/config/site";
+import { isPageShown } from "@/lib/config/pages";
 import { faqSchema, pageBreadcrumbs } from "@/lib/seo/schemas";
 import { backArrow, forwardArrow, pickCopy } from "@/content/i18n/page-copy";
 import { FEATURE_COMMON } from "@/content/i18n/features/common";
@@ -48,6 +49,11 @@ export function FeatureDetailPage({
 }: FeatureDetailPageProps) {
   const { t, lang, dir, rtl } = pickCopy(copy, locale);
   const common = pickCopy(FEATURE_COMMON, lang).t;
+  // Labels pair with `audiences` by position; a business page this build
+  // leaves out (src/lib/config/pages.ts) is dropped rather than linked to a 404.
+  const shownAudiences = audiences
+    .map((a, i) => ({ ...a, label: t.audiences[i] ?? "" }))
+    .filter((a) => isPageShown(a.href));
   /** Negative letter-spacing breaks Arabic-script joining: drop it in RTL. */
   const track = (cls: string) => (rtl ? "tracking-normal" : cls);
   const eyebrowFont = rtl ? "font-sans tracking-normal" : "font-mono tracking-[2px]";
@@ -227,33 +233,34 @@ export function FeatureDetailPage({
       </section>
 
       {/* ── Who this helps ──────────────────────────────────────────── */}
-      <section className="border-y border-[var(--color-line-soft)] bg-[var(--color-bg-2)] px-5 py-[70px] text-center md:px-10">
-        <div className="mx-auto max-w-[900px]">
-          <h2
-            className={`text-[clamp(22px,2.6vw,28px)] font-extrabold ${track("tracking-[-0.025em]")}`}
-          >
-            {common.whoHelps}
-          </h2>
-          <div data-reveal className="mt-[26px] flex flex-wrap justify-center gap-[14px]">
-            {audiences.map(({ icon: AudienceIcon, href }, i) => {
-              const label = t.audiences[i] ?? "";
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  className="inline-flex items-center gap-[9px] rounded-[12px] border border-[var(--color-line)] bg-[var(--color-panel)] px-[18px] py-3 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[rgba(0,210,122,.5)] hover:shadow-[0_18px_40px_rgba(0,0,0,.18)]"
-                >
-                  <AudienceIcon
-                    className="h-[18px] w-[18px] text-[var(--color-mint-2)]"
-                    strokeWidth={1.8}
-                  />
-                  <span className="text-[14px] font-bold">{label}</span>
-                </Link>
-              );
-            })}
+      {shownAudiences.length > 0 && (
+        <section className="border-y border-[var(--color-line-soft)] bg-[var(--color-bg-2)] px-5 py-[70px] text-center md:px-10">
+          <div className="mx-auto max-w-[900px]">
+            <h2
+              className={`text-[clamp(22px,2.6vw,28px)] font-extrabold ${track("tracking-[-0.025em]")}`}
+            >
+              {common.whoHelps}
+            </h2>
+            <div data-reveal className="mt-[26px] flex flex-wrap justify-center gap-[14px]">
+              {shownAudiences.map(({ icon: AudienceIcon, href, label }) => {
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="inline-flex items-center gap-[9px] rounded-[12px] border border-[var(--color-line)] bg-[var(--color-panel)] px-[18px] py-3 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[rgba(0,210,122,.5)] hover:shadow-[0_18px_40px_rgba(0,0,0,.18)]"
+                  >
+                    <AudienceIcon
+                      className="h-[18px] w-[18px] text-[var(--color-mint-2)]"
+                      strokeWidth={1.8}
+                    />
+                    <span className="text-[14px] font-bold">{label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── Questions ───────────────────────────────────────────────── */}
       <section className="px-5 py-[70px] md:px-10">

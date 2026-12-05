@@ -19,7 +19,7 @@ type Params = Promise<{ locale: string; slug: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params;
   const story = getCustomerStory(slug);
-  if (!story) return {};
+  if (!story || !isPageShown(storyPath(story.slug))) return {};
   return buildMetadata({
     title: story.seo.title,
     description: story.seo.description,

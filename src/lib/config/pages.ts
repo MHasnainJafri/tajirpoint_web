@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { brand } from "./brand";
+import { SHOWN_BUSINESS_SLUGS, isBusinessSlug } from "@/lib/marketing/businesses";
 
 /**
  * Which pages this build of the site has (the brand layer, brand.ts).
@@ -58,6 +59,13 @@ export function isPageHidden(path: string): boolean {
   const p = path.split(/[?#]/)[0]!.replace(/\/+$/, "") || "/";
   if (!brand.isPakistan && PAKISTAN_ONLY.some((prefix) => under(p, prefix))) return true;
   if (!brand.isOwnBrand && OWN_BRAND_ONLY.some((prefix) => under(p, prefix))) return true;
+  // Business pages follow the served types too (businesses.ts BUSINESSES):
+  // a restaurants-only build has no /business/pharmacy, so links to it from
+  // feature and tool pages must drop out like the menus already do.
+  const business = /^\/business\/([^/]+)$/.exec(p)?.[1];
+  if (business && isBusinessSlug(business) && !SHOWN_BUSINESS_SLUGS.includes(business)) {
+    return true;
+  }
   for (const [prefix, types] of Object.entries(FOR_BUSINESS_TYPES)) {
     if (under(p, prefix) && !servesAny(types)) return true;
   }
