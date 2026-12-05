@@ -113,6 +113,7 @@ ${link("Businesses", "/business", `Every business type ${BRAND_NAME} is set up f
 ${link("Add-ons", "/extensions", "Optional add-ons (extensions) that add features per shop, with status and price")}
 ${link("About", "/about", `Who builds ${BRAND_NAME}`)}
 ${link("What's new", "/changelog", "Monthly list of features released to shops, in plain words")}
+${link("White label", "/white-label", `Run ${BRAND_NAME} under your own brand: an ordering website on your own domain, or your own ordering platform; priced in a meeting`)}
 ${link("Partners", "/partners", "Become a reseller or setup partner; commission is agreed with each partner")}
 ${link("Contact", "/contact", "Email and WhatsApp")}
 ${link("اردو (Urdu home page)", "/ur", "The home page and pricing in Urdu")}
