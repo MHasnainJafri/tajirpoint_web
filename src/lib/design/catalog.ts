@@ -142,10 +142,14 @@ const EXTENSION_SLUG_OVERRIDES: Partial<Record<(typeof ALL_EXTENSIONS)[number]["
   "time-promos": "time-promotions",
 };
 
+/** The backend catalogue slug for a marketplace id, e.g. "stripe" → "stripe-payments". */
+export function extensionSlug(id: string): string {
+  return EXTENSION_SLUG_OVERRIDES[id as keyof typeof EXTENSION_SLUG_OVERRIDES] ?? id;
+}
+
 /** The add-on detail page for a marketplace id, e.g. "stripe" → "/extensions/stripe-payments". */
 export function extensionHref(id: string): string {
-  const slug = EXTENSION_SLUG_OVERRIDES[id as keyof typeof EXTENSION_SLUG_OVERRIDES] ?? id;
-  return `/extensions/${slug}`;
+  return `/extensions/${extensionSlug(id)}`;
 }
 
 /** The marketplace entries whose page this build has (src/lib/config/pages.ts). */

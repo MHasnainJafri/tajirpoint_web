@@ -28,14 +28,21 @@ import {
   localizeError,
   localizeErrors,
 } from "@/content/i18n/lead-pages/forms";
-import { businessTypeOptions } from "@/content/i18n/lead-pages/business-types";
 
 /**
  * The contact page's message form. Words follow the page language
  * (src/content/i18n/lead-pages/forms.ts); the server action answers in
  * English and `localizeError` translates it.
+ *
+ * `typeOptions` comes from the server page (businessTypeOptions(locale)), as
+ * for CallbackForm: importing it here shipped the whole business catalogue to
+ * the browser.
  */
-export function ContactForm() {
+export function ContactForm({
+  typeOptions,
+}: {
+  typeOptions: ReadonlyArray<{ value: string; label: string }>;
+}) {
   const [state, action, pending] = useActionState<ContactState | undefined, FormData>(
     submitContact,
     undefined
@@ -169,7 +176,7 @@ export function ContactForm() {
           </label>
           <select id="c-business" name="business_type" defaultValue="" className={inputCls(false)}>
             <option value="">{shared.chooseOne}</option>
-            {businessTypeOptions(locale).map((o) => (
+            {typeOptions.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>

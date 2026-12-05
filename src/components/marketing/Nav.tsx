@@ -15,6 +15,7 @@ import {
   MEGA_EXT_INTEGRATIONS,
   EXTENSIONS,
   extensionHref,
+  extensionSlug,
 } from "@/lib/design/catalog";
 import type { Business } from "@/lib/marketing/businesses";
 import { siteConfig } from "@/lib/config/site";
@@ -63,7 +64,14 @@ const startFreeCls =
  * it. The mobile drawer carries the same links as accordions, plus Book a
  * demo and Start free.
  */
-export function Nav({ businesses }: { businesses: NavBusiness[] }) {
+export function Nav({
+  businesses,
+  addonSlugs,
+}: {
+  businesses: NavBusiness[];
+  /** Add-ons with a page in this build (getMenuAddonSlugs); the menu links only these. */
+  addonSlugs: readonly string[];
+}) {
   const t = useTranslations("nav");
   const tExt = useTranslations("extensions.items");
   const tFeat = useTranslations("nav.megaFeatures.items");
@@ -257,7 +265,7 @@ export function Nav({ businesses }: { businesses: NavBusiness[] }) {
           <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-5 gap-y-[2px]">
             {[...MEGA_EXT_VERTICALS, ...MEGA_EXT_PAYMENTS.map((p) => p.id)].map((id) => {
               const ext = EXTENSIONS.find((e) => e.id === id);
-              if (!ext) return null;
+              if (!ext || !addonSlugs.includes(extensionSlug(id))) return null;
               const soon = "note" in ext && ext.note === "soon";
               return (
                 <Link

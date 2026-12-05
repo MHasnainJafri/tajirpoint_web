@@ -4,6 +4,7 @@ import { Footer } from "@/components/marketing/Footer";
 import { Reveal } from "@/components/design/Reveal";
 import { BUSINESSES, businessLabel } from "@/lib/marketing/businesses";
 import { FloatingContact } from "@/components/marketing/FloatingContact";
+import { getMenuAddonSlugs } from "@/lib/marketing/addons";
 
 export default async function MarketingLayout({
   children,
@@ -16,6 +17,7 @@ export default async function MarketingLayout({
   // (marketing) group falls back to dynamic rendering on every request.
   const { locale } = await params;
   setRequestLocale(locale);
+  const addonSlugs = await getMenuAddonSlugs();
 
   return (
     <>
@@ -26,6 +28,7 @@ export default async function MarketingLayout({
           icon: b.icon,
           ...businessLabel(b, locale),
         }))}
+        addonSlugs={addonSlugs}
       />
       <main id="main-content">{children}</main>
       <Footer />

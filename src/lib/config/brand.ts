@@ -314,7 +314,10 @@ export const brand = {
   /** Organization `foundingDate` (a year). */
   founded: env.founded ?? D.founded,
   /** Our own build (Tajir Point), not a client brand: it alone has /downloads. */
-  isOwnBrand: D === OURS,
+  // Written on the variable (like `isDefault`), not `D === OURS`: comparing
+  // with the object kept all of OURS (our name, hosts, number) in another
+  // brand's browser JavaScript, which build-brand-site.sh then refused.
+  isOwnBrand: isDefault,
   /** Play Store listing of the POS app; "" = no store button. */
   androidAppUrl: env.androidApp ?? D.androidAppUrl,
   /** Prefix of the environment variables in the API docs' examples ("TAJIR" -> $TAJIR_TOKEN). */

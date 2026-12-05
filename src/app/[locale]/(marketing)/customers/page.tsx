@@ -4,13 +4,15 @@ import { Link } from "@/i18n/navigation";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { CUSTOMERS_HUB, CUSTOMER_STORIES, storyPath } from "@/content/customers";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { assertPageShown } from "@/lib/config/pages";
+import { assertPageShown, isPageShown } from "@/lib/config/pages";
 import { BRAND_NAME } from "@/lib/config/brand";
 
 type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
+  // Left out of this build: no title or description (they name our brand).
+  if (!isPageShown(CUSTOMERS_HUB.path)) return {};
   return buildMetadata({
     title: CUSTOMERS_HUB.seo.title,
     description: CUSTOMERS_HUB.seo.description,

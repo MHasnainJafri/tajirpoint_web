@@ -14,6 +14,7 @@ import { VatCalculator } from "@/components/tools/VatCalculator";
 import { ToolBreadcrumbs, ToolCta, ToolFaqs, ToolGrid } from "@/components/tools/ToolSections";
 import { TOOL_SLUGS, getTool, type ToolSlug } from "@/content/tools/tools";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { isPageShown } from "@/lib/config/pages";
 import { faqSchema, pageBreadcrumbs } from "@/lib/seo/schemas";
 import { toolSchema } from "@/lib/seo/tool-schemas";
 import { RelatedGuides } from "@/components/marketing/guides/RelatedGuides";
@@ -55,6 +56,8 @@ export default async function ToolPage({ params }: { params: Params }) {
   if (!tool) notFound();
 
   const Widget = WIDGETS[tool.slug];
+  // Business pages this build leaves out (src/lib/config/pages.ts) are not linked.
+  const forBusinesses = tool.forBusinesses.filter((b) => isPageShown(b.href));
   const trail = [
     ["Free tools", "/tools"],
     [tool.name, `/tools/${tool.slug}`],
@@ -139,21 +142,23 @@ export default async function ToolPage({ params }: { params: Params }) {
           <div className="mt-5">
             <ToolGrid exclude={tool.slug} headingLevel="h3" />
           </div>
-          <p className="mt-6 text-[14px] leading-[1.6] text-[var(--color-body)]">
-            Most useful for:{" "}
-            {tool.forBusinesses.map((b, i) => (
-              <span key={b.href}>
-                {i > 0 && ", "}
-                <Link
-                  href={b.href}
-                  className="font-semibold text-[var(--color-mint-2)] underline underline-offset-2"
-                >
-                  {b.label}
-                </Link>
-              </span>
-            ))}
-            .
-          </p>
+          {forBusinesses.length > 0 && (
+            <p className="mt-6 text-[14px] leading-[1.6] text-[var(--color-body)]">
+              Most useful for:{" "}
+              {forBusinesses.map((b, i) => (
+                <span key={b.href}>
+                  {i > 0 && ", "}
+                  <Link
+                    href={b.href}
+                    className="font-semibold text-[var(--color-mint-2)] underline underline-offset-2"
+                  >
+                    {b.label}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
         </div>
       </section>
 
