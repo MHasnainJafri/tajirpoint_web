@@ -40,9 +40,9 @@ const PlanSchema = z.object({
 
   // ── Added for the Light-plan relaunch (Oct 2026). All optional: the site
   //    must keep working against a backend that does not send them yet.
-  /** 90 for Light; null for plans with no time limit. */
+  /** 30 for the free month (90 for Light before 5 Dec 2026); null for plans with no time limit. */
   free_period_days: z.number().int().nullish(),
-  /** "Free for 3 months" — preferred over `price` when present. */
+  /** "Free for 1 month" — preferred over `price` when present. */
   price_display: z.string().nullish(),
   /** null for a key = unlimited. */
   limits: z
@@ -80,7 +80,7 @@ export interface MarketingPricing {
 }
 
 /**
- * The free plan (Light — free for 90 days from signup). `is_priced` is false
+ * The free plan (the free month — free for 30 days from signup, no card). `is_priced` is false
  * for it AND for the contact-sales tier, and both carry price_amount 0, so
  * neither the flag nor the amount can separate them — `tier` does: the free
  * plan is `basic`, Enterprise is `gold`. A `free_period_days` value also marks
@@ -91,7 +91,7 @@ export function isFreePlan(plan: MarketingPlan): boolean {
   return !plan.is_priced && (plan.tier === "basic" || plan.free_period_days != null);
 }
 
-/** The headline price: `price_display` ("Free for 3 months") when sent. */
+/** The headline price: `price_display` ("Free for 1 month") when sent. */
 export function planPriceLabel(plan: MarketingPlan): string {
   return plan.price_display?.trim() || plan.price;
 }
@@ -206,7 +206,7 @@ export async function getPlans(): Promise<MarketingPlan[] | null> {
 
 /**
  * The catalogue as one line of plain text, for metadata and llms.txt:
- * "Light Free for 3 months, Shop $29/month, Business $79/month, Enterprise Custom".
+ * "Free month Free for 1 month, Shop $29/month, Business $79/month, Enterprise Custom".
  * Built from the API rows so an admin edit to a name or price reaches every
  * surface that quotes it. Null when there is nothing to describe — callers
  * then fall back to wording that names no plan and quotes no price.

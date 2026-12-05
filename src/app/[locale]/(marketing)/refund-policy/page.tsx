@@ -28,7 +28,7 @@ export async function generateMetadata({
 }
 
 const S = defineSections({
-  light: "The free Light plan",
+  light: "The free first month",
   cancel: "Cancelling a paid plan",
   window: "15-day refund window",
   "not-refundable": "What is not refundable",
@@ -70,10 +70,10 @@ export default async function RefundPolicyPage({
 
       <LegalSection {...S.light}>
         <p>
-          The Light plan is free for 90 days from the date your account is created, so there is
-          nothing to pay or refund. If you do not choose a paid plan by the end of the 90 days, your
-          account becomes read-only — you can still sign in, view and export your data, and upgrade
-          at any time.
+          Your first month is free from the date your account is created, and you do not need a
+          card to start, so there is nothing to pay or refund. At the end of the month we ask you to
+          add a card and choose a paid plan. If you do not, your account becomes read-only — you can
+          still sign in, view and export your data, and upgrade at any time.
         </p>
       </LegalSection>
 
@@ -85,8 +85,8 @@ export default async function RefundPolicyPage({
           the period you have already paid for and does not renew after that.
         </p>
         <p>
-          When the paid period ends, the account returns to Light. Because Light is free only for
-          the first 90 days after sign-up, the account will normally become read-only. Your data is
+          When the paid period ends, the account returns to the free plan. Because the free month
+          only covers the first month after sign-up, the account will normally become read-only. Your data is
           not deleted by cancelling — you can still export it, or ask us to{" "}
           <Link href="/delete-account">delete your account</Link>.
         </p>

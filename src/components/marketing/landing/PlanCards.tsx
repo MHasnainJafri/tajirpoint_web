@@ -99,8 +99,8 @@ function PlanCard({
   const saved = yearlyAmount !== null ? annualMonthsSaved(plan) : 0;
 
   const price = planPriceLabel(plan);
-  // Older backends send "Free" with no period; Light is free for 3 months, so
-  // say so rather than imply it never ends.
+  // Older backends send "Free" with no period; the free plan is time-limited
+  // (the free month since 5 Dec 2026), so say so rather than imply it never ends.
   const period = plan.is_priced
     ? labels.perMonth
     : free && !plan.price_display

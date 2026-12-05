@@ -209,7 +209,7 @@ function planOffer(plan: MarketingPlan) {
     const amount = isFree ? "0" : plan.price_amount;
     offer.price = amount;
     offer.priceCurrency = plan.currency_code;
-    // The free plan (Light, free for its first 90 days) is an Offer at 0
+    // The free plan (the free month, free for its first 30 days) is an Offer at 0
     // with no billing period; its description carries the time limit.
     if (!isFree)
       offer.priceSpecification = {
