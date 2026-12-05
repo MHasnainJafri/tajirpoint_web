@@ -9,8 +9,8 @@ import { siteConfig } from "@/lib/config/site";
 
 /**
  * A short plan strip for the business pages, from the plans API. When the API
- * cannot be read it says only what is fixed (Light is free for 3 months) and
- * quotes no paid price.
+ * cannot be read it names Shop and Business and quotes no price (the free
+ * month is said in the hero, not here).
  */
 export async function PlanTeaser({ id = "plans", locale }: { id?: string; locale?: string }) {
   const [plans, labels, pageLocale] = await Promise.all([
