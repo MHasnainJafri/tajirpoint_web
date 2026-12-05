@@ -17,9 +17,21 @@ function pageExists(href: string): boolean {
   const parts = clean.replace(/^\//, "").split("/");
   if (parts[0] === "guides" && parts.length === 2) return GUIDE_SLUGS.includes(parts[1]!);
   // Dynamic routes ([slug]) are covered by their own data tests.
-  const direct = path.join(appDir, ...parts, "page.tsx");
-  const dynamic = path.join(appDir, parts[0]!, "[slug]", "page.tsx");
-  return fs.existsSync(direct) || (parts.length === 2 && fs.existsSync(dynamic));
+  // Each segment matches its own folder or, failing that, a dynamic folder
+  // ([slug], [place], [industry], ...) at that level.
+  let dir = appDir;
+  for (const part of parts) {
+    if (fs.existsSync(path.join(dir, part))) {
+      dir = path.join(dir, part);
+      continue;
+    }
+    const dynamic = fs
+      .readdirSync(dir, { withFileTypes: true })
+      .find((e) => e.isDirectory() && /^\[[^.\]]+\]$/.test(e.name));
+    if (!dynamic) return false;
+    dir = path.join(dir, dynamic.name);
+  }
+  return fs.existsSync(path.join(dir, "page.tsx"));
 }
 
 function allText(g: (typeof GUIDES)[number]): string {
@@ -27,9 +39,11 @@ function allText(g: (typeof GUIDES)[number]): string {
 }
 
 describe("guides", () => {
-  it("has unique slugs and six guides", () => {
+  it("has unique slugs and nine guides", () => {
     expect(new Set(GUIDE_SLUGS).size).toBe(GUIDES.length);
-    expect(GUIDES.length).toBe(6);
+    // 6 at launch (2 Nov), then best POS in Pakistan and restaurant food cost
+    // (5 Nov) and PRA/SRB (20 Nov).
+    expect(GUIDES.length).toBe(9);
   });
 
   it.each(GUIDES.map((g) => [g.slug, g] as const))("%s fits the SEO limits", (_slug, g) => {
@@ -42,10 +56,12 @@ describe("guides", () => {
     expect(g.faqs.length).toBeGreaterThanOrEqual(5);
   });
 
-  it.each(GUIDES.map((g) => [g.slug, g] as const))("%s is 1,200-2,000 words", (_slug, g) => {
+  // Most guides are 1,200-2,000 words; the pillar guides (best POS in
+  // Pakistan, PRA/SRB) were written longer on purpose, so the cap is 4,000.
+  it.each(GUIDES.map((g) => [g.slug, g] as const))("%s is 1,200-4,000 words", (_slug, g) => {
     const n = guideWordCount(g);
     expect(n).toBeGreaterThanOrEqual(1200);
-    expect(n).toBeLessThanOrEqual(2000);
+    expect(n).toBeLessThanOrEqual(4000);
   });
 
   it.each(GUIDES.map((g) => [g.slug, g] as const))(
