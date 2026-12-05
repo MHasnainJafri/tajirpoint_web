@@ -1,3 +1,7 @@
 .next
 node_modules
 pnpm-lock.yaml
+# Written by scripts/media.mjs; the media tests compare them byte for byte.
+public/media/**/README.md
+MEDIA-CHECKLIST.md
+src/lib/media/manifest.json

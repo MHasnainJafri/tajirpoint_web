@@ -6,7 +6,7 @@ See ../../README.md for formats, sizes and compression tips.
 
 | Section | Slot | Best as | File name(s) | Ratio · size | What it should show |
 |---|---|---|---|---|---|
-| Hero (top of the page) | `hero` | video | `hero.mp4` (+ `hero-poster.jpg`), or an image `hero.webp` / `hero.jpg` | 16:10 · 1600 × 1000 image · 1920 × 1200 (or 1080p) video | TajirPoint restaurant POS showing the floor plan, an open table and the kitchen display |
+| Hero (top of the page) | `hero` | video | `hero.mp4` (+ `hero-poster.jpg`), or an image `hero.webp` / `hero.jpg` | 16:10 · 1600 × 1000 image · 1920 × 1200 (or 1080p) video | Tajir Point restaurant POS showing the floor plan, an open table and the kitchen display |
 | A counter POS built for food | `pos` | video | `pos.mp4` (+ `pos-poster.jpg`), or an image `pos.webp` / `pos.jpg` | 16:10 · 1600 × 1000 image · 1920 × 1200 (or 1080p) video | Restaurant counter screen taking a takeaway order with modifiers |
 | Floor plan and tables | `tables` | image | `tables.webp` / `tables.jpg` / `tables.png`, or `tables.mp4` (+ `tables-poster.jpg`) | 16:10 · 1600 × 1000 image · 1920 × 1200 (or 1080p) video | Floor plan with table status colours |
 | Kitchen display (KDS) | `kds` | video | `kds.mp4` (+ `kds-poster.jpg`), or an image `kds.webp` / `kds.jpg` | 16:10 · 1600 × 1000 image · 1920 × 1200 (or 1080p) video | Kitchen display screen with tickets grouped by station |

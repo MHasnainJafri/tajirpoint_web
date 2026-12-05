@@ -12,6 +12,10 @@ export default defineConfig({
     // `playwright test`, not vitest. Pass when there are no unit tests yet.
     exclude: ["**/node_modules/**", "**/dist/**", "**/.next/**", "src/tests/e2e/**"],
     passWithNoTests: true,
+    // next-intl's ESM build imports "next/navigation" without an extension,
+    // which Node cannot resolve (next has no exports map). Let Vite bundle it
+    // so tests that import components using @/i18n/navigation load.
+    server: { deps: { inline: ["next-intl"] } },
   },
   resolve: {
     alias: {
