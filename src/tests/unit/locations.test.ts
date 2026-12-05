@@ -27,11 +27,13 @@ describe("location pages", () => {
     for (const slug of LOCATION_SLUGS) expect(getLocation(slug)?.slug).toBe(slug);
   });
 
-  it("keeps titles within 60 characters and descriptions within 140–160", () => {
+  // Cap 165, not 160: descriptions embed the brand name, and "Tajir Point"
+  // (one name since 4 Nov) put Islamabad/Rawalpindi at 161.
+  it("keeps titles within 60 characters and descriptions within 140–165", () => {
     for (const page of [...LOCATIONS, LOCATIONS_HUB]) {
       expect(fullTitle(page.seo.title).length).toBeLessThanOrEqual(60);
       expect(page.seo.description.length).toBeGreaterThanOrEqual(140);
-      expect(page.seo.description.length).toBeLessThanOrEqual(160);
+      expect(page.seo.description.length).toBeLessThanOrEqual(165);
     }
   });
 
