@@ -5,6 +5,7 @@
     "solutions": "Solutions",
     "extensions": "Extensions",
     "pricing": "Pricing",
+    "whiteLabel": "White label",
     "faq": "FAQ",
     "signIn": "Sign in",
     "bookDemo": "Book a demo",
@@ -72,7 +73,7 @@
     },
     "product": "Product",
     "resources": "Resources",
-    "startFree": "Get started",
+    "startFree": "Start free",
     "chip": "Point of sale",
     "megaResources": {
       "items": {
@@ -98,7 +99,7 @@
         }
       }
     },
-    "startFreeShort": "Get started",
+    "startFreeShort": "Start free",
     "businesses": "Businesses",
     "mainLabel": "Main navigation",
     "megaBusinesses": {
@@ -675,6 +676,154 @@
       "headline": "Built for the way you sell.",
       "sub": "Pick your kind of business to see the screens, apps and reports you would use every day.",
       "all": "See all businesses"
+    }
+  },
+  "home": {
+    "hero": {
+      "badge": "Restaurants · Cafes · Shops",
+      "headline": "Run your restaurant or shop on one simple system,",
+      "headlineAccent": "under your own brand.",
+      "sub": "Till, kitchen screen, stock and your own ordering website. No commission on your orders, and it keeps selling when the internet drops.",
+      "ctaPrimary": "Start free",
+      "ctaSecondary": "Book a demo",
+      "freeNote": "Free for 1 month · No card to start · We set up your menu for free",
+      "demoCaption": "Product demo · sample data"
+    },
+    "proof": {
+      "eyebrow": "Customer story",
+      "title": "Meer's Cafe takes delivery orders on its own website, not an app.",
+      "body": "A fast food café in Rawalpindi. Its counter, kitchen tickets and online orders now run on one system, with no commission per order.",
+      "facts": {
+        "website": "Own order website",
+        "kitchen": "Kitchen tickets",
+        "delivery": "Free delivery within 2 km"
+      },
+      "link": "Read their story",
+      "imageAlt": "Meer's Cafe order website asking the customer to choose delivery or pick-up"
+    },
+    "doors": {
+      "eyebrow": "Who it is for",
+      "headline": "Built for restaurants. Ready for every shop.",
+      "restaurants": {
+        "badge": "Our main system",
+        "title": "Restaurants & cafes",
+        "body": "Dine-in, takeaway and delivery. Kitchen screen, waiter app and your own order page.",
+        "cta": "See the restaurant system"
+      },
+      "shops": {
+        "title": "Shops & retail",
+        "body": "Fast checkout, stock you can trust and customer credit, for every kind of shop.",
+        "cta": "Find your kind of shop"
+      },
+      "whiteLabel": {
+        "title": "White label",
+        "body": "Sell our system under your own name and logo, to your own customers.",
+        "cta": "See white label"
+      }
+    },
+    "outcomes": {
+      "eyebrow": "What you get",
+      "headline": "Three things that matter every day",
+      "orders": {
+        "title": "Take every order in one place",
+        "body": "Counter, tables, QR menu and your own website land on one screen and go straight to the kitchen. No commission per order."
+      },
+      "offline": {
+        "title": "Never stop selling",
+        "body": "If the internet drops, the till keeps taking orders and printing receipts. Everything syncs back when you are online again."
+      },
+      "money": {
+        "title": "Know where your money is",
+        "body": "Today's sales, stock and money owed by customers, live on your phone or laptop."
+      }
+    },
+    "whiteLabel": {
+      "eyebrow": "White label",
+      "headline": "Your brand. Our technology.",
+      "sub": "Put your own name in front of your customers, or launch your own ordering platform. We build it, host it and keep it running.",
+      "restaurant": {
+        "title": "Your restaurant, your brand",
+        "who": "For restaurants, chains and franchises",
+        "points": {
+          "domain": "Order website on your own domain",
+          "logo": "Your logo on receipts, kitchen slips and emails",
+          "rewards": "Rewards and offers for your regulars"
+        }
+      },
+      "platform": {
+        "title": "Your platform, our technology",
+        "who": "For delivery companies, agencies and resellers",
+        "points": {
+          "apps": "Your name, logo and colours across every app",
+          "admin": "Your own admin to sign up and bill your businesses",
+          "plans": "Your own plans and prices"
+        }
+      },
+      "cta": "See white label",
+      "ctaMeeting": "Book a meeting",
+      "note": "Pricing depends on your setup. Message us or book a meeting."
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "headline": "Simple prices in US dollars",
+      "sub": "Start free, pick a plan when you are ready, cancel any time.",
+      "more": "White label or many branches?",
+      "moreLink": "Talk to us",
+      "all": "See full pricing"
+    },
+    "faq": {
+      "headline": "Common questions",
+      "sub": "Still unsure? Message us or book a free demo.",
+      "items": {
+        "0": {
+          "q": "Do you take a commission on my orders?",
+          "a": "No. Orders from your own website and QR menu carry no commission from us. You pay a monthly plan, not a share of each order. Card fees from your payment provider still apply."
+        },
+        "1": {
+          "q": "Does it work without internet?",
+          "a": "Yes. The till keeps taking orders and printing receipts offline, and syncs everything back when the connection returns."
+        },
+        "2": {
+          "q": "Can you move my menu and data?",
+          "a": "Yes, for free. Send us your menu, product list or an export from your old system and we load it for you."
+        },
+        "3": {
+          "q": "Which devices do I need?",
+          "a": "Any browser, our Windows or Mac app, or an Android phone or tablet. It works with receipt and kitchen printers, barcode scanners and cash drawers."
+        },
+        "4": {
+          "q": "Can I use my own brand and domain?",
+          "a": "Yes. Your order website can run on your own domain with your logo. For a full white-label platform, message us or book a meeting."
+        }
+      }
+    },
+    "cta": {
+      "headline": "Ready to start?",
+      "sub": "Open your account in two minutes. Send us your menu or product list and we set it up for you, free.",
+      "ctaPrimary": "Start free",
+      "ctaSecondary": "Book a demo",
+      "steps": {
+        "import": {
+          "title": "Send us your menu or products",
+          "sub": "We load them for you",
+          "time": "Free"
+        },
+        "connect": {
+          "title": "Connect your printers",
+          "sub": "Receipt and kitchen printers, cash drawer",
+          "time": "10 min"
+        },
+        "staff": {
+          "title": "Add your staff",
+          "sub": "Cashier, waiter, kitchen and manager logins",
+          "time": "5 min"
+        },
+        "sell": {
+          "title": "Take your first order",
+          "sub": "Till, kitchen and online orders together",
+          "time": "Today"
+        }
+      }
     }
   },
   "solutions": {

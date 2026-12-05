@@ -180,6 +180,7 @@ const PAGES: Page[] = [
   ...GUIDE_PAGES,
   ...TOOL_PAGES,
   ...DOCS_PAGES,
+  { path: "/white-label", priority: 0.7, changeFrequency: "monthly", updated: "2026-12-05" },
   { path: "/partners", priority: 0.6, changeFrequency: "monthly", updated: "2026-11-02" },
   { path: "/changelog", priority: 0.5, changeFrequency: "weekly", updated: CHANGELOG_UPDATED },
   { path: "/about", priority: 0.6, changeFrequency: "monthly", updated: "2026-11-02" },

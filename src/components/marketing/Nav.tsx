@@ -378,6 +378,11 @@ export function Nav({ businesses }: { businesses: NavBusiness[] }) {
           {productPanel}
           {trigger("businesses", t("businesses"))}
           {businessesPanel}
+          {isPageShown("/white-label") && (
+            <Link href="/white-label" className={linkBase} onMouseEnter={() => setMega(null)}>
+              {t("whiteLabel")}
+            </Link>
+          )}
           {trigger("extensions", ux.addOns)}
           {extensionsPanel}
           <Link href="/pricing" className={linkBase} onMouseEnter={() => setMega(null)}>
@@ -479,6 +484,11 @@ export function Nav({ businesses }: { businesses: NavBusiness[] }) {
           <MobileLink href="/extensions" onNavigate={closeAll}>
             {ux.addOns}
           </MobileLink>
+          {isPageShown("/white-label") && (
+            <MobileLink href="/white-label" onNavigate={closeAll}>
+              {t("whiteLabel")}
+            </MobileLink>
+          )}
           <MobileLink href="/pricing" onNavigate={closeAll}>
             {t("pricing")}
           </MobileLink>

@@ -15,6 +15,10 @@ export const EXTRA_FOOTER_LINKS: ReadonlyArray<{
     label: { en: "What's new", ur: "نیا کیا ہے", ar: "ما الجديد" },
   },
   {
+    href: "/white-label",
+    label: { en: "White label", ur: "وائٹ لیبل", ar: "العلامة البيضاء" },
+  },
+  {
     href: "/partners",
     label: { en: "Partners", ur: "پارٹنرز", ar: "الشركاء" },
   },

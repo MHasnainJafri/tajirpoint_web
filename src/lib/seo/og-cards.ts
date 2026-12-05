@@ -111,6 +111,12 @@ export const OG_CARDS: Record<string, OgCard> = {
     sub: "The features we released each month for shops and restaurants, in plain words.",
     pills: ["Monthly", "Restaurants", "Shops"],
   },
+  "white-label": {
+    eyebrow: "White label",
+    title: "Your brand. Our technology.",
+    sub: "Your own ordering website on your own domain, or your own ordering platform for many businesses.",
+    pills: ["Your domain", "Your logo", "No commission"],
+  },
   partners: {
     eyebrow: "Partners",
     title: `Sell, set up or support ${BRAND_NAME}.`,
@@ -271,6 +277,7 @@ const CARD_BY_PATH: Record<string, string> = {
   "/docs": "docs",
   "/changelog": "changelog",
   "/partners": "partners",
+  "/white-label": "white-label",
   "/features/khata": "feature-khata",
   "/features/offline": "feature-offline",
   "/features/accounting": "feature-accounting",

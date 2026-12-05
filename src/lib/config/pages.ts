@@ -43,6 +43,8 @@ const OWN_BRAND_ONLY = [
   "/downloads",
   // Our own customers' stories (Meer's Cafe is a Tajir Point customer).
   "/customers",
+  // Selling the platform under another name is our offer, not a brand's.
+  "/white-label",
 ];
 
 function under(path: string, prefix: string): boolean {
