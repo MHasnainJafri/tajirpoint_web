@@ -35,6 +35,7 @@ const S = defineSections({
   "marketing-site": "Our website, ads and campaign tracking",
   location: "Location data",
   ai: "Optional AI features",
+  "google-business": "Connect Google (Google Business Profile)",
   providers: "Service providers we use",
   sharing: "When we share information",
   transfers: "International transfers",
@@ -224,6 +225,48 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         </p>
       </LegalSection>
 
+      <LegalSection {...S["google-business"]}>
+        <p>
+          A merchant can choose to connect its own Google Business Profile to {legal.product} by
+          signing in with Google. This is optional and only the merchant can start it.
+        </p>
+        <ul>
+          <li>
+            <strong>What we access:</strong> the business locations the merchant manages, their
+            basic details (name, address, Place ID and review link), and the reviews on those
+            locations. We also get the email address of the Google account used to connect.
+          </li>
+          <li>
+            <strong>What we do with it:</strong> show the merchant its reviews and send the replies
+            it writes, keep its review link, and add “Order online” links that open its{" "}
+            {legal.product} order page. We act only on profiles the merchant has connected.
+          </li>
+          <li>
+            <strong>What we never do:</strong> we do not sell this data, use it for advertising or
+            to train AI models, or let people read it except where the merchant asks for support,
+            for security, or where the law requires it.
+          </li>
+          <li>
+            <strong>Disconnecting:</strong> the merchant can disconnect at any time in{" "}
+            {legal.product}, or remove our access at myaccount.google.com/permissions. When the
+            merchant disconnects, we remove our “Order online” links, cancel our Google access and
+            delete the stored Google sign-in tokens.
+          </li>
+        </ul>
+        <p>
+          {legal.product}’s use and transfer to any other app of information received from Google
+          APIs will adhere to the{" "}
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google API Services User Data Policy
+          </a>
+          , including the Limited Use requirements.
+        </p>
+      </LegalSection>
+
       <LegalSection {...S.providers}>
         <p>
           We use trusted service providers to run {legal.product}. They may process personal data
@@ -250,6 +293,10 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           </li>
           <li>
             <strong>Maps and location</strong> — Google Maps Platform.
+          </li>
+          <li>
+            <strong>Google Business Profile</strong> — only when a merchant connects its profile
+            (section 8).
           </li>
           <li>
             <strong>SMS, voice and WhatsApp messaging</strong> — for example Twilio, and
