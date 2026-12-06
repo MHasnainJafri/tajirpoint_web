@@ -40,7 +40,9 @@ const MARK_SRC = brand.ownLogo
 const ACCENT = brand.primary ? accentOnDark() : "#00D27A";
 const PILL_BORDER = brand.primary ? `${accentOnDark()}73` : "rgba(0,210,122,0.45)";
 const GROUND = brand.primary
-  ? `linear-gradient(135deg, ${brand.ink ?? "#111111"} 0%, #0a0a0a 55%, ${brand.ink ?? "#111111"} 100%)`
+  ? brand.dark
+    ? `linear-gradient(135deg, ${brand.dark} 0%, ${brand.dark} 100%)`
+    : `linear-gradient(135deg, ${brand.ink ?? "#111111"} 0%, #0a0a0a 55%, ${brand.ink ?? "#111111"} 100%)`
   : "linear-gradient(135deg, #06140d 0%, #0a0a0a 55%, #07170f 100%)";
 
 /** Shorter titles get bigger type; every title stays readable as a phone thumbnail. */

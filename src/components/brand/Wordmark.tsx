@@ -10,6 +10,17 @@ import { brand } from "@/lib/config/brand";
  */
 export function Wordmark({ size = 32, text = 21 }: { size?: number; text?: number }) {
   // Another brand's build (NEXT_PUBLIC_BRAND_LOGO): its own mark and its name.
+  // A wide logo with the name drawn in (NEXT_PUBLIC_BRAND_WORDMARK): it alone.
+  if (brand.wordmark) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- a small static logo, any host
+      <img
+        src={brand.wordmark}
+        alt={brand.name}
+        style={{ height: Math.round(text * 1.25), width: "auto", flex: "none" }}
+      />
+    );
+  }
   if (brand.ownLogo) {
     return (
       <>
