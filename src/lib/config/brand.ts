@@ -29,6 +29,11 @@
  *   NEXT_PUBLIC_BRAND_ICON          square PNG, 512 px: manifest, apple-touch, structured data
  *   NEXT_PUBLIC_BRAND_PRIMARY       the action colour (hex); hover, soft and text shades mix from it
  *   NEXT_PUBLIC_BRAND_INK           the text/chrome colour (hex)
+ *   NEXT_PUBLIC_BRAND_WORDMARK      wide logo (name drawn in) for the header and footer; when set it
+ *                                   replaces the square mark + typed name there
+ *   NEXT_PUBLIC_BRAND_ACCENT        highlight colour (hex): the accent on dark panels, soft tints,
+ *                                   focus lines. Unset = the primary
+ *   NEXT_PUBLIC_BRAND_DARK          colour of the dark panels and dark buttons (hex). Unset = near-black
  *   NEXT_PUBLIC_BRAND_WEBSITE       production origin; NEXT_PUBLIC_SITE_URL still wins when set
  *   NEXT_PUBLIC_APP_URL             the web app (sign in, sign up at /register)
  *   NEXT_PUBLIC_API_URL             the backend origin (forms, plans, add-ons); /api/v1 is added
@@ -121,6 +126,9 @@ const env = {
   logoOnDark: pick(process.env.NEXT_PUBLIC_BRAND_LOGO_ON_DARK),
   favicon: pick(process.env.NEXT_PUBLIC_BRAND_FAVICON),
   icon: pick(process.env.NEXT_PUBLIC_BRAND_ICON),
+  wordmark: pick(process.env.NEXT_PUBLIC_BRAND_WORDMARK),
+  accent: hex(process.env.NEXT_PUBLIC_BRAND_ACCENT),
+  dark: hex(process.env.NEXT_PUBLIC_BRAND_DARK),
   primary: hex(process.env.NEXT_PUBLIC_BRAND_PRIMARY),
   ink: hex(process.env.NEXT_PUBLIC_BRAND_INK),
   website: pick(process.env.NEXT_PUBLIC_BRAND_WEBSITE),
@@ -275,10 +283,14 @@ export const brand = {
   favicon: env.favicon ?? env.logo ?? "/favicon.svg",
   /** Square raster icon (manifest, apple-touch, Organization logo). */
   icon: env.icon ?? env.logo ?? "/brand/png/logo-512.png",
+  /** Wide logo with the name drawn in (header, footer); undefined = mark + typed name. */
+  wordmark: env.wordmark,
 
   /** Colours; undefined = the site's own palette in globals.css. */
   primary: env.primary,
   ink: env.ink,
+  accent: env.accent,
+  dark: env.dark,
 
   /** Production origin (canonical URLs fall back to it). */
   website,
@@ -351,6 +363,7 @@ export function brandThemeCss(): string {
   const ink = brand.ink;
   if (p) {
     const on = onColour(p);
+    const a = brand.accent ?? p;
     // On the always-dark surfaces the accent must still show: a near-black
     // brand colour (Hey Orders: black and white) turns white there.
     const pd = accentOnDark();
@@ -361,10 +374,13 @@ export function brandThemeCss(): string {
       `--color-emerald: ${p}`,
       `--color-mint-hover: color-mix(in srgb, ${p} 88%, black)`,
       `--color-brand-hover: color-mix(in srgb, ${p} 88%, black)`,
-      // The shade that has to read as text on white (4.5:1 and up).
-      `--color-mint-2: color-mix(in srgb, ${p} 62%, black)`,
-      `--color-mint-soft: color-mix(in srgb, ${p} 10%, white)`,
-      `--color-mint-line: color-mix(in srgb, ${p} 40%, transparent)`,
+      // The shade that has to read as text on white (4.5:1 and up): the
+      // colour itself when it already does (a deep green), else darkened.
+      contrast(p, "#ffffff") >= 4.5
+        ? `--color-mint-2: ${p}`
+        : `--color-mint-2: color-mix(in srgb, ${p} 62%, black)`,
+      `--color-mint-soft: color-mix(in srgb, ${a} ${brand.accent ? 14 : 10}%, white)`,
+      `--color-mint-line: color-mix(in srgb, ${a} ${brand.accent ? 55 : 40}%, transparent)`,
       `--color-on-brand: ${on}`,
       `--color-mint-ink: ${on}`,
     ];
@@ -381,7 +397,10 @@ export function brandThemeCss(): string {
     ];
     rules.push(
       `:root{${light.join(";")}}`,
-      `.on-dark,.dark{${dark.join(";")}}`,
+      // The near-black chips and panels outside an .on-dark wrapper
+      // (bg-[#0A0A0A] in the markup) are dark surfaces too: an icon there in
+      // --color-mint must take the on-dark accent, not the deep brand colour.
+      `.on-dark,.dark,[class~="bg-[#0A0A0A]"]{${dark.join(";")}}`,
       // Buttons filled with the accent set their text as #0A0A0A (right on
       // our mint); for another brand it follows --color-on-brand instead.
       `[class*="bg-[var(--color-mint)]"][class]{color:var(--color-on-brand)}`
@@ -392,6 +411,17 @@ export function brandThemeCss(): string {
       `:root{--color-ink:${ink};--color-ink-2:${ink};--color-forest:${ink};--color-forest-2:${ink}}`
     );
   }
+  const dk = brand.dark;
+  if (dk) {
+    // The near-black panels, cards and buttons (bg-[#0A0A0A] in the markup,
+    // --color-forest) take the brand's dark colour. `~=` matches the whole
+    // class only, so the see-through photo labels (bg-[#0A0A0A]/75) stay.
+    rules.push(
+      `:root{--color-forest:${dk};--color-forest-2:${dk}}`,
+      `.on-dark{--color-bg:${dk};--color-panel:${dk}}`,
+      `[class~="bg-[#0A0A0A]"]{background-color:${dk}}`
+    );
+  }
   return rules.join("\n");
 }
 
@@ -400,7 +430,7 @@ export function brandThemeCss(): string {
  * brand colour, or white when the brand colour is too dark to read there.
  */
 export function accentOnDark(): string {
-  const p = brand.primary ?? "#00D27A";
+  const p = brand.accent ?? brand.primary ?? "#00D27A";
   return contrast(p, "#0a0a0a") >= 3 ? p : "#ffffff";
 }
 
