@@ -8,7 +8,6 @@ import {
   PK_FACTS,
   PK_PAYMENTS,
   PK_TAX_NOTE,
-  PK_UPDATED,
   PRA_ROW,
   SRB_ROW,
 } from "./pk-common";
@@ -23,7 +22,7 @@ const page: LocationPage = {
   summary:
     "Rupees, Urdu screens and receipts, khata, offline billing through power cuts, and an honest view of FBR and provincial tax.",
   seo: {
-    title: "POS System in Pakistan: Urdu, Khata and Offline",
+    title: "POS Software in Pakistan: Urdu, Khata, Offline",
     description: `${BRAND_NAME} POS for Pakistani shops and restaurants: rupees, Urdu screens and receipts, khata, and billing through power cuts. FBR link coming soon.`,
     keywords: [
       "pos system pakistan",
@@ -146,7 +145,8 @@ const page: LocationPage = {
     "peshawar",
     "sialkot",
   ],
-  updated: PK_UPDATED,
+  // Moved to /pk and retitled 12 Dec 2026.
+  updated: "2026-12-12",
 };
 
 export default page;

@@ -87,7 +87,7 @@ export function LocationView({
   const parent = ancestors.at(-1);
   const country = ancestors.find((a) => a.kind === "country");
   const track = `location_${page.slug.replace(/-/g, "_")}`;
-  // Country pages for one kind of business (/pos/pakistan/restaurants…), linked
+  // Country pages for one kind of business (/pk/restaurants…), linked
   // from the country page and every province and city page under it.
   const industries = industriesFor(country?.slug ?? page.slug).filter((p) =>
     isPageShown(industryPath(p))
@@ -95,7 +95,6 @@ export function LocationView({
   const waText = `Hi, I'd like to know how ${BRAND_NAME} works for my business in ${page.kind === "city" ? page.name : page.slug === "uk" ? "the UK" : page.name}.`;
 
   const crumbs = [
-    { label: "Locations", href: "/pos" },
     ...ancestors.map((a) => ({ label: a.label.en, href: locationPath(a.slug) })),
     { label: page.label.en, href: path },
   ];

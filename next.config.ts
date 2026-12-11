@@ -4,6 +4,10 @@ import createNextIntlPlugin from "next-intl/plugin";
 import { LEGACY_SOLUTION_REDIRECTS } from "./src/lib/marketing/businesses";
 import { indexNowKey, securityHeaders as buildSecurityHeaders } from "./src/lib/security/headers";
 import { brand } from "./src/lib/config/brand";
+import { LOCATION_SLUGS } from "./src/content/locations/types";
+
+/** Pakistani provinces and cities, which moved from /pos/<slug> to /pk/<slug>. */
+const PK_PLACE_SLUGS = LOCATION_SLUGS.filter((s) => s !== "pakistan" && s !== "uk");
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
@@ -101,6 +105,13 @@ const nextConfig: NextConfig = {
         ["/data-security", "/security"],
         // Short link for ads and WhatsApp messages.
         ["/demo", "/book-demo"],
+        // Country-first URLs (SEO plan 12 Dec 2026): Pakistan moved from
+        // /pos/pakistan to /pk, its places and businesses to /pk/<slug>, the
+        // UK page to /uk. The /pos hub itself stays.
+        ["/pos/pakistan", "/pk"],
+        ["/pos/pakistan/:industry", "/pk/:industry"],
+        ["/pos/uk", "/uk"],
+        [`/pos/:place(${PK_PLACE_SLUGS.join("|")})`, "/pk/:place"],
       ]),
 
       // Legacy locale prefixes from the pre-redesign site, which ran five

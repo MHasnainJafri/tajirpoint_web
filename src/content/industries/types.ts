@@ -10,7 +10,7 @@ import type {
 } from "@/content/locations/types";
 
 /**
- * One kind of business in one country: /pos/<place>/<industry>
+ * One kind of business in one country: /pk/<industry>
  * (SEO content plan, 4 Nov 2026: "restaurant POS Pakistan", "mobile shop
  * software Pakistan"; laptop shops added by the owner on 2 Dec 2026).
  *

@@ -15,6 +15,10 @@ import { SHOWN_BUSINESS_SLUGS, isBusinessSlug } from "@/lib/marketing/businesses
 const PAKISTAN_ONLY = [
   "/compare",
   "/pos",
+  // The market pages (moved from /pos/<place> on 12 Dec 2026). /uk stays with
+  // them: it was under /pos, which other brands' builds never had.
+  "/pk",
+  "/uk",
   "/guides",
   "/features/khata",
   "/features/e-invoicing",

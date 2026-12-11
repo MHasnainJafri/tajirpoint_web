@@ -572,22 +572,22 @@ const guide: Guide = {
     },
     {
       label: `${BRAND_NAME} in Punjab`,
-      href: "/pos/punjab",
+      href: "/pk/punjab",
       note: "FBR and PRA explained for Punjab businesses",
     },
     {
       label: `${BRAND_NAME} in Sindh`,
-      href: "/pos/sindh",
+      href: "/pk/sindh",
       note: "FBR and SRB explained for Sindh businesses",
     },
     {
       label: `${BRAND_NAME} in Lahore`,
-      href: "/pos/lahore",
+      href: "/pk/lahore",
       note: "Restaurants, cafés and shops in Lahore",
     },
     {
       label: `${BRAND_NAME} in Karachi`,
-      href: "/pos/karachi",
+      href: "/pk/karachi",
       note: "Restaurants, delivery kitchens and wholesalers in Karachi",
     },
     {

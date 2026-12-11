@@ -47,7 +47,7 @@ function TickList({ items }: { items: readonly string[] }) {
 }
 
 /**
- * One business in one country (/pos/pakistan/restaurants…). Server component,
+ * One business in one country (/pk/restaurants…). Server component,
  * no client JS. English copy, kept left-to-right inside the /ur and /ar
  * chrome like the location pages.
  */
@@ -72,7 +72,6 @@ export function IndustryView({
   const waText = `Hi, I run a ${page.label.toLowerCase().replace(/s$/, "")} in ${placeName}. I'd like to see how ${BRAND_NAME} works for us.`;
 
   const crumbs = [
-    { label: "Locations", href: "/pos" },
     { label: place?.label.en ?? placeName, href: locationPath(page.place) },
     { label: page.label, href: path },
   ];

@@ -19,6 +19,7 @@ import {
 import { guidesNavLabel } from "@/content/guides/labels";
 import { FREE_TOOLS_LABEL } from "@/content/tools/tools";
 import { EXTRA_FOOTER_LINKS, footerLabel } from "@/content/extras/footer-links";
+import { RegionLinks } from "@/components/marketing/RegionLinks";
 
 /**
  * Link columns beside the brand block, then a rule and the fine print.
@@ -125,6 +126,7 @@ export function Footer() {
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-[14px] border-t border-[var(--color-line)] pt-5 text-[12px] text-[var(--color-muted)]">
         <span>{brand.copyright ?? t("copyright")}</span>
+        {isPageShown("/pk") && <RegionLinks className={`${TAP} gap-1`} />}
         <span className="flex flex-wrap gap-x-4 gap-y-2 max-md:gap-y-0">
           <Link href="/terms" className={`${TAP} hover:text-[var(--color-ink)]`}>
             {t("links.terms")}

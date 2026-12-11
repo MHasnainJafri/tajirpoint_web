@@ -73,8 +73,44 @@ export function canonicalUrl(path: string, locale: string): string {
  * only canonical; the /ur and /ar copies point at it and carry no hreflang,
  * because hreflang on a non-canonical URL is ignored at best.
  */
+/**
+ * Country versions of one page (SEO plan 12 Dec 2026). The global home page
+ * and Tajir Point Pakistan (/pk) are the same page for two markets, so they
+ * share one hreflang cluster: Google shows /pk to searchers in Pakistan and the
+ * global page everywhere else (x-default). Each page in a pair lists itself
+ * and the other. Add `"/": { …, "en-AE": "/ae" }` and a matching entry the day
+ * another market gets its own home page.
+ */
+export const MARKET_VERSIONS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "/": { "en-PK": "/pk" },
+  "/pk": { "en-PK": "/pk" },
+};
+
+/** The page whose language versions a market page sits beside ("/pk" → "/"). */
+const MARKET_OF: Readonly<Record<string, string>> = { "/pk": "/" };
+
+/** The full hreflang map for a page that has country versions, else undefined. */
+export function marketLanguages(path: string): Record<string, string> | undefined {
+  const markets = MARKET_VERSIONS[path];
+  if (!markets) return undefined;
+  const base = MARKET_OF[path] ?? path;
+  const languages: Record<string, string> = {};
+  for (const l of routing.locales) languages[l] = localeUrl(base, l);
+  for (const [code, marketPath] of Object.entries(markets)) {
+    languages[code] = localeUrl(marketPath, routing.defaultLocale);
+  }
+  languages["x-default"] = localeUrl(base, routing.defaultLocale);
+  return languages;
+}
+
 export function localeAlternates(path: string, locale: string): Metadata["alternates"] {
   const canonical = canonicalUrl(path, locale);
+  const markets = marketLanguages(path);
+  // A market page (/pk) is English only: its /ur and /ar copies redirect, so
+  // only the English URL carries the cluster.
+  if (markets && (isTranslated(path) || locale === routing.defaultLocale)) {
+    return { canonical, languages: markets };
+  }
   if (!isTranslated(path)) {
     return locale === routing.defaultLocale
       ? { canonical, languages: { en: canonical, "x-default": canonical } }
