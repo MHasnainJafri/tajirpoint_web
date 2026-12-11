@@ -14,7 +14,7 @@ const story: CustomerStory = {
   city: "Rawalpindi",
   country: "Pakistan",
   kind: "Fast food café",
-  businessPath: "/pos/pakistan/restaurants",
+  businessPath: "/pk/restaurants",
   summary:
     "A fast food café on Murree Road, Rawalpindi, that takes delivery and pickup orders on its own website, with no app commission.",
   seo: {

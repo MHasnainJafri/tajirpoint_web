@@ -1,7 +1,7 @@
 import type { BusinessSlug } from "@/lib/marketing/businesses";
 
 /**
- * Location pages (/pos and /pos/<place>).
+ * Location pages (hub /pos; markets /pk, /uk; Pakistani places /pk/<place>).
  *
  * These are NOT "swap the city name" doorway pages. Each page carries what is
  * actually different for a shop there: the currency, which tax authority

@@ -1,5 +1,6 @@
 import type { IndustryPage } from "./types";
 import { INDUSTRY_SLUGS } from "./types";
+import { locationPath } from "@/content/locations";
 import restaurants from "./restaurants-pakistan";
 import laptopShops from "./laptop-shops-pakistan";
 import mobileShops from "./mobile-shops-pakistan";
@@ -11,7 +12,7 @@ export { INDUSTRY_SLUGS } from "./types";
 export const INDUSTRY_PAGES: readonly IndustryPage[] = [restaurants, laptopShops, mobileShops];
 
 export function industryPath(page: Pick<IndustryPage, "place" | "slug">): string {
-  return `/pos/${page.place}/${page.slug}`;
+  return `${locationPath(page.place)}/${page.slug}`;
 }
 
 export function getIndustryPage(place: string, slug: string): IndustryPage | undefined {

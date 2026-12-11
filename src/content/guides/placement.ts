@@ -41,41 +41,33 @@ export const GUIDE_PLACEMENT: Readonly<Record<string, readonly string[]>> = {
   "/features/offline": ["choose-restaurant-pos"],
   "/features/van-sales": ["digital-khata", "stock-counting"],
 
-  "/pos/pakistan/restaurants": [
-    "pra-srb-pos-integration",
-    "choose-restaurant-pos",
-    "restaurant-food-cost",
-  ],
-  "/pos/pakistan/laptop-shops": [
-    "best-pos-software-pakistan",
-    "stock-counting",
-    "fbr-pos-integration",
-  ],
-  "/pos/pakistan/mobile-shops": ["best-pos-software-pakistan", "stock-counting", "digital-khata"],
+  "/pk/restaurants": ["pra-srb-pos-integration", "choose-restaurant-pos", "restaurant-food-cost"],
+  "/pk/laptop-shops": ["best-pos-software-pakistan", "stock-counting", "fbr-pos-integration"],
+  "/pk/mobile-shops": ["best-pos-software-pakistan", "stock-counting", "digital-khata"],
 
-  "/pos/pakistan": ["best-pos-software-pakistan", "fbr-pos-integration", "digital-khata"],
-  "/pos/lahore": ["best-pos-software-pakistan", "pra-srb-pos-integration", "fbr-pos-integration"],
-  "/pos/karachi": ["best-pos-software-pakistan", "pra-srb-pos-integration", "fbr-pos-integration"],
-  "/pos/islamabad-rawalpindi": [
+  "/pk": ["best-pos-software-pakistan", "fbr-pos-integration", "digital-khata"],
+  "/pk/lahore": ["best-pos-software-pakistan", "pra-srb-pos-integration", "fbr-pos-integration"],
+  "/pk/karachi": ["best-pos-software-pakistan", "pra-srb-pos-integration", "fbr-pos-integration"],
+  "/pk/islamabad-rawalpindi": [
     "best-pos-software-pakistan",
     "pra-srb-pos-integration",
     "fbr-pos-integration",
   ],
-  "/pos/faisalabad": [
+  "/pk/faisalabad": [
     "best-pos-software-pakistan",
     "pra-srb-pos-integration",
     "fbr-pos-integration",
   ],
-  "/pos/punjab": ["pra-srb-pos-integration", "fbr-pos-integration", "best-pos-software-pakistan"],
-  "/pos/sindh": ["pra-srb-pos-integration", "fbr-pos-integration", "best-pos-software-pakistan"],
-  "/pos/khyber-pakhtunkhwa": [
+  "/pk/punjab": ["pra-srb-pos-integration", "fbr-pos-integration", "best-pos-software-pakistan"],
+  "/pk/sindh": ["pra-srb-pos-integration", "fbr-pos-integration", "best-pos-software-pakistan"],
+  "/pk/khyber-pakhtunkhwa": [
     "fbr-pos-integration",
     "best-pos-software-pakistan",
     "choose-restaurant-pos",
   ],
-  "/pos/peshawar": ["best-pos-software-pakistan", "fbr-pos-integration", "choose-restaurant-pos"],
-  "/pos/sialkot": ["stock-counting", "digital-khata", "fbr-pos-integration"],
-  "/pos/uk": ["choose-restaurant-pos", "restaurant-food-cost", "restaurant-opening-checklist"],
+  "/pk/peshawar": ["best-pos-software-pakistan", "fbr-pos-integration", "choose-restaurant-pos"],
+  "/pk/sialkot": ["stock-counting", "digital-khata", "fbr-pos-integration"],
+  "/uk": ["choose-restaurant-pos", "restaurant-food-cost", "restaurant-opening-checklist"],
 
   "/compare/tajirpoint-vs-paper-khata": ["digital-khata", "excel-to-pos"],
   "/compare/tajirpoint-vs-excel": ["excel-to-pos", "stock-counting"],

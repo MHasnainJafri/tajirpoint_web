@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { isPageShown } from "@/lib/config/pages";
-import { isTranslated, localeUrl } from "@/lib/seo/metadata";
+import { isTranslated, localeUrl, marketLanguages } from "@/lib/seo/metadata";
 import { RESOURCES } from "@/lib/docs/nav";
 import { SHOWN_BUSINESS_SLUGS } from "@/lib/marketing/businesses";
 import { getAddonCatalogue } from "@/lib/marketing/addons";
@@ -95,7 +95,7 @@ const COMPARE_PAGES: Page[] = [
   ),
 ];
 
-/** Location pages: the /pos hub, then one page per country or city. */
+/** Location pages: the /pos hub, then /pk, /uk and the Pakistani places (/pk/<slug>). */
 const LOCATION_PAGES: Page[] = [
   {
     path: LOCATIONS_HUB.path,
@@ -106,12 +106,13 @@ const LOCATION_PAGES: Page[] = [
   ...LOCATIONS.map(
     (l): Page => ({
       path: locationPath(l.slug),
-      priority: 0.7,
+      // /pk is Tajir Point Pakistan, the second home page.
+      priority: l.slug === "pakistan" ? 1.0 : 0.7,
       changeFrequency: "monthly",
       updated: l.updated,
     })
   ),
-  // One kind of business in one country: /pos/pakistan/restaurants…
+  // One kind of business in one country: /pk/restaurants…
   ...INDUSTRY_PAGES.map(
     (p): Page => ({
       path: industryPath(p),
@@ -166,7 +167,7 @@ const TOOL_PAGES: Page[] = [
 ];
 
 const PAGES: Page[] = [
-  { path: "/", priority: 1.0, changeFrequency: "weekly", updated: "2026-11-01" },
+  { path: "/", priority: 1.0, changeFrequency: "weekly", updated: "2026-12-12" },
   { path: "/pricing", priority: 0.9, changeFrequency: "monthly", updated: "2026-11-01" },
   { path: "/book-demo", priority: 0.8, changeFrequency: "monthly", updated: "2026-11-02" },
   { path: "/get-a-call", priority: 0.8, changeFrequency: "monthly", updated: "2026-11-02" },
@@ -218,17 +219,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // (see TRANSLATED_PATHS), and a sitemap must not list non-canonical URLs.
   //
   // `priority` and `changefreq` are ignored by Google; Bing still reads them.
-  return pages.flatMap(({ path, priority, changeFrequency, updated }) => {
+  return pages.flatMap(({ path, priority, changeFrequency, updated }): MetadataRoute.Sitemap => {
     const lastModified = new Date(`${updated}T00:00:00Z`);
+    // Country versions (/ ↔ /pk) carry the same cluster as the page head.
+    const markets = marketLanguages(path);
     if (!isTranslated(path)) {
       return [
-        { url: localeUrl(path, routing.defaultLocale), lastModified, changeFrequency, priority },
+        {
+          url: localeUrl(path, routing.defaultLocale),
+          lastModified,
+          changeFrequency,
+          priority,
+          ...(markets && { alternates: { languages: markets } }),
+        },
       ];
     }
-    const languages = Object.fromEntries([
-      ...routing.locales.map((l) => [l, localeUrl(path, l)]),
-      ["x-default", localeUrl(path, routing.defaultLocale)],
-    ]);
+    const languages =
+      markets ??
+      Object.fromEntries([
+        ...routing.locales.map((l) => [l, localeUrl(path, l)]),
+        ["x-default", localeUrl(path, routing.defaultLocale)],
+      ]);
     return routing.locales.map((locale) => ({
       url: localeUrl(path, locale),
       lastModified,

@@ -42,8 +42,19 @@ export function isLocationSlug(value: string): value is LocationSlug {
   return (LOCATION_SLUGS as readonly string[]).includes(value);
 }
 
+/**
+ * Country-first URLs (SEO plan 12 Dec 2026): the global site lives at the root,
+ * each market under its two-letter ISO code. Pakistan is /pk, its provinces and
+ * cities /pk/<slug>; the UK is /uk. The old /pos/<slug> URLs 301 here
+ * (next.config.ts LOCATION_MOVES). Adding a market = a code here + a page file.
+ */
+export const MARKET_PREFIX: Partial<Record<LocationSlug, string>> = {
+  pakistan: "/pk",
+  uk: "/uk",
+};
+
 export function locationPath(slug: LocationSlug): string {
-  return `/pos/${slug}`;
+  return MARKET_PREFIX[slug] ?? `/pk/${slug}`;
 }
 
 /** The hub page (/pos). */
