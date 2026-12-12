@@ -162,7 +162,7 @@ const page: IndustryPage = {
       ...PK_PAYMENTS,
       heading: "Getting paid on a big ticket",
       intro:
-        "A laptop sale is often paid in parts: some cash, some bank transfer, a cheque for the rest. All of that works today on one bill. The wallet add-ons below show their live status.",
+        "A laptop sale is often paid in parts: some cash, some bank transfer, a cheque for the rest. All of that works today on one bill.",
       now: [
         "Split one bill across cash, transfer, card and cheque",
         "Post-dated cheques with due dates, cleared or bounced",
@@ -200,7 +200,6 @@ const page: IndustryPage = {
       "No single timeline screen for one laptop: its cost, upgrades and sale are recorded, but on separate screens.",
       "Cheque reminders show on the owner's home screen; they are not sent to the customer automatically.",
       "No FBR connection yet: we record the tax but do not send invoices to FBR.",
-      "JazzCash and Easypaisa payment add-ons are not live.",
     ],
   },
   faqs: [
@@ -231,7 +230,7 @@ const page: IndustryPage = {
     sub: "Book a free demo and we will show serials, upgrades and used laptop buying on your own models.",
   },
   cities: ["lahore", "karachi", "islamabad-rawalpindi", "peshawar", "faisalabad"],
-  updated: "2026-12-02",
+  updated: "2026-12-12",
 };
 
 export default page;

@@ -94,15 +94,16 @@ export const PK_TAX_NOTE = `Tax rules change, and which ones apply depends on yo
 export const PK_PAYMENTS: AddonBlock = {
   id: "payments",
   heading: "Getting paid in Pakistan",
-  intro:
-    "Most of this works today without any add-on. The add-ons below let customers pay online and mark the bill paid by themselves; their status comes straight from our system.",
+  intro: "All of this works today, with no add-on.",
   now: [
     "Cash, with whole-rupee change",
     "Card machine, bank transfer, Raast or wallet transfer: type the reference on the bill",
     "Khata: put the bill on the customer's account and collect later",
     "Cheques, and one bill split across several payment methods",
   ],
-  addons: ["jazzcash-payments", "easypaisa-payments", "hbl-payments"],
+  // Owner 12 Dec 2026: no online payment gateway in Pakistan yet, so no
+  // JazzCash / Easypaisa / HBLPay "coming soon" rows on Pakistani pages.
+  addons: [],
 };
 
 /** Couriers and delivery for Pakistani pages that sell or deliver beyond the counter. */
@@ -126,8 +127,7 @@ export const PK_FAQ_FBR: LocationFaq = {
 
 export const PK_FAQ_WALLETS: LocationFaq = {
   q: "Can I take JazzCash or Easypaisa payments?",
-  a: (status) =>
-    `Yes, as a payment you record: the customer sends the money and the cashier types the transaction reference on the bill. The JazzCash add-on (${status("jazzcash-payments")}) and the Easypaisa add-on (${status("easypaisa-payments")}) will let customers pay from their wallet and mark the bill paid automatically.`,
+  a: "Yes, as a payment you record: the customer sends the money to your JazzCash or Easypaisa account and the cashier types the transaction reference on the bill.",
 };
 
 export const PK_FAQ_URDU: LocationFaq = {

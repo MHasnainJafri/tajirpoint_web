@@ -179,7 +179,6 @@ const page: IndustryPage = {
       "No PTA or DIRBS connection: the PTA status is what you record, we do not check it with PTA.",
       "The sales list does not search by IMEI yet; find a sold phone by IMEI from the repair and claim screens.",
       "Instalment reminders are not sent automatically; the overdue list tells you who to call.",
-      "JazzCash and Easypaisa payment add-ons are not live; record wallet payments with their reference.",
       "No FBR connection yet: we record the tax but do not send invoices to FBR.",
     ],
   },
@@ -208,7 +207,7 @@ const page: IndustryPage = {
     sub: "Book a free demo and we will show IMEI and PTA tracking, repairs and instalments on your own stock.",
   },
   cities: ["lahore", "karachi", "islamabad-rawalpindi", "peshawar", "faisalabad"],
-  updated: "2026-12-02",
+  updated: "2026-12-12",
 };
 
 export default page;
