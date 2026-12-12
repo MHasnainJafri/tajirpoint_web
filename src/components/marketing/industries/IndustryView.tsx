@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { CtaPanel } from "@/components/design/primitives";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -154,6 +155,51 @@ export function IndustryView({
             ))}
           </dl>
         </section>
+
+        {/* ── Walkthrough: one order across real screens ───────── */}
+        {page.walkthrough && (
+          <section aria-labelledby="walkthrough-title" className={section}>
+            <h2 id="walkthrough-title" className={h2}>
+              {page.walkthrough.heading}
+            </h2>
+            {page.walkthrough.intro && (
+              <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.65] text-[var(--color-body)]">
+                {page.walkthrough.intro}
+              </p>
+            )}
+            <ol className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-3">
+              {page.walkthrough.steps.map((step) => (
+                <li key={step.title} className={`${card} flex flex-col gap-4`}>
+                  <div>
+                    <h3 className="text-[17px] font-bold tracking-[-0.01em] text-[var(--color-ink)]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--color-body)]">
+                      {step.text}
+                    </p>
+                  </div>
+                  <figure className="mt-auto overflow-hidden rounded-[12px] border border-[var(--color-line-2)] bg-[var(--color-bg-3)]">
+                    <Image
+                      src={step.image.src}
+                      alt={step.image.alt}
+                      width={step.image.width}
+                      height={step.image.height}
+                      loading="lazy"
+                      sizes={
+                        step.image.frame === "phone" ? "260px" : "(max-width: 900px) 100vw, 600px"
+                      }
+                      className={
+                        step.image.frame === "phone"
+                          ? "mx-auto block h-auto w-full max-w-[260px]"
+                          : "block h-auto w-full"
+                      }
+                    />
+                  </figure>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         {/* ── Features ─────────────────────────────────────────── */}
         <section aria-labelledby="features-title" className={section}>

@@ -77,6 +77,56 @@ const page: IndustryPage = {
         "The desktop till keeps taking orders with no internet, and kitchen screens keep working over the shop Wi-Fi.",
     },
   ],
+  walkthrough: {
+    heading: "One order, from the counter to the kitchen",
+    intro: `These are real ${BRAND_NAME} screens from our demo café. Follow one takeaway order and one online order.`,
+    steps: [
+      {
+        title: "1. Take the order at the counter",
+        text: "Tap the items, add the sauce, and pick dine-in, takeaway or delivery. Charge now, or send it to the kitchen and take payment later.",
+        image: {
+          src: "/images/walkthrough/restaurants-pakistan/tajir-point-restaurant-pos-takeaway-order.jpg",
+          alt: "Tajir Point restaurant POS: burger and broast menu with prices in rupees, and a takeaway order of a Zingister Burger with Cold Garlic sauce and a Full Broast, total Rs2,830",
+          width: 1456,
+          height: 825,
+          frame: "wide",
+        },
+      },
+      {
+        title: "2. The kitchen sees it at once",
+        text: "Each order shows on the kitchen screen with its add-ons in colour and a timer. The cook taps Mark ready when it is done.",
+        image: {
+          src: "/images/walkthrough/restaurants-pakistan/tajir-point-kitchen-display-tickets.png",
+          alt: "Tajir Point kitchen display: three tickets for a table and two takeaway tokens, each with items, sauces, a timer and a Mark ready button",
+          width: 1547,
+          height: 405,
+          frame: "wide",
+        },
+      },
+      {
+        title: "3. Customers order on your own website",
+        text: "Share your link on WhatsApp, Instagram and Facebook. Customers see your menu, photos and deals, and can pay cash on delivery. No commission per order.",
+        image: {
+          src: "/images/walkthrough/restaurants-pakistan/tajir-point-own-order-website-phone.jpg",
+          alt: "A café's own Tajir Point order website on a phone: deal banner, menu categories, search and popular items with prices in rupees",
+          width: 645,
+          height: 950,
+          frame: "phone",
+        },
+      },
+      {
+        title: "4. The Order Desk rings until someone accepts",
+        text: "The online order shows how it is paid and who delivers it, with a countdown to answer. Accept, and it goes to the kitchen like a counter order.",
+        image: {
+          src: "/images/walkthrough/restaurants-pakistan/tajir-point-order-desk-new-online-order.png",
+          alt: "Tajir Point Order Desk: a new online delivery order for Rs900, own rider, cash, with Accept and Reject buttons and an answer countdown",
+          width: 720,
+          height: 430,
+          frame: "wide",
+        },
+      },
+    ],
+  },
   features: {
     heading: "What a restaurant in Pakistan needs from its POS",
     intro: `The same ${BRAND_NAME} runs dine-in, takeaway and delivery. These are the parts Pakistani restaurant owners ask about first.`,
@@ -246,7 +296,7 @@ const page: IndustryPage = {
     sub: "Book a free demo with your own menu. We set up your deals, your kitchen tickets and your order website with you.",
   },
   cities: ["lahore", "karachi", "islamabad-rawalpindi", "faisalabad", "peshawar"],
-  updated: "2026-12-02",
+  updated: "2026-12-12",
 };
 
 export default page;
