@@ -118,6 +118,48 @@
       "file": "brand-magento.svg",
       "source": "https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/magento.svg",
       "distribution": "Simple Icons 11.15.0"
+    },
+    {
+      "name": "Instagram",
+      "file": "brand-instagram.svg",
+      "source": "https://about.meta.com/brand/resources/instagram",
+      "distribution": "Simple Icons 16.40.0 (CC0); original brand geometry, brand color",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "name": "Facebook",
+      "file": "brand-facebook.svg",
+      "source": "https://about.meta.com/brand/resources/facebook/logo",
+      "distribution": "Simple Icons 16.40.0 (CC0); original brand geometry, brand color",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "name": "Android",
+      "file": "brand-android.svg",
+      "source": "https://developer.android.com/distribute/marketing-tools/brand-guidelines",
+      "distribution": "Simple Icons 16.40.0 (CC0); original brand geometry, brand color",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "name": "Apple",
+      "file": "brand-apple.svg",
+      "source": "https://www.apple.com",
+      "distribution": "Simple Icons 16.40.0 (CC0); original brand geometry",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "name": "Windows",
+      "file": "brand-windows.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg",
+      "distribution": "Wikimedia Commons (public domain, simple geometry); Microsoft trademark",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "name": "Raast",
+      "file": "brand-raast.png",
+      "source": "https://www.sbp.org.pk/assets/images/raast-logo.svg",
+      "distribution": "State Bank of Pakistan Raast page; embedded PNG extracted and resized to 120 px",
+      "retrieved": "2026-12-12"
     }
   ]
 }
