@@ -1,18 +1,5 @@
 import type { IndustryPage } from "./types";
-import {
-  KPRA_ROW,
-  PK_FACT_CURRENCY,
-  PK_FAQ_WALLETS,
-  PK_PAYMENTS,
-  PK_TAX_NOTE,
-  PRA_ROW,
-  PROVINCE_CHECKED,
-  SRB_ROW,
-  SRC_KPRA_RIMS,
-  SRC_PRA_FISCAL_DEVICE,
-  SRC_PRA_HOME,
-  SRC_SRB_HOME,
-} from "@/content/locations/pk-common";
+import { PK_FACT_CURRENCY, PK_FAQ_WALLETS, PK_PAYMENTS } from "@/content/locations/pk-common";
 import { BRAND_NAME } from "@/lib/config/brand";
 
 // Checked 2 Dec 2026 against origin/main (backend d6e51cc7, web 9acbb7c7,
@@ -27,6 +14,10 @@ import { BRAND_NAME } from "@/lib/config/brand";
 //  - Foodpanda for restaurants NOT built (order_channels/registry.py)
 //  - no PRA/SRB/KPRA link; fbr-integration "coming soon"
 //  - order page needs the Shop plan or above (configure_plans.py)
+// Owner 12 Dec 2026: show only what we have. No PRA/SRB/KPRA cards, no
+// Foodpanda section, no "coming soon" payment add-ons on this page. The one
+// honest PRA/SRB line stays in notYet and the FAQ, because Punjab and Sindh
+// restaurants ask before they switch.
 
 const page: IndustryPage = {
   place: "pakistan",
@@ -34,10 +25,10 @@ const page: IndustryPage = {
   business: "restaurants",
   label: "Restaurants",
   summary:
-    "Restaurant POS for Pakistan: deals and meal upgrades, your own delivery website with no commission, Urdu kitchen tickets, riders, and honest PRA/SRB status.",
+    "Restaurant POS for Pakistan: deals and meal upgrades, your own delivery website with no commission, Urdu kitchen tickets, riders and offline tills.",
   seo: {
     title: "Restaurant POS in Pakistan",
-    description: `Restaurant POS software for Pakistan: deals and combos, your own online order website with cash on delivery and no commission, Urdu kitchen tickets, riders, offline tills and honest PRA/SRB notes.`,
+    description: `Restaurant POS software for Pakistan: deals and combos, your own online order website with cash on delivery and no commission, Urdu kitchen tickets, riders and tills that keep working offline.`,
     keywords: [
       "restaurant pos pakistan",
       "best restaurant pos in pakistan",
@@ -207,29 +198,15 @@ const page: IndustryPage = {
     slug: "meers-cafe",
     line: "A fast food café on Murree Road that takes delivery and pickup orders on its own website, with free delivery within 2 km.",
   },
-  tax: {
-    heading: "PRA, SRB and KPRA: where we stand",
-    intro: `Restaurants pay sales tax on services to their province: PRA in Punjab, SRB in Sindh, KPRA in Khyber Pakhtunkhwa, and FBR in Islamabad. ${BRAND_NAME} puts the right tax rate on every bill and gives you tax reports, but it does not send invoices to any of these authorities yet.`,
-    rows: [PRA_ROW, SRB_ROW, KPRA_ROW],
-    note: `If your authority has told you to connect your POS to its system, talk to us before you switch, so you are not left without a connection. Our PRA and SRB guide explains what each one asks for. ${PK_TAX_NOTE}`,
-  },
   blocks: [
     {
       ...PK_PAYMENTS,
       heading: "Getting paid: cash, cards and wallets",
       intro:
-        "Most restaurant payments in Pakistan are cash, card machine or a wallet transfer, and all of these work today. The add-ons below will let customers pay online and mark the order paid by themselves; their status comes straight from our system.",
+        "Most restaurant payments in Pakistan are cash, card machine or a wallet transfer, and all of these work today.",
     },
   ],
   sections: [
-    {
-      id: "foodpanda",
-      heading: "Foodpanda and your own orders",
-      paragraphs: [
-        `Many restaurants stay on Foodpanda for new customers. ${BRAND_NAME} does not connect to Foodpanda yet, so Foodpanda orders are still taken on the Foodpanda tablet and rung up at the counter.`,
-        "Your regulars are different. They already know you, so send them to your own order website: the same menu and deals, and no commission on the order. Print the website address on every receipt and delivery slip so walk-in customers take it home.",
-      ],
-    },
     {
       id: "load-shedding",
       heading: "When the power or the internet goes",
@@ -257,8 +234,6 @@ const page: IndustryPage = {
     intro: "Better you hear it now than after you switch.",
     items: [
       "No PRA, SRB or KPRA connection: we record the tax, but we do not send invoices to the authority.",
-      "No Foodpanda connection for restaurants: Foodpanda orders stay on the Foodpanda tablet.",
-      "JazzCash and Easypaisa payments inside the order website are not live; customers pay cash on delivery, or pay you by transfer and you note the reference.",
       "Customer ordering app in your own brand: coming soon.",
     ],
   },
@@ -289,8 +264,6 @@ const page: IndustryPage = {
     },
     PK_FAQ_WALLETS,
   ],
-  sources: [SRC_PRA_HOME, SRC_PRA_FISCAL_DEVICE, SRC_SRB_HOME, SRC_KPRA_RIMS],
-  checked: { ...PROVINCE_CHECKED },
   cta: {
     headline: `Run your restaurant on ${BRAND_NAME}.`,
     sub: "Book a free demo with your own menu. We set up your deals, your kitchen tickets and your order website with you.",

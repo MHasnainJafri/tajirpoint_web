@@ -324,7 +324,7 @@ export function IndustryView({
               <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.65] text-[var(--color-body)]">
                 {block.intro}
               </p>
-              <div className="mt-6 grid gap-3 lg:grid-cols-2">
+              <div className={`mt-6 grid gap-3 ${rows.length > 0 ? "lg:grid-cols-2" : ""}`}>
                 <div className={card}>
                   <h3 className="text-[16px] font-bold text-[var(--color-ink)]">Works today</h3>
                   <TickList items={block.now} />
