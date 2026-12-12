@@ -33,6 +33,23 @@ export interface IndustryFeature {
   bullets: string[];
 }
 
+/** One step of a real walkthrough: a true screen from a demo shop. */
+export interface WalkthroughStep {
+  title: string;
+  /** What happens on this screen, in one or two plain sentences. */
+  text: string;
+  image: {
+    /** Under /public, named for what it shows (tajir-point-kitchen-display-…). */
+    src: string;
+    /** Describes the screen itself, not "screenshot". */
+    alt: string;
+    width: number;
+    height: number;
+    /** "phone" draws a narrow column; "wide" fills the card. */
+    frame: "phone" | "wide";
+  };
+}
+
 export interface IndustryPage {
   /** The country page this sits under. */
   place: Extract<LocationSlug, "pakistan">;
@@ -48,6 +65,12 @@ export interface IndustryPage {
   og: { eyebrow: string; title: string; sub: string; pills: string[] };
   hero: { eyebrow: string; headline: string; sub: string };
   facts: LocationFact[];
+  /**
+   * One order followed across real screens (SEO plan 12 Dec 2026: show the
+   * product, not only describe it). Screens come from a demo shop, never a
+   * real customer's orders.
+   */
+  walkthrough?: { heading: string; intro?: string; steps: WalkthroughStep[] };
   features: { heading: string; intro?: string; items: IndustryFeature[] };
   tax?: { heading: string; intro: string; rows: TaxRow[]; note?: string };
   blocks?: AddonBlock[];
