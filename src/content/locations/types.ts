@@ -1,3 +1,4 @@
+import type { BrandMarkId } from "@/components/marketing/BrandMarks";
 import type { BusinessSlug } from "@/lib/marketing/businesses";
 
 /**
@@ -70,6 +71,8 @@ export interface AddonBlock {
   now: string[];
   /** Add-on slugs from the backend catalogue; unknown slugs are skipped. */
   addons: string[];
+  /** Real logos of what `now` names (ways to pay), shown as a row of chips. */
+  marks?: BrandMarkId[];
 }
 
 export interface LocationBusiness {
@@ -83,6 +86,8 @@ export interface LocationSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  /** Real logos of what the section names, shown under the text. */
+  marks?: { label: string; ids: BrandMarkId[] };
 }
 
 /** `status("fbr-integration")` → "coming soon", "available now", … */

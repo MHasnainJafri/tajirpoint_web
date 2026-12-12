@@ -1,3 +1,4 @@
+import type { BrandMarkId } from "@/components/marketing/BrandMarks";
 import type { BusinessSlug } from "@/lib/marketing/businesses";
 import type {
   AddonBlock,
@@ -31,6 +32,8 @@ export interface IndustryFeature {
   /** One sentence: what it means for the owner. */
   benefit: string;
   bullets: string[];
+  /** Real logos of what the card names, shown under the benefit. */
+  marks?: { label: string; ids: BrandMarkId[] };
 }
 
 /** One step of a real walkthrough: a true screen from a demo shop. */

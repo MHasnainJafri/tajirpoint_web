@@ -139,6 +139,7 @@ const page: IndustryPage = {
         title: "Your own order website, no commission",
         benefit:
           "Share one link on WhatsApp, Instagram and Facebook. Customers order from you, and the money and the customer's number stay with you.",
+        marks: { label: "Share your link on", ids: ["whatsapp", "instagram", "facebook"] },
         bullets: [
           "Menu with photos, sizes, add-ons and deals",
           "Delivery and pickup, cash on delivery by default",
@@ -214,6 +215,7 @@ const page: IndustryPage = {
         `The ${BRAND_NAME} desktop app for Windows and Mac keeps every till taking orders with no internet. Kitchen screens keep working over your shop Wi-Fi through the desktop till, and everything syncs when the line is back.`,
         "Online orders need the internet to reach you, so keep a mobile data connection or a backup line on the Order Desk tablet.",
       ],
+      marks: { label: "Tills run on", ids: ["windows", "mac", "android"] },
       bullets: [
         "Desktop till takes orders offline",
         "Kitchen screens work over shop Wi-Fi",

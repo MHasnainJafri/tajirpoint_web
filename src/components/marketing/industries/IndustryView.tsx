@@ -11,6 +11,7 @@ import {
   statusPhrase,
 } from "@/components/marketing/locations/LocationView";
 import { RelatedGuides } from "@/components/marketing/guides/RelatedGuides";
+import { BrandMarks } from "@/components/marketing/BrandMarks";
 import { BUSINESSES, OFFER_LINE } from "@/lib/marketing/businesses";
 import type { Addon } from "@/lib/marketing/addons";
 import { legal, siteConfig, whatsappLink } from "@/lib/config/site";
@@ -220,6 +221,7 @@ export function IndustryView({
                 <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--color-body)]">
                   {f.benefit}
                 </p>
+                {f.marks && <BrandMarks ids={f.marks.ids} label={f.marks.label} className="mt-4" />}
                 <TickList items={f.bullets} />
               </li>
             ))}
@@ -324,6 +326,9 @@ export function IndustryView({
               <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.65] text-[var(--color-body)]">
                 {block.intro}
               </p>
+              {block.marks && (
+                <BrandMarks ids={block.marks} label="Ways to get paid" className="mt-5" />
+              )}
               <div className={`mt-6 grid gap-3 ${rows.length > 0 ? "lg:grid-cols-2" : ""}`}>
                 <div className={card}>
                   <h3 className="text-[16px] font-bold text-[var(--color-ink)]">Works today</h3>
@@ -370,6 +375,7 @@ export function IndustryView({
                 {p}
               </p>
             ))}
+            {s.marks && <BrandMarks ids={s.marks.ids} label={s.marks.label} className="mt-5" />}
             {s.bullets && <TickList items={s.bullets} />}
           </section>
         ))}

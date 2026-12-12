@@ -104,6 +104,7 @@ export const PK_PAYMENTS: AddonBlock = {
   // Owner 12 Dec 2026: no online payment gateway in Pakistan yet, so no
   // JazzCash / Easypaisa / HBLPay "coming soon" rows on Pakistani pages.
   addons: [],
+  marks: ["cash", "card", "bank", "raast", "jazzcash", "easypaisa"],
 };
 
 /** Couriers and delivery for Pakistani pages that sell or deliver beyond the counter. */
