@@ -13,9 +13,12 @@ import { siteConfig } from "@/lib/config/site";
  */
 export async function RetailPlans({
   locale,
+  pk = false,
   className = "mt-[clamp(56px,8vw,96px)]",
 }: {
   locale?: string;
+  /** Pakistani pages: rupee prices for everyone. */
+  pk?: boolean;
   className?: string;
 }) {
   const current = await getLocale();
@@ -34,7 +37,7 @@ export async function RetailPlans({
       className={`scroll-mt-[86px] ${className}`}
     >
       <RetailHeading title={t("title")} sub={t("sub")} id="retail-plans-title" />
-      <PlanCards plans={plans} labels={labels} signupUrl={siteConfig.signupUrl} compact />
+      <PlanCards plans={plans} labels={labels} signupUrl={siteConfig.signupUrl} compact pk={pk} />
       <p className="mt-5 text-center text-[14px]">
         <Link
           href="/pricing"

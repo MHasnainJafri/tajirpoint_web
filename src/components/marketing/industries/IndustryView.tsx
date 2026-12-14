@@ -245,7 +245,7 @@ export function IndustryView({
         {page.business === "restaurants" ? (
           <RestaurantPlan prices="pkr" locale="en" />
         ) : (
-          <RetailPlans locale="en" />
+          <RetailPlans locale="en" pk />
         )}
 
         {/* ── Customer story ───────────────────────────────────── */}

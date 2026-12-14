@@ -7,11 +7,12 @@ import {
   getPricing,
   hasLimits,
   pkrLabel,
+  hasPkrPrices,
   planPriceLabel,
   type MarketingPlan,
 } from "@/lib/api/plans";
 import { PlanCards } from "./PlanCards";
-import { PkrPrice } from "./PkrPrice";
+import { PkPriceSwap } from "./PkrPrice";
 import { getPlanLabels } from "./planLabels";
 import { localizePlans } from "@/content/i18n/plans";
 import { RetailHeading } from "./RetailPlans";
@@ -66,7 +67,7 @@ export async function Pricing({
         <>
           <PlanCards plans={plans} labels={labels} signupUrl={siteConfig.signupUrl} />
           <p className="mx-auto mt-5 max-w-[70ch] text-center text-[13px] text-[var(--color-muted)]">
-            {t("plansNote")}
+            <PkPriceSwap usd={t("plansNote")} pkr={hasPkrPrices(plans) ? t("plansNotePk") : null} />
           </p>
           {showCompare && hasLimits(plans) && <CompareTable plans={plans} t={t} />}
         </>
@@ -89,17 +90,15 @@ function CompareTable({ plans, t }: { plans: MarketingPlan[]; t: T }) {
   const rows: Array<{ label: string; cell: (p: MarketingPlan) => ReactNode }> = [
     {
       label: t("compare.price"),
-      cell: (p) => (
-        <>
-          {`${planPriceLabel(p)}${p.is_priced ? ` ${t("perMonth")}` : ""}`}
-          {/* PKR for visitors in Pakistan, only when the plan has one. */}
-          <PkrPrice
-            amount={pkrLabel(p, "monthly")}
-            period={t("perMonth")}
-            className="block text-[13px] text-[var(--color-ink-3)]"
+      cell: (p) => {
+        const pkr = pkrLabel(p, "monthly");
+        return (
+          <PkPriceSwap
+            usd={`${planPriceLabel(p)}${p.is_priced ? ` ${t("perMonth")}` : ""}`}
+            pkr={pkr && `${pkr} ${t("perMonth")}`}
           />
-        </>
-      ),
+        );
+      },
     },
     { label: t("compare.shops"), cell: (p) => limitCell(p.limits?.shops, t) },
     { label: t("compare.users"), cell: (p) => limitCell(p.limits?.users, t) },
