@@ -371,7 +371,7 @@ export function LocationView({
         {page.countryCode === "PK" && (
           <>
             <RestaurantPlan prices="pkr" locale="en" />
-            <RetailPlans locale="en" />
+            <RetailPlans locale="en" pk />
           </>
         )}
 

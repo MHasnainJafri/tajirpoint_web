@@ -575,7 +575,8 @@
         "extAll": "All"
       },
       "jumpRetail": "Shops and retail",
-      "jumpRestaurants": "Restaurants"
+      "jumpRestaurants": "Restaurants",
+      "plansNotePk": "In Pakistan, plans are billed in rupees and can be cancelled any time, with a 15-day refund window on payments."
     },
     "faq": {
       "headline": "Questions merchants ask us",
@@ -645,7 +646,7 @@
           "items": {
             "0": {
               "q": "Which plans are there?",
-              "a": "Shop ($29 a month) for one restaurant or store that sells every day, Business ($79 a month) for several branches, and Enterprise for chains and franchises. Plans are billed in US dollars."
+              "a": "Shop ($29 a month, Rs 5,000 in Pakistan) for one small shop: POS, stock and khata. Business ($79 a month, Rs 15,000 in Pakistan) for several branches, with your own website and order page. Restaurants have their own plan with full setup and support. Enterprise is for chains and franchises."
             },
             "1": {
               "q": "Can I cancel, or get a refund?",

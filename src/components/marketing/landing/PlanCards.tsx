@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { Stroke, Tick } from "./Stroke";
 import { PlanBilling } from "./PlanBilling";
-import { PkrPrice } from "./PkrPrice";
+import { PkPriceSwap } from "./PkrPrice";
 import {
   annualAmount,
   annualMonthsSaved,
@@ -38,12 +38,15 @@ export function PlanCards({
   labels,
   signupUrl,
   compact = false,
+  pk = false,
 }: {
   plans: MarketingPlan[];
   labels: PlanCardLabels;
   signupUrl: string;
   /** Business pages show a shorter teaser: three bullets, no "not included". */
   compact?: boolean;
+  /** Pakistani pages: rupee prices for everyone (else only for visitors in Pakistan). */
+  pk?: boolean;
 }) {
   const showToggle = !compact && plans.some((p) => annualAmount(p) !== null);
 
@@ -69,6 +72,7 @@ export function PlanCards({
             labels={labels}
             signupUrl={signupUrl}
             compact={compact}
+            pk={pk}
           />
         ))}
       </div>
@@ -86,11 +90,13 @@ function PlanCard({
   labels,
   signupUrl,
   compact,
+  pk,
 }: {
   plan: MarketingPlan;
   labels: PlanCardLabels;
   signupUrl: string;
   compact: boolean;
+  pk: boolean;
 }) {
   const dark = plan.highlighted;
   const free = isFreePlan(plan);
@@ -121,7 +127,8 @@ function PlanCard({
     "data-contact-sales": contactSales ? "1" : "0",
   };
   const periodCls = `text-[14px] font-semibold ${dark ? "text-[var(--color-mint)]" : "text-[var(--color-muted)]"}`;
-  const pkrCls = `relative -mt-2 text-[14px] font-semibold ${dark ? "text-white/80" : "text-[var(--color-ink-3)]"}`;
+  const pkrMonthly = pkrLabel(plan, "monthly");
+  const pkrAnnual = pkrLabel(plan, "annual");
   const priceCls = (text: string) =>
     `font-extrabold leading-none tracking-[-0.04em] ${
       free && !plan.is_priced && text.length > 8
@@ -158,18 +165,60 @@ function PlanCard({
       </div>
 
       <div className="relative flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        {/* Monthly (default). Plans not sold yearly keep this in both modes. */}
+        {/* Monthly (default). Plans not sold yearly keep this in both modes.
+            In Pakistan the rupee price replaces the dollar one (PkPriceSwap,
+            a small client island; the cards stay server HTML). */}
         <span className={yearlyAmount !== null ? `contents ${MONTHLY_ONLY}` : "contents"}>
-          <span className={priceCls(price)}>
-            <bdi>{price}</bdi>
-          </span>
-          {period && <span className={periodCls}>{period}</span>}
+          <PkPriceSwap
+            force={pk}
+            usd={
+              <>
+                <span className={priceCls(price)}>
+                  <bdi>{price}</bdi>
+                </span>
+                {period && <span className={periodCls}>{period}</span>}
+              </>
+            }
+            pkr={
+              pkrMonthly && (
+                <>
+                  <span className={priceCls("")}>
+                    <bdi dir="ltr" className="whitespace-nowrap">
+                      {pkrMonthly}
+                    </bdi>
+                  </span>
+                  <span className={periodCls}>{labels.perMonth}</span>
+                </>
+              )
+            }
+          />
         </span>
-        {/* Yearly: the API's own annual_price, never a computed discount. */}
+        {/* Yearly: the API's own annual price, never a computed discount. */}
         {yearlyAmount !== null && (
           <span className={ANNUAL_ONLY}>
-            <span className={priceCls("")}>{formatMoney(yearlyAmount, plan.currency_code)}</span>
-            <span className={periodCls}>{labels.perYear}</span>
+            <PkPriceSwap
+              force={pk}
+              usd={
+                <>
+                  <span className={priceCls("")}>
+                    {formatMoney(yearlyAmount, plan.currency_code)}
+                  </span>
+                  <span className={periodCls}>{labels.perYear}</span>
+                </>
+              }
+              pkr={
+                pkrAnnual && (
+                  <>
+                    <span className={priceCls("")}>
+                      <bdi dir="ltr" className="whitespace-nowrap">
+                        {pkrAnnual}
+                      </bdi>
+                    </span>
+                    <span className={periodCls}>{labels.perYear}</span>
+                  </>
+                )
+              }
+            />
             {saved > 0 && (
               <span className="rounded-full bg-[var(--color-mint-soft)] px-2 py-[3px] text-[11px] font-bold text-[var(--color-mint-2)]">
                 {labels.save.replace("{n}", String(saved))}
@@ -178,20 +227,6 @@ function PlanCard({
           </span>
         )}
       </div>
-
-      {/* Visitors in Pakistan also see the PKR price the owner set, for the
-          same cadence as the USD price above. PkrPrice is a small client
-          island; the monthly/yearly switch is the same CSS (data-billing on
-          the PlanBilling wrapper) as the USD price, so this card stays server
-          HTML. Each one renders nothing without a PKR price for its cadence. */}
-      <span className={yearlyAmount !== null ? `contents ${MONTHLY_ONLY}` : "contents"}>
-        <PkrPrice amount={pkrLabel(plan, "monthly")} period={labels.perMonth} className={pkrCls} />
-      </span>
-      {yearlyAmount !== null && (
-        <span className={ANNUAL_ONLY}>
-          <PkrPrice amount={pkrLabel(plan, "annual")} period={labels.perYear} className={pkrCls} />
-        </span>
-      )}
 
       {!contactSales ? (
         <a
