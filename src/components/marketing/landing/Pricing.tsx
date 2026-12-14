@@ -14,6 +14,7 @@ import { PlanCards } from "./PlanCards";
 import { PkrPrice } from "./PkrPrice";
 import { getPlanLabels } from "./planLabels";
 import { localizePlans } from "@/content/i18n/plans";
+import { RetailHeading } from "./RetailPlans";
 
 /**
  * The published tier table, read from the backend.
@@ -32,8 +33,10 @@ import { localizePlans } from "@/content/i18n/plans";
 export async function Pricing({
   showHeader = true,
   showCompare = false,
-}: { showHeader?: boolean; showCompare?: boolean } = {}) {
+  retailHeading = false,
+}: { showHeader?: boolean; showCompare?: boolean; retailHeading?: boolean } = {}) {
   const t = await getTranslations("landing.pricing");
+  const tRetail = await getTranslations("landing.retailPlans");
   const [pricing, labels, locale] = await Promise.all([getPricing(), getPlanLabels(), getLocale()]);
   const plans = pricing ? localizePlans(pricing.plans, locale) : null;
 
@@ -41,7 +44,12 @@ export async function Pricing({
     <section id="pricing" className="mt-[clamp(64px,9vw,120px)] scroll-mt-[86px]">
       {/* /pricing renders these three lines as its own <h1> hero. The plan
           cards are <h3>s, so a hidden <h2> keeps the outline h1 > h2 > h3. */}
-      {!showHeader && <h2 className="sr-only">{t("eyebrow")}</h2>}
+      {!showHeader &&
+        (retailHeading ? (
+          <RetailHeading title={tRetail("title")} sub={tRetail("sub")} />
+        ) : (
+          <h2 className="sr-only">{t("eyebrow")}</h2>
+        ))}
       {showHeader && (
         <div data-reveal className="text-center">
           <div className="eyebrow">{t("eyebrow")}</div>

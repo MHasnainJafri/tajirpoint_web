@@ -278,7 +278,7 @@ export const MIGRATION = {
 export const COMMON_FAQS: Faq[] = [
   {
     q: `How much does ${BRAND_NAME} cost?`,
-    a: "Shop is $29 a month for one shop and Business is $79 a month for several branches, billed in USD. You can cancel any time, and we move your data for free.",
+    a: "For shops and retail, Shop is $29 a month for one shop and Business is $79 a month for several branches, billed in USD; you can cancel any time. Restaurants have their own plan with full setup at the restaurant, maintenance and priority support: see the restaurant plan on our pricing page. We move your data for free.",
   },
   {
     q: "Can you move my data from my old POS?",

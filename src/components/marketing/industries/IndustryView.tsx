@@ -22,6 +22,8 @@ import { INDUSTRY_PAGES, industryPath, type IndustryPage } from "@/content/indus
 import { getCustomerStory, storyPath } from "@/content/customers";
 import { BRAND_NAME } from "@/lib/config/brand";
 import { isPageShown } from "@/lib/config/pages";
+import { RestaurantPlan } from "@/components/marketing/landing/RestaurantPlan";
+import { RetailPlans } from "@/components/marketing/landing/RetailPlans";
 
 const h2 = "text-[clamp(24px,3.2vw,36px)] font-bold leading-[1.15] tracking-[-0.03em] text-balance";
 const card =
@@ -238,6 +240,13 @@ export function IndustryView({
             </p>
           )}
         </section>
+
+        {/* ── Prices (Pakistani industry pages) ────────────────── */}
+        {page.business === "restaurants" ? (
+          <RestaurantPlan prices="pkr" locale="en" />
+        ) : (
+          <RetailPlans locale="en" />
+        )}
 
         {/* ── Customer story ───────────────────────────────────── */}
         {showStory && story && page.story && (

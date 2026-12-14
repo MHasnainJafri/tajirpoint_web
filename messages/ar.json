@@ -27,12 +27,18 @@
       "groupMoney": "المال",
       "groupOps": "التشغيل والنمو",
       "items": {
-        "billing": { "name": "الفواتير", "desc": "الإيصالات والفواتير والضريبة" },
+        "billing": {
+          "name": "الفواتير",
+          "desc": "الإيصالات والفواتير والضريبة"
+        },
         "khata": {
           "name": "دفتر الآجل",
           "desc": "سجل ائتمان العملاء الفوري"
         },
-        "inventory": { "name": "المخزون", "desc": "المخزون والدفعات والجرد" },
+        "inventory": {
+          "name": "المخزون",
+          "desc": "المخزون والدفعات والجرد"
+        },
         "accounting": {
           "name": "المحاسبة",
           "desc": "قيد مزدوج، تلقائيًا"
@@ -119,14 +125,26 @@
       "title": "Everything a restaurant needs, in one system",
       "link": "See the restaurant system",
       "items": {
-        "dineIn": { "title": "Dine-in", "body": "Tables, floor plan and split bills." },
-        "takeaway": { "title": "Takeaway", "body": "Quick counter orders and pickup times." },
-        "delivery": { "title": "Delivery", "body": "Rider app with cash tracked per shift." },
+        "dineIn": {
+          "title": "Dine-in",
+          "body": "Tables, floor plan and split bills."
+        },
+        "takeaway": {
+          "title": "Takeaway",
+          "body": "Quick counter orders and pickup times."
+        },
+        "delivery": {
+          "title": "Delivery",
+          "body": "Rider app with cash tracked per shift."
+        },
         "kitchen": {
           "title": "Kitchen screen",
           "body": "Orders appear on the kitchen display as they are placed."
         },
-        "waiter": { "title": "Waiter app", "body": "Take orders at the table from a phone." },
+        "waiter": {
+          "title": "Waiter app",
+          "body": "Take orders at the table from a phone."
+        },
         "online": {
           "title": "Online ordering",
           "body": "Your own order page, no commission per order."
@@ -500,7 +518,7 @@
     "pricing": {
       "eyebrow": "الأسعار",
       "headline": "أسعار واضحة ومعلنة.",
-      "sub": "اختر Shop أو Business لنشاطك — دون رسوم معاملات.",
+      "sub": "للمتاجر والتجزئة: اختر Shop أو Business، بالدولار شهريًا أو سنويًا، وألغِ في أي وقت. للمطاعم: خطة واحدة تشمل الإعداد الكامل والصيانة ودعمًا ذا أولوية.",
       "basic": {
         "name": "Light",
         "who": "كل ما تحتاجه لفتح متجرك",
@@ -555,7 +573,9 @@
         "unlimited": "غير محدود",
         "extRestricted": "مجموعة أساسية",
         "extAll": "الكل"
-      }
+      },
+      "jumpRetail": "المتاجر والتجزئة",
+      "jumpRestaurants": "المطاعم"
     },
     "faq": {
       "headline": "أسئلة يطرحها التجار علينا",
@@ -676,6 +696,58 @@
       "headline": "مصمّم لطريقتك في البيع.",
       "sub": "اختر نوع نشاطك لترى الشاشات والتطبيقات والتقارير التي ستستخدمها كل يوم.",
       "all": "عرض كل الأنشطة"
+    },
+    "retailPlans": {
+      "title": "المتاجر والتجزئة",
+      "sub": "نظام نقاط بيع بسيط للبقالة والهواتف والملابس والصيدليات وغيرها",
+      "all": "عرض كل الخطط والحدود"
+    },
+    "restaurantPlan": {
+      "eyebrow": "المطاعم",
+      "title": "خطة المطاعم: نحن نعدّها ونرعاها",
+      "sub": "كل ما يحتاجه مطعمك، يعدّه فريقنا في مطعمك، ويستمر في العمل مع الصيانة ودعم ذي أولوية.",
+      "includesTitle": "مشمول",
+      "includes": {
+        "till": "صندوق الكاشير مع العروض والإضافات",
+        "kitchen": "شاشات المطبخ وتذاكر المطبخ",
+        "website": "موقعك وصفحة طلباتك الخاصة، بلا عمولة",
+        "orderDesk": "مكتب الطلبات يرن لكل طلب عبر الإنترنت",
+        "tables": "الطاولات وهواتف النُدُل والطلب عبر QR",
+        "riders": "سائقوك الخاصون، مع النقد لكل وردية",
+        "dashboard": "لوحة المالك والتقارير",
+        "offline": "كاشير سطح المكتب يعمل بدون إنترنت",
+        "setup": "إعداد كامل في مطعمك وتدريب الموظفين",
+        "support": "صيانة وتحديثات ودعم ذو أولوية"
+      },
+      "first": "أول 6 أشهر",
+      "firstNote": "إعداد كامل وصيانة و6 أشهر من النظام الكامل",
+      "renew": "ثم كل 6 أشهر",
+      "renewNote": "الصيانة والنظام الكامل",
+      "monthly": "أو شهريًا",
+      "monthlyNote": "بعد أول 6 أشهر",
+      "perMonth": "/ شهريًا",
+      "pkNote": "الأسعار بالروبية الباكستانية، لفرع واحد. الأجهزة غير مشمولة.",
+      "onRequest": "السعر عند الطلب",
+      "onRequestNote": "أخبرنا عن مطعمك وسنرسل لك سعر الإعداد والصيانة والدعم.",
+      "ctaDemo": "احجز عرضًا مجانيًا",
+      "ctaWhatsapp": "راسلنا على واتساب",
+      "ctaQuote": "اطلب عرض سعر",
+      "extrasTitle": "تريد المزيد؟ اطلب عرض سعر",
+      "extras": {
+        "app": {
+          "title": "تطبيقك الخاص",
+          "text": "تطبيق طلبات باسم مطعمك وشعاره، على حسابك الخاص في Google Play."
+        },
+        "whiteLabel": {
+          "title": "العلامة البيضاء",
+          "text": "النظام بالكامل تحت علامتك التجارية."
+        },
+        "custom": {
+          "title": "ميزات مخصصة",
+          "text": "تحتاج شيئًا غير موجود لدينا بعد؟ نبنيه لك."
+        }
+      },
+      "seePricing": "عرض أسعار المطاعم"
     }
   },
   "home": {
@@ -765,8 +837,8 @@
     },
     "pricing": {
       "eyebrow": "الأسعار",
-      "headline": "أسعار بسيطة بالدولار الأمريكي",
-      "sub": "ابدأ مجانًا، واختر خطة عندما تكون جاهزًا، وألغِ في أي وقت.",
+      "headline": "أسعار للمتاجر والمطاعم",
+      "sub": "نظام نقاط بيع بسيط للمتاجر من 29 دولارًا شهريًا. والمطاعم تحصل على إعداد كامل وصيانة ودعم ذي أولوية.",
       "more": "علامة بيضاء أو فروع كثيرة؟",
       "moreLink": "تحدث إلينا",
       "all": "شاهد كل الأسعار"
