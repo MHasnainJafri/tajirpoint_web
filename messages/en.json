@@ -27,12 +27,18 @@
       "groupMoney": "Money",
       "groupOps": "Run & grow",
       "items": {
-        "billing": { "name": "Billing", "desc": "Receipts, invoices and tax" },
+        "billing": {
+          "name": "Billing",
+          "desc": "Receipts, invoices and tax"
+        },
         "khata": {
           "name": "Credit ledger",
           "desc": "Real-time customer credit ledger"
         },
-        "inventory": { "name": "Inventory", "desc": "Stock, batches and counts" },
+        "inventory": {
+          "name": "Inventory",
+          "desc": "Stock, batches and counts"
+        },
         "accounting": {
           "name": "Accounting",
           "desc": "Double-entry books, automatic"
@@ -119,14 +125,26 @@
       "title": "Everything a restaurant needs, in one system",
       "link": "See the restaurant system",
       "items": {
-        "dineIn": { "title": "Dine-in", "body": "Tables, floor plan and split bills." },
-        "takeaway": { "title": "Takeaway", "body": "Quick counter orders and pickup times." },
-        "delivery": { "title": "Delivery", "body": "Rider app with cash tracked per shift." },
+        "dineIn": {
+          "title": "Dine-in",
+          "body": "Tables, floor plan and split bills."
+        },
+        "takeaway": {
+          "title": "Takeaway",
+          "body": "Quick counter orders and pickup times."
+        },
+        "delivery": {
+          "title": "Delivery",
+          "body": "Rider app with cash tracked per shift."
+        },
         "kitchen": {
           "title": "Kitchen screen",
           "body": "Orders appear on the kitchen display as they are placed."
         },
-        "waiter": { "title": "Waiter app", "body": "Take orders at the table from a phone." },
+        "waiter": {
+          "title": "Waiter app",
+          "body": "Take orders at the table from a phone."
+        },
         "online": {
           "title": "Online ordering",
           "body": "Your own order page, no commission per order."
@@ -500,7 +518,7 @@
     "pricing": {
       "eyebrow": "Pricing",
       "headline": "Simple, published POS pricing.",
-      "sub": "Choose Shop or Business, billed monthly or yearly in USD. Cancel any time, no transaction fees.",
+      "sub": "Shops and retail: pick Shop or Business, billed monthly or yearly in USD, cancel any time. Restaurants: one plan with full setup, maintenance and priority support.",
       "basic": {
         "name": "Light",
         "who": "Everything to open your shop",
@@ -555,7 +573,9 @@
         "unlimited": "Unlimited",
         "extRestricted": "Starter set",
         "extAll": "All"
-      }
+      },
+      "jumpRetail": "Shops and retail",
+      "jumpRestaurants": "Restaurants"
     },
     "faq": {
       "headline": "Questions merchants ask us",
@@ -676,6 +696,58 @@
       "headline": "Built for the way you sell.",
       "sub": "Pick your kind of business to see the screens, apps and reports you would use every day.",
       "all": "See all businesses"
+    },
+    "retailPlans": {
+      "title": "Shops and retail",
+      "sub": "A simple POS for grocery, mobile, clothing, pharmacy and other shops",
+      "all": "See all plans and limits"
+    },
+    "restaurantPlan": {
+      "eyebrow": "Restaurants",
+      "title": "The restaurant plan: we set it up and look after it",
+      "sub": "Everything your restaurant needs, set up at your restaurant by our team, kept running with maintenance and priority support.",
+      "includesTitle": "Included",
+      "includes": {
+        "till": "Counter till with deals and add-ons",
+        "kitchen": "Kitchen screens and Urdu kitchen tickets",
+        "website": "Your own website and order page, no commission",
+        "orderDesk": "Order Desk that rings for every online order",
+        "tables": "Tables, waiter phones and QR ordering",
+        "riders": "Your own riders, with cash per shift",
+        "dashboard": "Owner dashboard and reports",
+        "offline": "Desktop till that works with no internet",
+        "setup": "Full setup at your restaurant and staff training",
+        "support": "Maintenance, updates and priority support"
+      },
+      "first": "First 6 months",
+      "firstNote": "Full setup, maintenance and 6 months of the full system",
+      "renew": "Then every 6 months",
+      "renewNote": "Maintenance and the full system",
+      "monthly": "Or month by month",
+      "monthlyNote": "After the first 6 months",
+      "perMonth": "/ month",
+      "pkNote": "Prices in Pakistani rupees, for one branch. Hardware is not included.",
+      "onRequest": "Price on request",
+      "onRequestNote": "Tell us about your restaurant and we'll send you a price for setup, maintenance and support.",
+      "ctaDemo": "Book a free demo",
+      "ctaWhatsapp": "WhatsApp us",
+      "ctaQuote": "Ask for a quote",
+      "extrasTitle": "Want more? Ask us for a quote",
+      "extras": {
+        "app": {
+          "title": "Your own app",
+          "text": "An ordering app with your restaurant's name and logo, on your own Google Play account."
+        },
+        "whiteLabel": {
+          "title": "White label",
+          "text": "The whole system under your own brand."
+        },
+        "custom": {
+          "title": "Custom features",
+          "text": "Something you need that we don't have yet? We build it for you."
+        }
+      },
+      "seePricing": "See restaurant pricing"
     }
   },
   "home": {
@@ -765,8 +837,8 @@
     },
     "pricing": {
       "eyebrow": "Pricing",
-      "headline": "Simple prices in US dollars",
-      "sub": "Start free, pick a plan when you are ready, cancel any time.",
+      "headline": "Prices for shops and restaurants",
+      "sub": "A simple POS for shops from $29 a month. Restaurants get full setup, maintenance and priority support.",
       "more": "White label or many branches?",
       "moreLink": "Talk to us",
       "all": "See full pricing"

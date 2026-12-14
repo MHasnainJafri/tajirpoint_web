@@ -27,12 +27,18 @@
       "groupMoney": "پیسہ",
       "groupOps": "چلائیں اور بڑھائیں",
       "items": {
-        "billing": { "name": "بلنگ", "desc": "رسید، انوائس اور ٹیکس" },
+        "billing": {
+          "name": "بلنگ",
+          "desc": "رسید، انوائس اور ٹیکس"
+        },
         "khata": {
           "name": "اُدھار کھاتہ",
           "desc": "گاہک کا فوری اُدھار کھاتہ"
         },
-        "inventory": { "name": "انوینٹری", "desc": "اسٹاک، بیچ اور گنتی" },
+        "inventory": {
+          "name": "انوینٹری",
+          "desc": "اسٹاک، بیچ اور گنتی"
+        },
         "accounting": {
           "name": "اکاؤنٹنگ",
           "desc": "دوہرے اندراج کے کھاتے، خودکار"
@@ -119,14 +125,26 @@
       "title": "Everything a restaurant needs, in one system",
       "link": "See the restaurant system",
       "items": {
-        "dineIn": { "title": "Dine-in", "body": "Tables, floor plan and split bills." },
-        "takeaway": { "title": "Takeaway", "body": "Quick counter orders and pickup times." },
-        "delivery": { "title": "Delivery", "body": "Rider app with cash tracked per shift." },
+        "dineIn": {
+          "title": "Dine-in",
+          "body": "Tables, floor plan and split bills."
+        },
+        "takeaway": {
+          "title": "Takeaway",
+          "body": "Quick counter orders and pickup times."
+        },
+        "delivery": {
+          "title": "Delivery",
+          "body": "Rider app with cash tracked per shift."
+        },
         "kitchen": {
           "title": "Kitchen screen",
           "body": "Orders appear on the kitchen display as they are placed."
         },
-        "waiter": { "title": "Waiter app", "body": "Take orders at the table from a phone." },
+        "waiter": {
+          "title": "Waiter app",
+          "body": "Take orders at the table from a phone."
+        },
         "online": {
           "title": "Online ordering",
           "body": "Your own order page, no commission per order."
@@ -500,7 +518,7 @@
     "pricing": {
       "eyebrow": "قیمتیں",
       "headline": "سادہ، شائع شدہ قیمتیں۔",
-      "sub": "اپنے کاروبار کے لیے Shop یا Business منتخب کریں — کوئی ٹرانزیکشن فیس نہیں۔",
+      "sub": "دکانوں اور ریٹیل کے لیے: Shop یا Business چنیں، ماہانہ یا سالانہ ڈالر میں، جب چاہیں بند کریں۔ ریسٹورنٹس کے لیے: ایک پلان جس میں مکمل سیٹ اپ، مینٹیننس اور ترجیحی سپورٹ شامل ہے۔",
       "basic": {
         "name": "Light",
         "who": "دکان کھولنے کے لیے سب کچھ",
@@ -555,7 +573,9 @@
         "unlimited": "لامحدود",
         "extRestricted": "ابتدائی سیٹ",
         "extAll": "سب"
-      }
+      },
+      "jumpRetail": "دکانیں اور ریٹیل",
+      "jumpRestaurants": "ریسٹورنٹس"
     },
     "faq": {
       "headline": "سوالات جو تاجر ہم سے پوچھتے ہیں",
@@ -676,6 +696,58 @@
       "headline": "آپ کے فروخت کے انداز کے لیے بنایا گیا۔",
       "sub": "اپنے کاروبار کی قسم منتخب کریں اور دیکھیں کہ روزانہ کون سی اسکرینیں، ایپس اور رپورٹس آپ استعمال کریں گے۔",
       "all": "تمام کاروبار دیکھیں"
+    },
+    "retailPlans": {
+      "title": "دکانیں اور ریٹیل",
+      "sub": "کریانہ، موبائل، کپڑے، فارمیسی اور دوسری دکانوں کے لیے سادہ POS",
+      "all": "تمام پلان اور حدود دیکھیں"
+    },
+    "restaurantPlan": {
+      "eyebrow": "ریسٹورنٹس",
+      "title": "ریسٹورنٹ پلان: سیٹ اپ ہم کرتے ہیں، دیکھ بھال بھی ہم",
+      "sub": "آپ کے ریسٹورنٹ کی ہر ضرورت، ہماری ٹیم آپ کے ریسٹورنٹ پر سیٹ کرتی ہے، اور مینٹیننس اور ترجیحی سپورٹ کے ساتھ چلتا رہتا ہے۔",
+      "includesTitle": "شامل ہے",
+      "includes": {
+        "till": "ڈیلز اور ایڈ آنز کے ساتھ کاؤنٹر ٹِل",
+        "kitchen": "کچن اسکرینز اور اردو کچن ٹکٹ",
+        "website": "آپ کی اپنی ویب سائٹ اور آرڈر پیج، کوئی کمیشن نہیں",
+        "orderDesk": "آرڈر ڈیسک جو ہر آن لائن آرڈر پر بجتا ہے",
+        "tables": "ٹیبلز، ویٹر فون اور QR آرڈرنگ",
+        "riders": "آپ کے اپنے رائیڈرز، ہر شفٹ کا کیش",
+        "dashboard": "مالک کا ڈیش بورڈ اور رپورٹس",
+        "offline": "ڈیسک ٹاپ ٹِل جو انٹرنیٹ کے بغیر چلتا ہے",
+        "setup": "آپ کے ریسٹورنٹ پر مکمل سیٹ اپ اور اسٹاف ٹریننگ",
+        "support": "مینٹیننس، اپ ڈیٹس اور ترجیحی سپورٹ"
+      },
+      "first": "پہلے 6 مہینے",
+      "firstNote": "مکمل سیٹ اپ، مینٹیننس اور 6 مہینے پورا سسٹم",
+      "renew": "پھر ہر 6 مہینے",
+      "renewNote": "مینٹیننس اور پورا سسٹم",
+      "monthly": "یا ماہانہ",
+      "monthlyNote": "پہلے 6 مہینوں کے بعد",
+      "perMonth": "/ مہینہ",
+      "pkNote": "قیمتیں پاکستانی روپے میں، ایک برانچ کے لیے۔ ہارڈویئر شامل نہیں۔",
+      "onRequest": "قیمت کے لیے رابطہ کریں",
+      "onRequestNote": "اپنے ریسٹورنٹ کے بارے میں بتائیں، ہم سیٹ اپ، مینٹیننس اور سپورٹ کی قیمت بھیج دیں گے۔",
+      "ctaDemo": "مفت ڈیمو بک کریں",
+      "ctaWhatsapp": "واٹس ایپ کریں",
+      "ctaQuote": "کوٹیشن مانگیں",
+      "extrasTitle": "مزید چاہیے؟ کوٹیشن مانگیں",
+      "extras": {
+        "app": {
+          "title": "آپ کی اپنی ایپ",
+          "text": "آپ کے ریسٹورنٹ کے نام اور لوگو والی آرڈرنگ ایپ، آپ کے اپنے گوگل پلے اکاؤنٹ پر۔"
+        },
+        "whiteLabel": {
+          "title": "وائٹ لیبل",
+          "text": "پورا سسٹم آپ کے اپنے برانڈ کے تحت۔"
+        },
+        "custom": {
+          "title": "کسٹم فیچرز",
+          "text": "کوئی ایسی چیز چاہیے جو ابھی ہمارے پاس نہیں؟ ہم آپ کے لیے بنا دیں گے۔"
+        }
+      },
+      "seePricing": "ریسٹورنٹ کی قیمتیں دیکھیں"
     }
   },
   "home": {
@@ -765,8 +837,8 @@
     },
     "pricing": {
       "eyebrow": "قیمتیں",
-      "headline": "امریکی ڈالر میں سادہ قیمتیں",
-      "sub": "مفت شروع کریں، جب تیار ہوں پلان چنیں، جب چاہیں بند کریں۔",
+      "headline": "دکانوں اور ریسٹورنٹس کی قیمتیں",
+      "sub": "دکانوں کے لیے سادہ POS، 29 ڈالر ماہانہ سے۔ ریسٹورنٹس کو مکمل سیٹ اپ، مینٹیننس اور ترجیحی سپورٹ ملتی ہے۔",
       "more": "وائٹ لیبل یا کئی برانچز؟",
       "moreLink": "ہم سے بات کریں",
       "all": "تمام قیمتیں دیکھیں"

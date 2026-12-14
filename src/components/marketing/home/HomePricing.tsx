@@ -6,6 +6,8 @@ import { getPricing } from "@/lib/api/plans";
 import { localizePlans } from "@/content/i18n/plans";
 import { isPageShown } from "@/lib/config/pages";
 import { siteConfig } from "@/lib/config/site";
+import { RetailHeading } from "@/components/marketing/landing/RetailPlans";
+import { Stroke } from "@/components/marketing/landing/Stroke";
 
 /**
  * Short pricing on the homepage: the compact plan cards from the plans API
@@ -13,8 +15,10 @@ import { siteConfig } from "@/lib/config/site";
  * link to the full table on /pricing.
  */
 export async function HomePricing() {
-  const [t, labels, locale, pricing] = await Promise.all([
+  const [t, tRetail, tRest, labels, locale, pricing] = await Promise.all([
     getTranslations("home.pricing"),
+    getTranslations("landing.retailPlans"),
+    getTranslations("landing.restaurantPlan"),
     getPlanLabels(),
     getLocale(),
     getPricing(),
@@ -42,8 +46,30 @@ export async function HomePricing() {
       </div>
 
       {plans && (
-        <PlanCards plans={plans} labels={labels} signupUrl={siteConfig.signupUrl} compact />
+        <div className="mt-10">
+          <RetailHeading title={tRetail("title")} sub={tRetail("sub")} />
+          <PlanCards plans={plans} labels={labels} signupUrl={siteConfig.signupUrl} compact />
+        </div>
       )}
+
+      <Link
+        href="/pricing#restaurants"
+        data-track="home_restaurant_plan"
+        className="on-dark mt-5 flex flex-col gap-4 rounded-[24px] bg-[#0A0A0A] p-[clamp(20px,3vw,32px)] text-white transition-transform duration-200 hover:-translate-y-[2px] sm:flex-row sm:items-center"
+      >
+        <span className="flex h-12 w-12 flex-none items-center justify-center rounded-[14px] bg-white/10 text-[var(--color-mint)]">
+          <Stroke name="utensils" size={24} />
+        </span>
+        <span className="flex-1">
+          <span className="block text-[18px] font-bold">{tRest("title")}</span>
+          <span className="mt-1 block text-[14px] leading-[1.55] text-white/75">
+            {tRest("sub")}
+          </span>
+        </span>
+        <span className="whitespace-nowrap rounded-full bg-[var(--color-mint)] px-5 py-3 text-center text-[14px] font-semibold text-[#0A0A0A]">
+          {tRest("seePricing")}
+        </span>
+      </Link>
 
       <div className="mt-6 flex flex-col items-center gap-2 text-center text-[14.5px]">
         <p className="text-[var(--color-body)]">

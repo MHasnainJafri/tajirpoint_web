@@ -23,6 +23,8 @@ import { RelatedGuides } from "@/components/marketing/guides/RelatedGuides";
 import { BrandMarks } from "@/components/marketing/BrandMarks";
 import { industriesFor, industryPath } from "@/content/industries";
 import { isPageShown } from "@/lib/config/pages";
+import { RestaurantPlan } from "@/components/marketing/landing/RestaurantPlan";
+import { RetailPlans } from "@/components/marketing/landing/RetailPlans";
 
 const TONE: Record<SupportTone, { bg: string; fg: string; dot: string }> = {
   ready: { bg: "#E4FAEF", fg: "#05603A", dot: "#00A862" },
@@ -364,6 +366,14 @@ export function LocationView({
             </nav>
           )}
         </section>
+
+        {/* ── Prices in Pakistan: restaurants, then shops ──────── */}
+        {page.countryCode === "PK" && (
+          <>
+            <RestaurantPlan prices="pkr" locale="en" />
+            <RetailPlans locale="en" />
+          </>
+        )}
 
         {/* ── Local notes ──────────────────────────────────────── */}
         {page.sections.map((s) => (

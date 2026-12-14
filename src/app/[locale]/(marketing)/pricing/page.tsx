@@ -13,6 +13,8 @@ import { getPlans, planSummary } from "@/lib/api/plans";
 import { buildMetadata, fitDescription } from "@/lib/seo/metadata";
 import { routing } from "@/i18n/routing";
 import { RelatedGuides } from "@/components/marketing/guides/RelatedGuides";
+import { RestaurantPlan } from "@/components/marketing/landing/RestaurantPlan";
+import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata({
   params,
@@ -75,9 +77,24 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           <p className="mx-auto mt-5 max-w-[58ch] animate-[tpRise_.7s_.12s_cubic-bezier(.22,.9,.3,1)_both] text-[15.5px] leading-[1.65] text-[var(--color-body)]">
             {t("sub")}
           </p>
+          <nav className="mt-6 flex flex-wrap justify-center gap-2" aria-label={t("eyebrow")}>
+            <Link
+              href="#pricing"
+              className="rounded-full border border-[var(--color-line-3)] px-4 py-2 text-[14px] font-semibold transition-colors hover:bg-[var(--color-surface)]"
+            >
+              {t("jumpRetail")}
+            </Link>
+            <Link
+              href="#restaurants"
+              className="rounded-full bg-[#0A0A0A] px-4 py-2 text-[14px] font-semibold text-white transition-transform hover:-translate-y-[1px]"
+            >
+              {t("jumpRestaurants")}
+            </Link>
+          </nav>
         </section>
 
-        <Pricing showHeader={false} showCompare />
+        <Pricing showHeader={false} showCompare retailHeading />
+        <RestaurantPlan prices="auto" />
         {/* Below the fold on every screen: the browser skips styling and
             layout for this block until it scrolls near, which keeps the
             first screen's main-thread work small on low-end phones. The
