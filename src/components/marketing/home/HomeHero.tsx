@@ -9,7 +9,7 @@ import { HeroShowcase } from "@/components/marketing/landing/HeroShowcase";
  * one product picture. Restaurants lead, but the line names shops too, and the
  * live demo below still rotates restaurant → retail → laptop → mobile.
  *
- * "Free for 1 month · No card to start" is the owner's offer of 5 Dec 2026.
+ * "Free for 14 days · No card to start": owner's offer of 16 Dec 2026 (was 1 month from 5 Dec).
  * The backend free period (Plan.free_period_days on the free plan) must not be
  * shorter than this line: 30 days since tajirpos_backend tenancy 0081
  * (feat/free-month-2026-12-05), with the full platform and no plan step.

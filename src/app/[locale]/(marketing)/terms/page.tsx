@@ -22,7 +22,7 @@ export async function generateMetadata({
   const { locale } = await params;
   return buildMetadata({
     title: "Terms of Service",
-    description: `The terms for using ${BRAND_NAME}: the free first month, paid plans and billing, cancellation and refunds, acceptable use, your data, liability and governing law.`,
+    description: `The terms for using ${BRAND_NAME}: the free 14-day trial, paid plans and billing, cancellation and refunds, acceptable use, your data, liability and governing law.`,
     path: "/terms",
     locale,
   });
@@ -34,7 +34,7 @@ const S = defineSections({
   eligibility: "Eligibility",
   accounts: "Your account and logins",
   service: "The service and changes to it",
-  "light-plan": "The free first month and read-only mode",
+  "light-plan": "The free 14-day trial and read-only mode",
   billing: "Paid plans, billing and taxes",
   renewals: "Renewals and failed payments",
   refunds: "Cancellation and refunds",
@@ -77,11 +77,11 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
       <LegalNote title="The short version">
         <ul>
           <li>
-            Your first month is free from the day you create your account, with no card needed to
+            Your first 14 days are free from the day you create your account, with no card needed to
             start.
           </li>
           <li>
-            At the end of the month, add a card and choose a paid plan to keep adding records. If
+            At the end of the 14 days, add a card and choose a paid plan to keep adding records. If
             you don’t, your account becomes read-only — you can still sign in, view and export
             everything.
           </li>
@@ -155,23 +155,22 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
       <LegalSection {...S["light-plan"]}>
         <p>
-          Every new account starts with a <strong>free month</strong>: it is{" "}
-          <strong>free for 1 month</strong> (30 days) from the date the account is created, and you
-          do not need a card to start. During the free month you can use the features and limits
-          of the Business plan, including every extension; extensions with their own price are
-          charged separately if you choose to buy them.
+          Every new account starts with a <strong>free trial</strong>: it is{" "}
+          <strong>free for 14 days</strong> from the date the account is created, and you do not
+          need a card to start. During the free trial you can use the features and limits of the
+          Business plan, including every extension; extensions with their own price are charged
+          separately if you choose to buy them.
         </p>
         <p>
-          We will remind you by email and in the app 7 days, 3 days and 1 day before your free
-          month ends, and on the day it ends. At the end of the month we ask you to add a card and
-          choose a paid plan. If the month ends and you have not chosen a paid plan, your account
-          becomes <strong>read-only</strong>: you can still sign in, view all of
-          your data, export it, and choose and pay for a plan, but you cannot create or change
-          records until you upgrade.
+          We will remind you by email and in the app 7 days, 3 days and 1 day before your free trial
+          ends, and on the day it ends. At the end of the trial we ask you to add a card and choose
+          a paid plan. If the trial ends and you have not chosen a paid plan, your account becomes{" "}
+          <strong>read-only</strong>: you can still sign in, view all of your data, export it, and
+          choose and pay for a plan, but you cannot create or change records until you upgrade.
         </p>
         <p>
           If a paid plan is cancelled or lapses, the account returns to the free plan. Because the
-          free month only covers the first month after sign-up, the account will then normally be
+          free trial only covers the first 14 days after sign-up, the account will then normally be
           read-only until you choose a paid plan again.
         </p>
       </LegalSection>
@@ -379,7 +378,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
           <li>
             our total liability for all claims relating to {legal.product} or these Terms is limited
             to the fees you paid us in the 12 months before the event giving rise to the claim — or,
-            if you have only used the free month, USD 100.
+            if you have only used the free trial, USD 100.
           </li>
         </ul>
         <p>

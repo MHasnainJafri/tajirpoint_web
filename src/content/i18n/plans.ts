@@ -22,6 +22,7 @@ const UR: Dict = {
   "For businesses with several branches": "کئی برانچوں والے کاروبار کے لیے",
   "Chains and franchises": "چینز اور فرنچائزز",
   // Price wording
+  "Free for 14 days": "14 دن مفت",
   "Free for 1 month": "ایک مہینہ مفت",
   "Free for 3 months": "ابتدائی پلان",
   Custom: "آپ کی ضرورت کے مطابق",
@@ -66,12 +67,12 @@ const UR: Dict = {
 
 const AR: Dict = {
   // Taglines
-  "Everything to open your shop":
-    "كل ما تحتاجه لافتتاح متجرك",
+  "Everything to open your shop": "كل ما تحتاجه لافتتاح متجرك",
   "For a shop that sells every day": "لمتجر يبيع كل يوم",
   "For businesses with several branches": "للأنشطة التي لديها عدة فروع",
   "Chains and franchises": "السلاسل والامتيازات التجارية",
   // Price wording
+  "Free for 14 days": "مجاني لمدة 14 يومًا",
   "Free for 1 month": "مجاني لمدة شهر",
   "Free for 3 months": "خطة البداية",
   Custom: "حسب الطلب",
