@@ -9,6 +9,7 @@ import bestPosSoftwarePakistan from "./best-pos-software-pakistan";
 import restaurantFoodCost from "./restaurant-food-cost";
 import praSrbPosIntegration from "./pra-srb-pos-integration";
 import whatsNewDecember2026 from "./whats-new-december-2026";
+import loadSheddingPos from "./load-shedding-pos";
 import { TOPICS, topicForCategory, type Topic } from "./topics";
 
 export type { Guide, PostKind } from "./types";
@@ -25,6 +26,7 @@ export const GUIDES: readonly Guide[] = [
   digitalKhata,
   stockCounting,
   excelToPos,
+  loadSheddingPos,
   whatsNewDecember2026,
 ];
 

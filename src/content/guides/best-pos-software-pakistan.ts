@@ -41,7 +41,7 @@ import { BRAND_NAME } from "@/lib/config/brand";
 // 19 Dec 2026: Shop $29/mo or $290/yr, Business $79/mo or $790/yr, 14-day
 // free trial with everything in Business and no card), src/content/compare/
 // tajirpoint.ts (offline tills and kitchen screens over shop Wi-Fi on the
-// desktop app; Windows desktop app with a Mac build on request; FBR coming
+// desktop app; Windows and Mac desktop apps (both on /downloads, checked 19 Dec); FBR coming
 // soon; PRA/SRB/KPRA not built; iOS coming soon) and
 // src/lib/marketing/businesses.ts (pharmacy batches/FEFO, clothing variants,
 // grocery carton/kg/piece, van sales).
@@ -575,7 +575,7 @@ const guide: Guide = {
             "Pharmacy batches and expiry with oldest-first selling; clothing sizes and colours as variants; grocery by carton, kg or piece; van sales for distributors",
             "Double-entry accounting posted from sales and purchases (Accounting add-on)",
             "App and receipts in English, Urdu and Arabic",
-            "Runs in any browser, as a Windows desktop app (a Mac build on request) and on Android",
+            "Runs in any browser, as a Windows and Mac desktop app and on Android",
             "Free data move: send us your Excel or old POS export and we load it",
           ],
         },

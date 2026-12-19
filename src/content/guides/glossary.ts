@@ -101,6 +101,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     term: "Load-shedding",
     definition:
       "Planned power cuts. For a shop it can also mean the internet goes down, which is why an offline POS that keeps selling and syncs later matters in Pakistan.",
+    guide: "load-shedding-pos",
   },
   {
     id: "modifier",
@@ -121,6 +122,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     term: "Offline POS",
     definition:
       "A POS that keeps taking sales when the internet drops and sends them to the cloud when the connection returns, so the counter never stops.",
+    guide: "load-shedding-pos",
   },
   {
     id: "pos",

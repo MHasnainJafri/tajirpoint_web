@@ -26,7 +26,7 @@ export const TP = {
   },
   devices: {
     mark: "info",
-    text: "Any browser, a Windows desktop app (a Mac build on request) and Android. iOS is coming soon.",
+    text: "Any browser, a desktop app for Windows and Mac, and Android. iOS is coming soon.",
   },
   iosSoon: {
     mark: "soon",
@@ -34,7 +34,7 @@ export const TP = {
   },
   windowsApp: {
     mark: "yes",
-    text: "Windows desktop app (a Mac build on request).",
+    text: "Desktop app for Windows and Mac (Apple Silicon and Intel), on the Downloads page.",
   },
   khata: {
     mark: "yes",
