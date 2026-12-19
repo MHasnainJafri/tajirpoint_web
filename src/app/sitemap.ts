@@ -9,7 +9,8 @@ import { COMPARISONS } from "@/content/compare";
 import { LOCATIONS, LOCATIONS_HUB, locationPath } from "@/content/locations";
 import { INDUSTRY_PAGES, industryPath } from "@/content/industries";
 import { CUSTOMERS_HUB, CUSTOMER_STORIES, storyPath } from "@/content/customers";
-import { GUIDES, GUIDES_HUB } from "@/content/guides";
+import { GUIDES, GUIDES_HUB, TOPICS_WITH_POSTS, postsInTopic, topicPath } from "@/content/guides";
+import { authorPath } from "@/content/guides/author";
 import { TOOL_SLUGS } from "@/content/tools/tools";
 import { CHANGELOG_UPDATED } from "@/content/changelog/entries";
 
@@ -151,6 +152,28 @@ const GUIDE_PAGES: Page[] = [
       updated: g.dateModified,
     })
   ),
+  // Blog categories and the author page (19 Dec 2026).
+  ...TOPICS_WITH_POSTS.map(
+    (t): Page => ({
+      path: topicPath(t),
+      priority: 0.5,
+      changeFrequency: "weekly",
+      updated: postsInTopic(t.slug)
+        .map((g) => g.dateModified)
+        .sort()
+        .at(-1)!,
+    })
+  ),
+  ...(authorPath()
+    ? [
+        {
+          path: authorPath()!,
+          priority: 0.4,
+          changeFrequency: "monthly",
+          updated: GUIDES_HUB.updated,
+        } satisfies Page,
+      ]
+    : []),
 ];
 
 /** The free tools hub and each tool. */

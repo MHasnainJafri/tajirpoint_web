@@ -7,7 +7,7 @@ import { COMPARISONS } from "@/content/compare";
 import { LOCATIONS, LOCATIONS_HUB, locationPath } from "@/content/locations";
 import { INDUSTRY_PAGES, industryPath } from "@/content/industries";
 import { CUSTOMERS_HUB, CUSTOMER_STORIES, storyPath } from "@/content/customers";
-import { GUIDES } from "@/content/guides";
+import { POSTS_BY_DATE } from "@/content/guides";
 import { TOOLS } from "@/content/tools/tools";
 import { BRAND_NAME, brand } from "@/lib/config/brand";
 import { isPageHidden } from "@/lib/config/pages";
@@ -159,10 +159,12 @@ ${link("Tax & e-invoicing", "/features/e-invoicing", "Tax-inclusive pricing, VAT
 ${link("Compare", "/compare", `Honest comparisons with paper khata, Excel, a cash register and other POS systems; competitor facts sourced and dated on each page`)}
 ${COMPARISONS.map((c) => link(c.label, `/compare/${c.slug}`, c.blurb)).join("\n")}
 
-## Guides
+## Blog
 
-${link("Guides", "/guides", "Plain guides for shop and restaurant owners")}
-${GUIDES.map((g) => link(g.title, `/guides/${g.slug}`, g.summary)).join("\n")}
+${link("Blog", "/guides", "Plain guides and product news for shop and restaurant owners, newest first")}
+${link("Full text of every post", "/llms-full.txt", "All blog posts as one Markdown file")}
+${link("RSS feed", "/feed.xml", "New posts as they are published")}
+${POSTS_BY_DATE.map((g) => link(g.title, `/guides/${g.slug}`, g.summary)).join("\n")}
 
 ## Free tools
 

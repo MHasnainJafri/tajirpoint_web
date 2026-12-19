@@ -2,17 +2,17 @@
 // and never the guides themselves (which would ship every guide to the browser).
 
 /**
- * "Guides" for the nav and footer, per locale. Kept here (not in
+ * "Blog" (was "Guides" until 19 Dec 2026) for the nav and footer, per locale. Kept here (not in
  * messages/*.json) so this lane does not touch the shared message files.
  */
 type NavLabel = { title: string; sub: string };
 
-const EN: NavLabel = { title: "Guides", sub: "FBR, khata, stock and restaurant how-tos." };
+const EN: NavLabel = { title: "Blog", sub: "Guides, how-tos and product news." };
 
 const NAV_LABELS: Record<string, NavLabel> = {
   en: EN,
-  ur: { title: "گائیڈز", sub: "ایف بی آر، کھاتہ، اسٹاک اور ریسٹورنٹ کی رہنمائی۔" },
-  ar: { title: "الأدلة", sub: "أدلة عملية للمتاجر والمطاعم." },
+  ur: { title: "بلاگ", sub: "گائیڈز، رہنمائی اور نئی اپ ڈیٹس۔" },
+  ar: { title: "المدونة", sub: "أدلة عملية وأخبار المنتج." },
 };
 
 export function guidesNavLabel(locale: string): NavLabel {

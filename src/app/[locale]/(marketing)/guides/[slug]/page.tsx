@@ -8,7 +8,18 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Tick } from "@/components/marketing/landing/Stroke";
 import { GuideBlocks } from "@/components/marketing/guides/GuideBlocks";
 import { GuideText } from "@/components/marketing/guides/GuideText";
-import { formatGuideDate, getGuide, GUIDE_SLUGS, plainText, readMinutes } from "@/content/guides";
+import {
+  formatGuideDate,
+  getGuide,
+  GUIDE_SLUGS,
+  plainText,
+  postKind,
+  readMinutes,
+  topicOf,
+  topicPath,
+  withBlogAlternates,
+} from "@/content/guides";
+import { authorPath } from "@/content/guides/author";
 import { siteConfig } from "@/lib/config/site";
 import { guideArticleSchema } from "@/lib/marketing/guide-schema";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -28,14 +39,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, slug } = await params;
   const guide = getGuide(slug);
   if (!guide) return {};
-  return buildMetadata({
-    title: guide.seoTitle,
-    description: guide.seoDescription,
-    path: `/guides/${guide.slug}`,
-    locale,
-    type: "article",
-    keywords: guide.keywords,
-  });
+  return withBlogAlternates(
+    buildMetadata({
+      title: guide.seoTitle,
+      description: guide.seoDescription,
+      path: `/guides/${guide.slug}`,
+      locale,
+      type: "article",
+      keywords: guide.keywords,
+    }),
+    `/guides/${guide.slug}.md`
+  );
 }
 
 const h2 = "text-[clamp(24px,3.2vw,32px)] font-bold leading-[1.2] tracking-[-0.03em] text-balance";
@@ -50,6 +64,8 @@ export default async function GuidePage({ params }: { params: Params }) {
   if (!guide) notFound();
 
   const path = `/guides/${guide.slug}`;
+  const news = postKind(guide) === "news";
+  const topic = topicOf(guide);
   const related = guide.related.map(getGuide).filter((g) => g !== undefined);
   const toc = [
     ...guide.sections.map((s) => ({ id: s.id, label: s.heading })),
@@ -64,9 +80,12 @@ export default async function GuidePage({ params }: { params: Params }) {
       <JsonLd
         schema={[
           guideArticleSchema(guide, locale),
-          faqSchema(guide.faqs.map((f) => ({ question: f.q, answer: plainText(f.a) }))),
+          ...(guide.faqs.length
+            ? [faqSchema(guide.faqs.map((f) => ({ question: f.q, answer: plainText(f.a) })))]
+            : []),
           pageBreadcrumbs(locale, [
-            ["Guides", "/guides"],
+            ["Blog", "/guides"],
+            [topic.name, topicPath(topic)],
             [guide.title, path],
           ]),
         ]}
@@ -90,12 +109,17 @@ export default async function GuidePage({ params }: { params: Params }) {
                 href="/guides"
                 className="max-md:inline-flex max-md:min-h-[44px] max-md:items-center hover:text-[var(--color-ink)]"
               >
-                Guides
+                Blog
               </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="min-w-0 font-semibold text-[var(--color-ink)]">
-              {guide.category}
+              <Link
+                href={topicPath(topic)}
+                className="max-md:inline-flex max-md:min-h-[44px] max-md:items-center hover:text-[var(--color-mint-2)]"
+              >
+                {topic.name}
+              </Link>
             </li>
           </ol>
         </nav>
@@ -103,7 +127,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         {/* ── Header ─────────────────────────────────────────────── */}
         <header className="max-w-[820px] pb-8 pt-[clamp(24px,4vw,44px)]">
           <span className="inline-block rounded-full border border-[var(--color-mint-line)] bg-[var(--color-mint-soft)] px-[12px] py-[4px] text-[12.5px] font-semibold text-[var(--color-mint-2)]">
-            {guide.category}
+            {news ? `News · ${guide.category}` : guide.category}
           </span>
           <h1 className="mt-4 text-[clamp(30px,4.6vw,50px)] font-extrabold leading-[1.08] tracking-[-0.035em] text-balance [overflow-wrap:anywhere]">
             {guide.title}
@@ -115,7 +139,7 @@ export default async function GuidePage({ params }: { params: Params }) {
             <span>
               By{" "}
               <Link
-                href={brand.founderName ? "/about#founder" : "/about"}
+                href={authorPath() ?? "/about"}
                 className="font-semibold text-[var(--color-ink-3)] hover:text-[var(--color-ink)] max-md:inline-flex max-md:min-h-[44px] max-md:items-center"
               >
                 {brand.founderName
@@ -151,13 +175,15 @@ export default async function GuidePage({ params }: { params: Params }) {
             id="short-answer-title"
             className="text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--color-mint-2)]"
           >
-            Short answer
+            {news ? "In short" : "Short answer"}
           </h2>
           <p className="mt-2 text-[17px] leading-[1.65] text-[var(--color-ink)]">
             <GuideText text={guide.shortAnswer} />
           </p>
-          <h3 className="mt-5 text-[14.5px] font-bold text-[var(--color-ink)]">In this guide</h3>
-          <ul className="mt-2 flex flex-col gap-2">
+          {guide.keyPoints.length > 0 && (
+            <h3 className="mt-5 text-[14.5px] font-bold text-[var(--color-ink)]">In this guide</h3>
+          )}
+          <ul className={guide.keyPoints.length ? "mt-2 flex flex-col gap-2" : "hidden"}>
             {guide.keyPoints.map((k) => (
               <li
                 key={k}
@@ -281,9 +307,7 @@ export default async function GuidePage({ params }: { params: Params }) {
                 <TocList items={toc} />
               </nav>
               <div className={`${card} p-5`}>
-                <p className="text-[15px] font-bold leading-[1.35]">
-                  {`Try ${BRAND_NAME}`}
-                </p>
+                <p className="text-[15px] font-bold leading-[1.35]">{`Try ${BRAND_NAME}`}</p>
                 <p className="mt-2 text-[13.5px] leading-[1.55] text-[var(--color-body)]">
                   We move your data from Excel or your old POS for free.
                 </p>
@@ -332,7 +356,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         {related.length > 0 && (
           <section aria-labelledby="related-title" className="mt-[clamp(40px,6vw,64px)]">
             <h2 id="related-title" className={h2}>
-              More guides
+              More from the blog
             </h2>
             <ul className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3">
               {related.map((g) => (

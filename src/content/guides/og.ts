@@ -8,8 +8,8 @@ import type { GuideOgCard } from "./types";
 
 export const GUIDE_OG_CARDS: Record<string, GuideOgCard> = {
   guides: {
-    eyebrow: "Guides",
-    title: "Plain guides for shop and restaurant owners.",
+    eyebrow: "Blog",
+    title: "Guides and news for shop and restaurant owners.",
     sub: "FBR POS integration, digital khata, stock counting, choosing a POS and opening a takeaway.",
     pills: ["FBR", "Khata", "Stock", "Restaurants"],
   },

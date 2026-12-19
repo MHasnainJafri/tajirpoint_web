@@ -12,6 +12,7 @@ import { brand } from "@/lib/config/brand";
 import { isContactSalesPlan, isFreePlan, type MarketingPlan } from "@/lib/api/plans";
 import { canonicalUrl } from "@/lib/seo/metadata";
 import { routing } from "@/i18n/routing";
+import { authorPath } from "@/content/guides/author";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -101,7 +102,9 @@ export function founderSchema(): Record<string, unknown> | null {
     "@id": FOUNDER_ID,
     name: brand.founderName,
     jobTitle: `${brand.founderTitle}, ${siteConfig.name}`,
-    url: `${siteConfig.url}/about#founder`,
+    // The author page lists every post they wrote (blog, 19 Dec 2026). The
+    // @id stays on /about#founder so the entity keeps one stable id.
+    url: `${siteConfig.url}${authorPath() ?? "/about"}`,
     worksFor: { "@id": ORG_ID },
   };
 }
@@ -194,8 +197,7 @@ function planOffer(plan: MarketingPlan) {
   const offer: Record<string, unknown> = {
     "@type": "Offer",
     name: plan.name,
-    description:
-      plan.tagline,
+    description: plan.tagline,
     availability: "https://schema.org/InStock",
     // A contact-sales tier is a conversation; everything else is on the
     // pricing page, which is the page this markup describes.

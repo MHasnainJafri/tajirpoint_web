@@ -54,8 +54,17 @@ export interface GuideOgCard {
   pills: string[];
 }
 
+/**
+ * "guide": long, sourced how-to with a short answer and FAQs (Article schema).
+ * "news": a short product update or announcement (BlogPosting schema);
+ * keyPoints may be empty and FAQs are optional.
+ */
+export type PostKind = "guide" | "news";
+
 export interface Guide {
   slug: string;
+  /** Defaults to "guide". */
+  kind?: PostKind;
   /** Hub card label, e.g. "Tax & compliance". */
   category: string;
   /** The h1. */

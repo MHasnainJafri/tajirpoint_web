@@ -77,9 +77,15 @@ const nextConfig: NextConfig = {
   async rewrites() {
     // A dotted path, so the locale proxy skips it; the route answers with the
     // key (src/app/indexnow-key.txt/route.ts).
-    return INDEXNOW_KEY
-      ? [{ source: `/${INDEXNOW_KEY}.txt`, destination: "/indexnow-key.txt" }]
-      : [];
+    return [
+      ...(INDEXNOW_KEY
+        ? [{ source: `/${INDEXNOW_KEY}.txt`, destination: "/indexnow-key.txt" }]
+        : []),
+      // Blog (19 Dec 2026): the RSS feed under the blog's own URL, and a
+      // Markdown copy of each post (src/app/feed.xml, src/app/guides-md).
+      { source: "/guides/rss.xml", destination: "/feed.xml" },
+      { source: "/guides/:slug([a-z0-9-]+).md", destination: "/guides-md/:slug" },
+    ];
   },
   async redirects() {
     return [
@@ -87,6 +93,9 @@ const nextConfig: NextConfig = {
       // /docs. Keep the old URL working — it is linked from the app, the
       // footer, and whatever anyone has already bookmarked.
       { source: "/developers", destination: "/docs", permanent: true },
+      // The blog lives at /guides (19 Dec 2026); /blog is the name people type.
+      ...pageMoves([["/blog", "/guides"]]),
+      { source: "/blog/:slug", destination: "/guides/:slug", permanent: true },
       { source: "/developers/:path*", destination: "/docs/:path*", permanent: true },
 
       // Marketing relaunch (Oct 2026). Page moves, not locale rules: each one

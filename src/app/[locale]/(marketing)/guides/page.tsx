@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { Rss } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { CtaPanel, GhostButton, MintButton } from "@/components/design/primitives";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { GUIDES, GUIDES_HUB, readMinutes } from "@/content/guides";
+import { PostCard } from "@/components/marketing/guides/PostCard";
+import { TopicNav } from "@/components/marketing/guides/TopicNav";
+import { GUIDES_HUB, POSTS_BY_DATE, withBlogAlternates } from "@/content/guides";
+import { authorPath } from "@/content/guides/author";
 import { brand } from "@/lib/config/brand";
 import { siteConfig } from "@/lib/config/site";
 import { guidesHubSchema } from "@/lib/marketing/guide-schema";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { pageBreadcrumbs } from "@/lib/seo/schemas";
-import { assertPageShown } from "@/lib/config/pages";
+import { assertPageShown, isPageShown } from "@/lib/config/pages";
 
 export async function generateMetadata({
   params,
@@ -17,12 +21,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return buildMetadata({
-    title: GUIDES_HUB.seoTitle,
-    description: GUIDES_HUB.seoDescription,
-    path: GUIDES_HUB.path,
-    locale,
-  });
+  return withBlogAlternates(
+    buildMetadata({
+      title: GUIDES_HUB.seoTitle,
+      description: GUIDES_HUB.seoDescription,
+      path: GUIDES_HUB.path,
+      locale,
+    })
+  );
 }
 
 export default async function GuidesHubPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,11 +37,15 @@ export default async function GuidesHubPage({ params }: { params: Promise<{ loca
   // Left out of builds for another market or business type (src/lib/config/pages.ts).
   assertPageShown("/guides");
 
+  const posts = POSTS_BY_DATE.filter((g) => isPageShown(`/guides/${g.slug}`));
+  const [featured, ...rest] = posts;
+  const author = authorPath();
+
   return (
     // English copy; keep its own language and direction on /ur and /ar.
     <div lang={locale === "en" ? undefined : "en"} dir={locale === "en" ? undefined : "ltr"}>
       <JsonLd
-        schema={[guidesHubSchema(locale), pageBreadcrumbs(locale, [["Guides", GUIDES_HUB.path]])]}
+        schema={[guidesHubSchema(locale), pageBreadcrumbs(locale, [["Blog", GUIDES_HUB.path]])]}
       />
 
       <div className="mx-auto max-w-[1180px] px-4 md:px-6" style={{ overflowX: "clip" }}>
@@ -51,49 +61,61 @@ export default async function GuidesHubPage({ params }: { params: Promise<{ loca
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="font-semibold text-[var(--color-ink)]">
-              Guides
+              Blog
             </li>
           </ol>
         </nav>
 
-        <header className="max-w-[760px] pb-[clamp(28px,5vw,48px)] pt-[clamp(24px,4vw,48px)]">
-          <div className="eyebrow">Guides</div>
-          <h1 className="mt-3 text-[clamp(32px,4.8vw,54px)] font-extrabold leading-[1.06] tracking-[-0.04em] text-balance">
-            {GUIDES_HUB.title}
-          </h1>
-          <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.6] text-[var(--color-body)]">
-            {GUIDES_HUB.intro}
-          </p>
+        <header className="flex flex-wrap items-end justify-between gap-6 pb-[clamp(24px,4vw,36px)] pt-[clamp(24px,4vw,48px)]">
+          <div className="max-w-[760px]">
+            <div className="eyebrow">Blog</div>
+            <h1 className="mt-3 text-[clamp(32px,4.8vw,54px)] font-extrabold leading-[1.06] tracking-[-0.04em] text-balance">
+              {GUIDES_HUB.title}
+            </h1>
+            <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.6] text-[var(--color-body)]">
+              {GUIDES_HUB.intro}
+            </p>
+          </div>
+          <a
+            href="/feed.xml"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--color-line-2)] px-4 text-[14px] font-semibold text-[var(--color-ink-3)] hover:border-[var(--color-mint-line)] hover:text-[var(--color-ink)]"
+          >
+            <Rss className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            RSS feed
+          </a>
         </header>
 
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
-          {GUIDES.map((g) => (
+        <TopicNav current="all" />
+
+        {featured && (
+          <section aria-label="Latest post" className="mt-6">
+            <PostCard post={featured} featured />
+          </section>
+        )}
+
+        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
+          {rest.map((g) => (
             <li key={g.slug}>
-              <Link
-                href={`/guides/${g.slug}`}
-                className="flex h-full flex-col rounded-[20px] border border-[var(--color-line-2)] bg-[var(--color-bg-2)] p-5 transition-[border-color,transform] duration-200 hover:-translate-y-[2px] hover:border-[var(--color-mint-line)] md:p-6"
-              >
-                <span className="text-[12.5px] font-semibold text-[var(--color-mint-2)]">
-                  {g.category}
-                </span>
-                <h2 className="mt-2 text-[19px] font-bold leading-[1.3] tracking-[-0.015em] text-[var(--color-ink)]">
-                  {g.title}
-                </h2>
-                <p className="mt-3 flex-1 text-[14.5px] leading-[1.6] text-[var(--color-body)]">
-                  {g.summary}
-                </p>
-                <span className="mt-4 text-[13px] font-semibold text-[var(--color-ink-3)]">
-                  {readMinutes(g)} min read · Read the guide <span aria-hidden="true">→</span>
-                </span>
-              </Link>
+              <PostCard post={g} />
             </li>
           ))}
         </ul>
 
         <p className="mt-8 max-w-[70ch] text-[13.5px] leading-[1.6] text-[var(--color-muted)]">
-          {brand.founderName
-            ? `Written by ${brand.founderName}, ${brand.founderTitle.toLowerCase()} of ${siteConfig.name}.`
-            : `Written by the ${siteConfig.name} team.`}{" "}
+          {brand.founderName ? (
+            <>
+              Written by{" "}
+              <Link
+                href={author ?? "/about"}
+                className="font-semibold text-[var(--color-ink-3)] underline underline-offset-[3px] hover:text-[var(--color-ink)]"
+              >
+                {brand.founderName}
+              </Link>
+              , {brand.founderTitle.toLowerCase()} of {siteConfig.name}.
+            </>
+          ) : (
+            `Written by the ${siteConfig.name} team.`
+          )}{" "}
           Guides that mention laws link to the official source and say when we checked it. They are
           general information, not legal or tax advice.
         </p>
@@ -102,7 +124,7 @@ export default async function GuidesHubPage({ params }: { params: Promise<{ loca
       <section className="px-4 pb-[90px] pt-[clamp(48px,7vw,88px)] md:px-6">
         <CtaPanel>
           <h2 className="relative text-[clamp(26px,3.6vw,42px)] font-extrabold tracking-[-0.03em] text-balance">
-            Have a question these guides don&apos;t answer?
+            Have a question these posts don&apos;t answer?
           </h2>
           <p className="relative mx-auto mt-4 max-w-[52ch] text-[16px] leading-[1.6] opacity-85">
             Leave your number and a person from our team calls you within one working day.

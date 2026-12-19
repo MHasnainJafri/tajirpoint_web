@@ -8,8 +8,11 @@ import excelToPos from "./excel-to-pos";
 import bestPosSoftwarePakistan from "./best-pos-software-pakistan";
 import restaurantFoodCost from "./restaurant-food-cost";
 import praSrbPosIntegration from "./pra-srb-pos-integration";
+import whatsNewDecember2026 from "./whats-new-december-2026";
+import { TOPICS, topicForCategory, type Topic } from "./topics";
 
-export type { Guide } from "./types";
+export type { Guide, PostKind } from "./types";
+export { TOPICS, getTopic, topicPath, type Topic } from "./topics";
 
 /** Every guide, in the order the hub lists them. */
 export const GUIDES: readonly Guide[] = [
@@ -22,6 +25,7 @@ export const GUIDES: readonly Guide[] = [
   digitalKhata,
   stockCounting,
   excelToPos,
+  whatsNewDecember2026,
 ];
 
 export const GUIDE_SLUGS: readonly string[] = GUIDES.map((g) => g.slug);
@@ -30,16 +34,48 @@ export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
 }
 
-/** The hub's own copy (English; the guides are not translated yet). */
+/** "guide" unless the post says otherwise. */
+export function postKind(g: Guide): "guide" | "news" {
+  return g.kind ?? "guide";
+}
+
+/** Every post, newest first (by first publish date, then title). */
+export const POSTS_BY_DATE: readonly Guide[] = [...GUIDES].sort(
+  (a, b) => b.datePublished.localeCompare(a.datePublished) || a.title.localeCompare(b.title)
+);
+
+/** The topic a post belongs to. Every category must map to one (see topics.ts). */
+export function topicOf(g: Guide): Topic {
+  const t = topicForCategory(g.category);
+  if (!t) throw new Error(`Guide ${g.slug}: category "${g.category}" has no topic in topics.ts`);
+  return t;
+}
+
+/** Posts in one topic, newest first. */
+export function postsInTopic(slug: string): Guide[] {
+  return POSTS_BY_DATE.filter((g) => topicOf(g).slug === slug);
+}
+
+/** Topics that have at least one post: only these get a page and a link. */
+export const TOPICS_WITH_POSTS: readonly Topic[] = TOPICS.filter((t) =>
+  GUIDES.some((g) => topicForCategory(g.category)?.slug === t.slug)
+);
+
+/** The newest dateModified of any post (hub, feed and sitemap "updated"). */
+export const LATEST_POST_DATE: string = GUIDES.map((g) => g.dateModified)
+  .sort()
+  .at(-1)!;
+
+/** The hub's own copy (English; the posts are not translated yet). */
 export const GUIDES_HUB = {
   path: "/guides",
-  title: "Guides for shop and restaurant owners",
-  seoTitle: "Guides for Shop & Restaurant Owners",
+  title: "Blog: guides and news for shop and restaurant owners",
+  seoTitle: "Blog: Guides for Shop & Restaurant Owners",
   seoDescription:
-    "Plain, practical guides for shop and restaurant owners: FBR POS integration, digital khata, stock counting, choosing a restaurant POS and opening a takeaway.",
+    "Practical guides and product news for shop and restaurant owners: FBR and PRA rules, digital khata, stock, food cost, choosing a POS and what's new.",
   intro:
-    "Practical, plain-English guides on the things that cost owners time and money: tax rules, credit, stock, opening and switching systems. Free to read, no sign-up.",
-  updated: "2026-11-02",
+    "Plain-English guides on the things that cost owners time and money (tax rules, credit, stock, opening and switching systems), plus short news on what changed in the product. Free to read, no sign-up.",
+  updated: LATEST_POST_DATE,
 } as const;
 
 /** Strips the inline link/bold markup so text can be counted or used in JSON-LD. */
@@ -85,4 +121,22 @@ export function formatGuideDate(iso: string): string {
     year: "numeric",
     timeZone: "UTC",
   });
+}
+
+/** Adds the blog's RSS feed (and a post's Markdown copy) to a page's <head>. */
+export function withBlogAlternates<T extends { alternates?: unknown }>(
+  meta: T,
+  markdownPath?: string
+): T {
+  const alt = (meta.alternates ?? {}) as Record<string, unknown>;
+  return {
+    ...meta,
+    alternates: {
+      ...alt,
+      types: {
+        "application/rss+xml": [{ url: "/feed.xml", title: "Tajir Point blog" }],
+        ...(markdownPath ? { "text/markdown": markdownPath } : {}),
+      },
+    },
+  };
 }

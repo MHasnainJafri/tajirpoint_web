@@ -1,9 +1,20 @@
-import type { Article, CollectionPage, WithContext } from "schema-dts";
+import type { Article, CollectionPage, ProfilePage, WithContext } from "schema-dts";
 import { siteConfig } from "@/lib/config/site";
 import { canonicalUrl } from "@/lib/seo/metadata";
-import { ORG_ID, SOFTWARE_ID, WEBSITE_ID, founderSchema } from "@/lib/seo/schemas";
+import { FOUNDER_ID, ORG_ID, SOFTWARE_ID, WEBSITE_ID, founderSchema } from "@/lib/seo/schemas";
 import { ogImageForPath } from "@/lib/seo/og-cards";
-import { GUIDES, GUIDES_HUB, guideWordCount, plainText, type Guide } from "@/content/guides";
+import {
+  GUIDES_HUB,
+  POSTS_BY_DATE,
+  guideWordCount,
+  plainText,
+  postKind,
+  topicOf,
+  topicPath,
+  type Guide,
+  type Topic,
+} from "@/content/guides";
+import { authorBio, authorPath } from "@/content/guides/author";
 import { checkedOn, type Comparison } from "@/content/compare";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -24,15 +35,17 @@ function imageFor(path: string): string {
 }
 
 /**
- * One guide as an Article. Guides are English only, so the URL is always the
- * English canonical (an /ur or /ar copy canonicalises to it).
+ * One post: a guide as an Article, a news post as a BlogPosting. Posts are
+ * English only, so the URL is always the English canonical (an /ur or /ar
+ * copy canonicalises to it).
  */
 export function guideArticleSchema(guide: Guide, locale: string): WithContext<Article> {
   const path = `/guides/${guide.slug}`;
   const url = canonicalUrl(path, locale);
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    // schema-dts types BlogPosting as a subtype; the shape is the same.
+    "@type": (postKind(guide) === "news" ? "BlogPosting" : "Article") as "Article",
     "@id": `${url}#article`,
     headline: guide.title,
     description: guide.seoDescription,
@@ -46,7 +59,7 @@ export function guideArticleSchema(guide: Guide, locale: string): WithContext<Ar
     author: AUTHOR,
     publisher: { "@id": ORG_ID } as any,
     isPartOf: { "@id": WEBSITE_ID } as any,
-    articleSection: guide.category,
+    articleSection: topicOf(guide).name,
     keywords: guide.keywords.join(", "),
     wordCount: guideWordCount(guide),
     // Official sources the guide relies on (laws, deadlines, penalties).
@@ -100,7 +113,7 @@ export function comparisonArticleSchema(c: Comparison, locale: string): WithCont
   };
 }
 
-/** The /guides hub as a CollectionPage listing every guide. */
+/** The /guides hub (the blog) as a CollectionPage listing every post, newest first. */
 export function guidesHubSchema(locale: string): WithContext<CollectionPage> {
   const url = canonicalUrl(GUIDES_HUB.path, locale);
   return {
@@ -117,12 +130,68 @@ export function guidesHubSchema(locale: string): WithContext<CollectionPage> {
     dateModified: GUIDES_HUB.updated,
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: GUIDES.map((g, i) => ({
+      itemListElement: POSTS_BY_DATE.map((g, i) => ({
         "@type": "ListItem",
         position: i + 1,
         url: canonicalUrl(`/guides/${g.slug}`, locale),
         name: g.title,
       })),
     } as any,
+  };
+}
+
+/** One blog category page as a CollectionPage of its posts. */
+export function topicSchema(
+  topic: Topic,
+  posts: readonly Guide[],
+  locale: string
+): WithContext<CollectionPage> {
+  const url = canonicalUrl(topicPath(topic), locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    name: topic.name,
+    description: topic.seoDescription,
+    url,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID } as any,
+    publisher: { "@id": ORG_ID } as any,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: posts.map((g, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: canonicalUrl(`/guides/${g.slug}`, locale),
+        name: g.title,
+      })),
+    } as any,
+  };
+}
+
+/** The author page as a ProfilePage about the founder (same @id as everywhere). */
+export function authorProfileSchema(locale: string): WithContext<ProfilePage> | null {
+  const path = authorPath();
+  const person = founderSchema();
+  if (!path || !person) return null;
+  const url = canonicalUrl(path, locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${url}#profile`,
+    url,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID } as any,
+    mainEntity: {
+      ...person,
+      "@id": FOUNDER_ID,
+      description: authorBio()[0],
+    } as any,
+    hasPart: POSTS_BY_DATE.map((g) => ({
+      "@type": postKind(g) === "news" ? "BlogPosting" : "Article",
+      headline: g.title,
+      url: canonicalUrl(`/guides/${g.slug}`, locale),
+      datePublished: g.datePublished,
+    })) as any,
   };
 }
