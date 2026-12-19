@@ -93,7 +93,7 @@ const content: AddonContent = {
   needs: [
     "A business in Pakistan taking payments in rupees",
     "A JazzCash merchant account (your merchant details come from JazzCash)",
-    `${BRAND_NAME} on the Shop plan or above`,
+    `${BRAND_NAME} on any plan, including the 14-day free trial`,
   ],
   setup: [
     "This add-on is not open to shops yet.",
@@ -124,7 +124,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan will I need?",
-      a: "JazzCash Payments will need the Shop plan or above. It is not part of the free Light plan.",
+      a: "JazzCash Payments will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

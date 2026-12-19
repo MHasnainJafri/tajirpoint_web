@@ -301,7 +301,7 @@ export const excel: Comparison = {
     {
       question: "Can I still get my data out into Excel?",
       answer:
-        "Yes. Your data stays yours: you can sign in, view and export it, even after the free Light period ends.",
+        "Yes. Your data stays yours: you can sign in, view and export it, even after the free trial ends.",
     },
     {
       question: "Do I need to be good with computers?",

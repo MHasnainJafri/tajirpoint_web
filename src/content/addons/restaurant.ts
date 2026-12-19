@@ -109,14 +109,14 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account (any plan, including Light)`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "A screen or tablet in the kitchen for the kitchen display (optional)",
     "A network thermal printer for kitchen tickets (optional)",
     "Your menu, with sizes and toppings if you have them",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page; it takes a minute.",
-    "The Restaurant add-on is included with the Light plan.",
+    "The Restaurant add-on works on every plan, including the 14-day free trial.",
     "Shops that sign up as a restaurant or cafe get it switched on from the start.",
     "Uninstalling keeps your tables, tickets and menu settings.",
   ],
@@ -143,11 +143,11 @@ const content: AddonContent = {
     },
     {
       q: "What is the difference between Restaurant and Restaurant Toolbox?",
-      a: `Restaurant adds tables, the kitchen display and kitchen printing to ${BRAND_NAME}. Restaurant Toolbox is a separate full-screen restaurant terminal. Both are included with Light, so you can try both.`,
+      a: `Restaurant adds tables, the kitchen display and kitchen printing to ${BRAND_NAME}. Restaurant Toolbox is a separate full-screen restaurant terminal. Both work on every plan, so you can try both.`,
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "Yes. The Restaurant add-on is one of the add-ons included with Light.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
   ],
 };

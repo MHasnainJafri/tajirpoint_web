@@ -12,7 +12,7 @@ import type { AddonStatus } from "@/lib/marketing/addon-status";
  *   changes, change the translations in the same commit (or delete the
  *   changed field here so it falls back to English).
  * - Product and add-on names stay as they are, in Latin letters
- *   ("TajirPoint", "Coupons & Discounts", "Stripe", "Light", "Shop").
+ *   ("TajirPoint", "Coupons & Discounts", "Stripe", "Shop", "Business").
  * - `keywords` are left in English on purpose (search engines ignore the
  *   keywords tag; the English phrases are what the API admin edits).
  * - Machine translation reviewed by us, not yet by a native speaker
@@ -62,8 +62,8 @@ export interface AddonChrome {
   askUs: string;
   perMonth: (money: string) => string;
   oneTime: (money: string) => string;
-  planLight: string;
-  planShop: string;
+  /** Which plans can use an add-on (every live plan, 19 Dec 2026). */
+  planAll: string;
   /** Group chip labels by group id (`groupFor` in lib/marketing/addons.ts). */
   groups: Record<string, string>;
   /** "→" in English, "←" in right-to-left languages. */

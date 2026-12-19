@@ -101,7 +101,7 @@ const t: AddonTranslation = {
     "حساب ومفتاح لدى OpenAI أو Google Gemini أو Anthropic (Claude) أو OpenRouter",
     `أصنافك وأسعارك في ${BRAND_NAME}`,
     "للطلب عبر المحادثة: طلب إلكتروني مُعدّ، بقائمتك ومناطق التوصيل وخيارات الدفع",
-    `حساب ${BRAND_NAME} على خطة Shop أو أعلى`,
+    `حساب ${BRAND_NAME} (أي خطة، بما فيها التجربة المجانية لمدة 14 يومًا)`,
   ],
   setup: [
     "عند الإطلاق يُعدّ فريقنا معك ربط WhatsApp.",
@@ -136,7 +136,7 @@ const t: AddonTranslation = {
     },
     {
       q: "ما الخطة التي أحتاجها؟",
-      a: "تتطلب WhatsApp AI Assistant خطة Shop أو أعلى، وليست ضمن خطة Light.",
+      a: "WhatsApp AI Assistant تعمل في كل الخطط، ومنها التجربة المجانية لمدة 14 يومًا.",
     },
   ],
   comingSoonNote: "بُنيت وهي قيد الاختبار؛ غير متاحة للمتاجر بعد. اسألنا وسنخبرك عندما تجهز.",

@@ -12,7 +12,7 @@ const content: AddonContent = {
   slug: "coupons",
   seoTitle: "Coupons & Discounts: Discount Rules and Coupon Codes",
   seoDescription:
-    "Set discounts the till applies by itself, like 20% off a category or buy one get one, plus coupon codes with dates and use limits. Included with Light.",
+    "Set discounts the till applies by itself, like 20% off a category or buy one get one, plus coupon codes with dates and use limits. Works on every plan.",
   keywords: [
     "POS discount rules",
     "coupon codes for shops",
@@ -96,18 +96,18 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account (any plan, including Light)`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     `Your products and categories set up in ${BRAND_NAME}`,
   ],
   setup: [
     "You switch it on yourself from the Add-ons page; it takes a minute.",
-    "It is included with the free Light plan.",
+    "It works on every plan, including the 14-day free trial.",
     "If you switch it off, your rules and codes stop applying but are kept. Switch it back on and they work again. Past sales are never changed.",
   ],
   faqs: [
     {
-      q: "Is it included in the free Light plan?",
-      a: "Yes. Coupons & Discounts is one of the add-ons included with Light.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
     {
       q: "Where can a coupon code be used?",
@@ -123,7 +123,7 @@ const content: AddonContent = {
     },
     {
       q: "Can I run a discount only at certain hours, like happy hour?",
-      a: "Yes, with the Time-Based Promotions add-on, which is also included with Light. It adds hours and days of the week to your rules.",
+      a: "Yes, with the Time-Based Promotions add-on, which also works on every plan. It adds hours and days of the week to your rules.",
     },
     {
       q: "Can I limit how many times a code is used?",

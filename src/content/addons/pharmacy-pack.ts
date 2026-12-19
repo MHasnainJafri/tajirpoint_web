@@ -104,14 +104,14 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account (any plan, including Light)`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     `Your medicines in ${BRAND_NAME} with their schedule, generic name and molecule`,
     "Batch numbers and expiry dates when you receive stock",
     "A barcode scanner is helpful but not required",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page; it takes a minute.",
-    "The Pharmacy Pack is included with the Light plan.",
+    "The Pharmacy Pack works on every plan, including the 14-day free trial.",
     "Shops that sign up as a pharmacy get it switched on from the start.",
     "Uninstalling keeps your prescription log and product details.",
   ],
@@ -141,8 +141,8 @@ const content: AddonContent = {
       a: "Yes. Shops set up as a pharmacy get a ready-made Pharmacist role that can sell at the till and keep prescriptions, without access to accounts or settings.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "Yes. The Pharmacy Pack is one of the add-ons included with Light.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
   ],
 };

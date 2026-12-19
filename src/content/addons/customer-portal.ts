@@ -86,13 +86,13 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     `Your credit customers added in ${BRAND_NAME}, each with their phone number`,
     "Customers need a phone that can receive a text message to sign up",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page.",
-    "Needs the Shop plan or above.",
+    "Works on every plan, including the 14-day free trial.",
     `If you switch it off, customers can no longer log in; their accounts in ${BRAND_NAME} are not changed.`,
   ],
   faqs: [

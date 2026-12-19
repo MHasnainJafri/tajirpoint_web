@@ -98,14 +98,14 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above, for a business in Pakistan`,
+    `A ${BRAND_NAME} account (any plan), for a business in Pakistan`,
     "Your NTN or STRN",
     "Your POS ID from FBR's IRIS portal, and the access details FBR gives you for it",
     "A receipt printer for the FBR number and QR code",
   ],
   setup: [
     "Not available yet. Once it is ready, our team sets it up with you; you do not switch it on yourself.",
-    "Will need the Shop plan or above.",
+    "Will work on every plan, including the 14-day free trial.",
     "FBR's own registration and any FBR charges are between you and FBR.",
   ],
   faqs: [

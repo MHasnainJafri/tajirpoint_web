@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { ADDON_CONTENT } from "@/content/addons";
 import { ADDON_SNAPSHOT } from "@/content/addons/snapshot";
 import {
-  LIGHT_PLAN_ADDONS,
   applyMarketing,
   buildCatalogue,
   deriveStatus,
@@ -192,10 +191,9 @@ describe("write-ups", () => {
 });
 
 describe("plan line", () => {
-  it("matches the Light plan's list", () => {
-    expect(planLine("restaurant")).toMatch(/Light/);
-    expect(planLine("accounting-gl")).toMatch(/Shop plan/);
-    expect(LIGHT_PLAN_ADDONS).toContain("cash-management");
+  it("says every plan can use it, with no retired Light plan", () => {
+    expect(planLine("restaurant")).toBe(planLine("accounting-gl"));
+    expect(planLine("restaurant")).toMatch(/every plan, including the 14-day free trial/);
   });
 });
 

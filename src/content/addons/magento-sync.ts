@@ -95,7 +95,7 @@ const content: AddonContent = {
     "A Magento 2 or Adobe Commerce store with admin access",
     "A way for Magento to send out new orders: Adobe Commerce's own module (2.4.6 or newer) or a similar plugin",
     "An item code on every product you send (Magento requires one)",
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
   ],
   setup: [
     "Once it is live, our team sets it up with you and your web team.",
@@ -125,7 +125,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan do I need?",
-      a: "Magento Sync needs the Shop plan or above. It is not part of the free Light plan.",
+      a: "Magento Sync works on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

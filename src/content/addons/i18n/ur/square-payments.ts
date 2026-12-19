@@ -68,7 +68,7 @@ const t: AddonTranslation = {
   needs: [
     "ایسے ملک میں Square اکاؤنٹ جہاں Square کام کرتا ہے",
     "وہ Square لوکیشن جو ادائیگیاں لے",
-    `Shop پلان یا اس سے اوپر پر ${BRAND_NAME}`,
+    `کسی بھی پلان پر ${BRAND_NAME}، 14 دن کے مفت ٹرائل سمیت`,
   ],
   setup: [
     "یہ ایڈ آن ابھی دکانوں کے لیے کھلا نہیں۔",
@@ -98,7 +98,7 @@ const t: AddonTranslation = {
     },
     {
       q: "مجھے کون سا پلان چاہیے ہو گا؟",
-      a: "Square Payments کے لیے Shop پلان یا اس سے اوپر درکار ہو گا۔ یہ Light پلان میں شامل نہیں۔",
+      a: "Square Payments ہر پلان پر چلے گا، 14 دن کے مفت ٹرائل سمیت۔",
     },
   ],
   comingSoonNote:

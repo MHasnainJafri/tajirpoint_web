@@ -97,7 +97,7 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     `Delivery set up in ${BRAND_NAME}, with your own riders if you have them`,
     "Online card payments for the orders you want to send to the network",
     "Network drivers covering your area (we check this with you)",
@@ -129,8 +129,8 @@ const content: AddonContent = {
       a: "It depends on which courier companies cover your area. Tell us where you deliver when you contact us and we will check.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. Network drivers needs the Shop plan or above, and our team sets it up with you.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial. Our team sets it up with you.",
     },
   ],
 };

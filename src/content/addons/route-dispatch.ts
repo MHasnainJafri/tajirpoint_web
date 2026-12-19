@@ -108,20 +108,20 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account (any plan, including Light)`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     `Your products and stock in ${BRAND_NAME}, in a warehouse to load from`,
     "Your customer shops added as customers",
     "A phone or tablet for each driver to record sales",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page; no outside account is needed.",
-    "It is included with the free Light plan.",
+    "It works on every plan, including the 14-day free trial.",
     "Uninstalling keeps your trips and records; the Driver role stays in place too.",
   ],
   faqs: [
     {
-      q: "Is Route Dispatch included in the free Light plan?",
-      a: "Yes. Route Dispatch is one of the add-ons included with Light.",
+      q: "Which plans can use Route Dispatch?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
     {
       q: "Does udhaar from the route show on the customer's account?",

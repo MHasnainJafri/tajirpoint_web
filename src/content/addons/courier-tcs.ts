@@ -89,7 +89,7 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "A TCS merchant account with its connection details",
     "A printer for parcel labels",
   ],
@@ -120,8 +120,8 @@ const content: AddonContent = {
       a: "Every 10 minutes, until the consignment is delivered, returned or cancelled.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. The TCS Express add-on will need the Shop plan or above.",
+      q: "Which plans can use it?",
+      a: "It will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

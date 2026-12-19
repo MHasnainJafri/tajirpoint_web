@@ -178,8 +178,8 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
       <LegalSection {...S.billing}>
         <ul>
           <li>
-            Our current plans are Light, Shop, Business and Enterprise. Plan names, prices and
-            limits are shown on the <Link href="/pricing">pricing page</Link>.
+            Our current plans are a 14-day free trial, then Shop, Business and Enterprise. Plan
+            names, prices and limits are shown on the <Link href="/pricing">pricing page</Link>.
           </li>
           <li>
             Shop and Business are paid plans, billed monthly or annually in advance, in US dollars.

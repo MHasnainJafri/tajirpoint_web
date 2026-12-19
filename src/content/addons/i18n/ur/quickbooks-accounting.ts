@@ -86,7 +86,7 @@ const t: AddonTranslation = {
   needs: [
     "QuickBooks Online سبسکرپشن (QuickBooks Desktop سپورٹ نہیں)",
     "اپنی QuickBooks کمپنی سے ایپس جوڑنے کی اجازت",
-    `Shop پلان یا اس سے اوپر پر ${BRAND_NAME} اکاؤنٹ`,
+    `${BRAND_NAME} اکاؤنٹ (کوئی بھی پلان، 14 دن کے مفت ٹرائل سمیت)`,
     "بہتر ہے کہ پہلے سنک کے وقت آپ کا اکاؤنٹنٹ موجود ہو",
   ],
   setup: [
@@ -121,7 +121,7 @@ const t: AddonTranslation = {
     },
     {
       q: "مجھے کون سا پلان چاہیے؟",
-      a: "اس کے لیے Shop پلان یا اس سے اوپر درکار ہے۔ یہ Light پلان میں شامل نہیں۔",
+      a: "یہ ہر پلان پر چلتا ہے، 14 دن کے مفت ٹرائل سمیت۔",
     },
   ],
   comingSoonNote:

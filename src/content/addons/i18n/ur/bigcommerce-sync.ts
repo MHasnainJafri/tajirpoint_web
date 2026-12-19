@@ -85,7 +85,7 @@ const t: AddonTranslation = {
   ],
   needs: [
     "BigCommerce اسٹور اور اس کے کنٹرول پینل تک رسائی",
-    `Shop پلان یا اس سے اوپر پر ${BRAND_NAME} اکاؤنٹ`,
+    `${BRAND_NAME} اکاؤنٹ (کوئی بھی پلان، 14 دن کے مفت ٹرائل سمیت)`,
     "پروڈکٹس پر آئٹم کوڈز ہوں تو آرڈرز صاف طریقے سے میل کھاتے ہیں",
   ],
   setup: [
@@ -116,7 +116,7 @@ const t: AddonTranslation = {
     },
     {
       q: "مجھے کون سا پلان چاہیے؟",
-      a: "BigCommerce Sync کے لیے Shop پلان یا اس سے اوپر درکار ہے۔ یہ Light پلان میں شامل نہیں۔",
+      a: "BigCommerce Sync ہر پلان پر چلتا ہے، 14 دن کے مفت ٹرائل سمیت۔",
     },
   ],
   comingSoonNote:

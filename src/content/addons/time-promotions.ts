@@ -92,19 +92,19 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account (any plan, including Light)`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     `Your products and categories set up in ${BRAND_NAME}`,
     "Optional: Coupons & Discounts, if you also want timed coupon codes",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page; it takes a minute.",
-    "It is included with the free Light plan.",
+    "It works on every plan, including the 14-day free trial.",
     "If you switch it off, timed rules stop applying but are kept, and work again when you switch it back on.",
   ],
   faqs: [
     {
-      q: "Is it included in the free Light plan?",
-      a: "Yes. Time-Based Promotions is one of the add-ons included with Light.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
     {
       q: "Do I also need Coupons & Discounts?",

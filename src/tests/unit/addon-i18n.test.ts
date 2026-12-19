@@ -97,9 +97,9 @@ describe("price and plan words", () => {
     expect(localizePrice("something else", ur)).toBe("something else");
   });
 
-  it("says which plan an add-on needs", () => {
-    expect(planLineFor("coupons", "ar")).toBe(ADDON_CHROME.ar!.planLight);
-    expect(planLineFor("hrm", "ar")).toBe(ADDON_CHROME.ar!.planShop);
+  it("says every plan can use an add-on", () => {
+    expect(planLineFor("coupons", "ar")).toBe(ADDON_CHROME.ar!.planAll);
+    expect(planLineFor("hrm", "ar")).toBe(ADDON_CHROME.ar!.planAll);
   });
 });
 

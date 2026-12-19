@@ -60,7 +60,7 @@
     "megaExtensions": {
       "badge": "MARKETPLACE",
       "title": "Extensions, installed per shop",
-      "desc": "The interface only shows what you switch on. Light includes a starter set; the rest come with Shop and above.",
+      "desc": "The interface only shows what you switch on. Every plan can use every add-on, including the 14-day free trial.",
       "cta": "Browse all extensions",
       "groupPacks": "Popular extensions",
       "groupPayments": "PAYMENTS",
@@ -520,27 +520,27 @@
       "headline": "Simple, published POS pricing.",
       "sub": "Shops and retail: pick Shop or Business, billed monthly or yearly in USD, cancel any time. Restaurants: one plan with full setup, maintenance and priority support.",
       "basic": {
-        "name": "Light",
-        "who": "Everything to open your shop",
-        "badge": "Starter",
-        "price": "Plans",
-        "period": "from Shop",
-        "note": "Choose Shop or Business to start selling.",
-        "cta": "Get started",
-        "includesLabel": "Included in Light",
+        "name": "14-day free trial",
+        "who": "Everything in Business, free for 14 days",
+        "badge": "Free trial",
+        "price": "Free",
+        "period": "for 14 days",
+        "note": "No card to start. Add a card when the 14 days end to keep selling.",
+        "cta": "Start free",
+        "includesLabel": "In the free trial",
         "includes": {
           "pos": "POS, receipts & barcode",
-          "inventory": "Up to 30 products",
+          "inventory": "Unlimited products & orders",
           "credit": "Customer & supplier credit",
-          "einvoicing": "100 orders a day",
+          "einvoicing": "Every add-on available",
           "offline": "Works offline",
-          "devices": "2 staff logins"
+          "devices": "Up to 5 branches & 20 users"
         }
       },
       "custom": {
         "name": "Shop, Business & Enterprise",
         "who": "More products, staff and branches",
-        "body": "Our paid plans remove Light's limits and add online ordering, more staff and more branches. Prices are on this page once it loads — or ask us and we'll help you choose.",
+        "body": "Our paid plans keep you selling after the free trial, with more staff, more branches and online ordering on Business. Prices are on this page once it loads — or ask us and we'll help you choose.",
         "points": {
           "chains": "No time limit",
           "migration": "Data moved from your old POS, free",
@@ -1163,7 +1163,7 @@
     },
     "cta": {
       "headline": "Extensions that grow with you.",
-      "body": "Light includes the restaurant, pharmacy, route dispatch, cash management, coupon and promotion extensions. Everything else comes with Shop and above.",
+      "body": "Every add-on works on every plan, including the 14-day free trial. Some add-ons have their own price, shown on their page.",
       "primary": "See pricing"
     },
     "items": {

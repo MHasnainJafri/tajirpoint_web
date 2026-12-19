@@ -102,7 +102,7 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "A HubRise account and location, with your delivery apps connected to it",
     "Your HubRise account in the same currency as your shop",
     "The Order Desk on a tablet or computer, and kitchen printers or a kitchen screen if you use them",
@@ -138,8 +138,8 @@ const content: AddonContent = {
       a: `Yes. Every accepted order is a normal sale in ${BRAND_NAME}, so it counts in your takings, stock and reports, marked with the app it came from.`,
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. HubRise needs the Shop plan or above, and our team sets it up with you.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial. Our team sets it up with you.",
     },
   ],
 };

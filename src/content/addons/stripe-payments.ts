@@ -102,7 +102,7 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `${BRAND_NAME} on the Shop plan or above`,
+    `${BRAND_NAME} on any plan, including the 14-day free trial`,
     "A business based in a country where Stripe works, such as the UK or the UAE (Stripe does not support businesses based in Pakistan)",
     "Your business details and ID for Stripe's sign-up form",
     "A bank account for Stripe to pay you into",
@@ -140,7 +140,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan do I need?",
-      a: "Stripe Payments needs the Shop plan or above. It is not part of the free Light plan.",
+      a: "Stripe Payments works on every plan, including the 14-day free trial.",
     },
   ],
 };

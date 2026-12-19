@@ -93,7 +93,7 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "A merchant account with each delivery app you sell on",
     "Access to each app's partner connection details (we help you find them)",
     "The Restaurant add-on if you want kitchen tickets",
@@ -125,8 +125,8 @@ const content: AddonContent = {
       a: `Yes. Every accepted order becomes a normal sale in ${BRAND_NAME}.`,
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. Delivery Aggregator will need the Shop plan or above.",
+      q: "Which plans can use it?",
+      a: "It will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

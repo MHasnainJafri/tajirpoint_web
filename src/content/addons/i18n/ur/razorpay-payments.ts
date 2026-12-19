@@ -71,7 +71,7 @@ const t: AddonTranslation = {
   needs: [
     "بھارت کا کاروبار جو روپوں (INR) میں ادائیگیاں لیتا ہو",
     "Razorpay اکاؤنٹ",
-    `Shop پلان یا اس سے اوپر پر ${BRAND_NAME}`,
+    `کسی بھی پلان پر ${BRAND_NAME}، 14 دن کے مفت ٹرائل سمیت`,
   ],
   setup: [
     "یہ ایڈ آن ابھی دکانوں کے لیے کھلا نہیں۔",
@@ -101,7 +101,7 @@ const t: AddonTranslation = {
     },
     {
       q: "مجھے کون سا پلان چاہیے ہو گا؟",
-      a: "Razorpay Payments کے لیے Shop پلان یا اس سے اوپر درکار ہو گا۔ یہ Light پلان میں شامل نہیں۔",
+      a: "Razorpay Payments ہر پلان پر چلے گا، 14 دن کے مفت ٹرائل سمیت۔",
     },
   ],
   comingSoonNote:

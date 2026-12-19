@@ -835,8 +835,8 @@ const cloudKitchens: Business = {
   ],
   faqs: [
     {
-      q: "Is the multi-brand setup included in the free plan?",
-      a: "The free Light plan covers one brand and the restaurant tools. Several brands and the online order pages are on the Shop plan and above.",
+      q: "Is the multi-brand setup included in the free trial?",
+      a: "Yes. The 14-day free trial includes everything. After it, the online order pages come with the Business plan, which allows up to 5 branches. Ask us which plan fits your brands.",
     },
   ],
   cta: {
@@ -1217,8 +1217,8 @@ const pharmacy: Business = {
   ],
   faqs: [
     {
-      q: "Is the pharmacy pack included in the free plan?",
-      a: "Yes. The pharmacy pack is one of the add-ons you can use on the Shop plan.",
+      q: "Which plans include the pharmacy pack?",
+      a: "Every plan, including the 14-day free trial.",
     },
   ],
   cta: {
@@ -1543,8 +1543,8 @@ const distributorsWholesale: Business = {
   ],
   faqs: [
     {
-      q: "Is route dispatch included in the free plan?",
-      a: "Yes. Route dispatch and van sales are part of the Business plan.",
+      q: "Is route dispatch included in the free trial?",
+      a: "Yes. The 14-day free trial includes everything. After it, route dispatch and van sales are part of the Business plan.",
     },
   ],
   cta: {

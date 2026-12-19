@@ -93,7 +93,7 @@ const content: AddonContent = {
   needs: [
     "A Wix website with Wix Stores (a Wix plan that allows online selling)",
     "Access to your Wix account to create an access key",
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "Item codes on your products help orders match cleanly",
   ],
   setup: [
@@ -124,7 +124,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan do I need?",
-      a: "Wix Sync needs the Shop plan or above. It is not part of the free Light plan.",
+      a: "Wix Sync works on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

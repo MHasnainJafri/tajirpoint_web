@@ -54,9 +54,9 @@ export const ACCOUNTING_COPY: Localized<FeaturePageCopy> = {
           "No. You run your shop; the books post themselves. Your accountant gets clean, ready ledgers.",
       },
       {
-        question: "Is accounting included in the free Light plan?",
+        question: "Which plans include accounting?",
         answer:
-          "No. Light covers the POS, stock and khata. The accounting add-on (general ledger, profit and loss, balance sheet) is available on the Shop plan and above.",
+          "Every plan. The accounting add-on (general ledger, profit and loss, balance sheet) works on every plan, including the 14-day free trial.",
       },
       {
         question: "Can I connect QuickBooks?",
@@ -120,9 +120,9 @@ export const ACCOUNTING_COPY: Localized<FeaturePageCopy> = {
           "نہیں۔ آپ دکان چلائیں، کھاتے خود بنتے ہیں۔ آپ کے اکاؤنٹنٹ کو صاف اور تیار لیجر ملتے ہیں۔",
       },
       {
-        question: "کیا اکاؤنٹنگ لائٹ پلان میں شامل ہے؟",
+        question: "اکاؤنٹنگ کن پلانز میں شامل ہے؟",
         answer:
-          "نہیں۔ لائٹ پلان میں POS، اسٹاک اور کھاتہ شامل ہیں۔ اکاؤنٹنگ ایڈ آن (جنرل لیجر، نفع و نقصان، بیلنس شیٹ) شاپ پلان اور اس سے اوپر دستیاب ہے۔",
+          "ہر پلان میں۔ اکاؤنٹنگ ایڈ آن (جنرل لیجر، نفع و نقصان، بیلنس شیٹ) ہر پلان پر چلتا ہے، 14 دن کے مفت ٹرائل سمیت۔",
       },
       {
         question: "کیا میں QuickBooks جوڑ سکتا ہوں؟",
@@ -185,9 +185,9 @@ export const ACCOUNTING_COPY: Localized<FeaturePageCopy> = {
         answer: "لا. أنت تدير متجرك، والدفاتر تُرحِّل نفسها. ويحصل محاسبك على دفاتر نظيفة وجاهزة.",
       },
       {
-        question: "هل المحاسبة مشمولة في باقة Light؟",
+        question: "ما الباقات التي تشمل المحاسبة؟",
         answer:
-          "لا. باقة Light تشمل نقطة البيع والمخزون ودفتر الآجل. إضافة المحاسبة (دفتر الأستاذ العام، الأرباح والخسائر، الميزانية العمومية) متاحة في باقة Shop وما فوقها.",
+          "كل الباقات. تعمل إضافة المحاسبة (دفتر الأستاذ العام، الأرباح والخسائر، الميزانية العمومية) في كل الباقات، ومنها التجربة المجانية لمدة 14 يومًا.",
       },
       {
         question: "هل يمكنني ربط QuickBooks؟",

@@ -83,7 +83,7 @@ const t: AddonTranslation = {
   needs: [
     "پاکستان کا کاروبار جو روپوں میں ادائیگیاں لیتا ہو",
     "JazzCash مرچنٹ اکاؤنٹ (مرچنٹ تفصیلات JazzCash سے ملتی ہیں)",
-    `Shop پلان یا اس سے اوپر پر ${BRAND_NAME}`,
+    `کسی بھی پلان پر ${BRAND_NAME}، 14 دن کے مفت ٹرائل سمیت`,
   ],
   setup: [
     "یہ ایڈ آن ابھی دکانوں کے لیے کھلا نہیں۔",
@@ -114,7 +114,7 @@ const t: AddonTranslation = {
     },
     {
       q: "مجھے کون سا پلان چاہیے ہو گا؟",
-      a: "JazzCash Payments کے لیے Shop پلان یا اس سے اوپر درکار ہو گا۔ یہ Light پلان میں شامل نہیں۔",
+      a: "JazzCash Payments ہر پلان پر چلے گا، 14 دن کے مفت ٹرائل سمیت۔",
     },
   ],
   comingSoonNote:

@@ -93,7 +93,7 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "A Leopards Courier merchant account with its connection details",
     "A printer for booking slips",
   ],
@@ -124,8 +124,8 @@ const content: AddonContent = {
       a: `Yes, you can cancel a parcel from ${BRAND_NAME} before it is delivered.`,
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. The Leopards Courier add-on will need the Shop plan or above.",
+      q: "Which plans can use it?",
+      a: "It will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

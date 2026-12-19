@@ -92,13 +92,13 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "Optional: a barcode scanner that can read the barcode on customer IDs",
     "Your local rules on minimum ages for the products you sell",
   ],
   setup: [
     "Not available to install yet. Once it is ready, you will switch it on yourself from the Add-ons page.",
-    "Will need the Shop plan or above.",
+    "Will work on every plan, including the 14-day free trial.",
     "Your existing products and sales are not affected until it is switched on.",
   ],
   faqs: [
@@ -124,7 +124,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan will I need?",
-      a: "Age Verification will need the Shop plan or above.",
+      a: "Age Verification will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

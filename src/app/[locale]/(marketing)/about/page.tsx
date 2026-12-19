@@ -34,7 +34,7 @@ export async function generateMetadata({
   });
 }
 
-/** Same order as ABOUT_COPY facts: platforms, languages, offline, Light plan, switching. */
+/** Same order as ABOUT_COPY facts: platforms, languages, offline, monthly plans, switching. */
 const FACT_ICONS = [MonitorSmartphone, Languages, WifiOff, Gift, ArrowRightLeft] as const;
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

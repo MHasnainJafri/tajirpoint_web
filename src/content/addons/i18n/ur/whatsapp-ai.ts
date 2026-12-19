@@ -103,7 +103,7 @@ const t: AddonTranslation = {
     "OpenAI، Google Gemini، Anthropic (Claude) یا OpenRouter کا اکاؤنٹ اور key",
     `${BRAND_NAME} میں آپ کے آئٹمز اور قیمتیں`,
     "چیٹ آرڈرنگ کے لیے: آن لائن آرڈرنگ سیٹ ہو، مینیو، ڈیلیوری کے علاقوں اور ادائیگی کے آپشنز کے ساتھ",
-    `Shop پلان یا اس سے اوپر پر ${BRAND_NAME} اکاؤنٹ`,
+    `${BRAND_NAME} اکاؤنٹ (کوئی بھی پلان، 14 دن کے مفت ٹرائل سمیت)`,
   ],
   setup: [
     "لائیو ہونے پر ہماری ٹیم آپ کے ساتھ WhatsApp کنکشن سیٹ کرتی ہے۔",
@@ -138,7 +138,7 @@ const t: AddonTranslation = {
     },
     {
       q: "مجھے کون سا پلان چاہیے؟",
-      a: "WhatsApp AI Assistant کے لیے Shop پلان یا اس سے اوپر درکار ہے۔ یہ Light پلان میں شامل نہیں۔",
+      a: "WhatsApp AI Assistant ہر پلان پر چلتا ہے، 14 دن کے مفت ٹرائل سمیت۔",
     },
   ],
   comingSoonNote:

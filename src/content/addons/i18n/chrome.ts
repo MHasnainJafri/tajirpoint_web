@@ -5,7 +5,7 @@ import type { AddonChrome } from "./types";
  * of truth (it matches the page as it was before the translations); Urdu and
  * Arabic await a native review (owner to-do, TP-490).
  *
- * Plan names ("Light", "Shop"), the brand and add-on names stay in Latin
+ * Plan names ("Shop", "Business"), the brand and add-on names stay in Latin
  * letters in every language.
  */
 
@@ -64,8 +64,7 @@ const en: AddonChrome = {
   askUs: "Ask us",
   perMonth: (money) => `${money}/month`,
   oneTime: (money) => `${money} one-time`,
-  planLight: "Included with the free Light plan",
-  planShop: "Needs the Shop plan or above",
+  planAll: "Works on every plan, including the 14-day free trial",
   groups: {
     business: "Business packs",
     payments: "Payments",
@@ -136,8 +135,7 @@ const ur: AddonChrome = {
   askUs: "ہم سے پوچھیں",
   perMonth: (money) => `${money} ماہانہ`,
   oneTime: (money) => `${money} ایک بار`,
-  planLight: "Light پلان میں شامل",
-  planShop: "Shop پلان یا اس سے اوپر درکار",
+  planAll: "ہر پلان پر چلتا ہے، 14 دن کے مفت ٹرائل سمیت",
   groups: {
     business: "کاروباری پیک",
     payments: "ادائیگیاں",
@@ -206,8 +204,7 @@ const ar: AddonChrome = {
   askUs: "اسألنا",
   perMonth: (money) => `${money} شهريًا`,
   oneTime: (money) => `${money} لمرة واحدة`,
-  planLight: "مضمّنة في خطة Light",
-  planShop: "تتطلب خطة Shop أو أعلى",
+  planAll: "تعمل في كل الخطط، ومنها التجربة المجانية لمدة 14 يومًا",
   groups: {
     business: "حزم الأنشطة",
     payments: "المدفوعات",

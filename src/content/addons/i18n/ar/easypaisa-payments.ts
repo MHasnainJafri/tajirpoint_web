@@ -79,7 +79,7 @@ const t: AddonTranslation = {
   needs: [
     "نشاط تجاري في باكستان يستلم المدفوعات بالروبية",
     "حساب تاجر لدى Easypaisa مع معرّف متجر من Easypaisa",
-    `${BRAND_NAME} على خطة Shop أو أعلى`,
+    `${BRAND_NAME} على أي خطة، بما فيها التجربة المجانية لمدة 14 يومًا`,
   ],
   setup: [
     "هذه الإضافة غير متاحة للمتاجر بعد.",
@@ -110,7 +110,7 @@ const t: AddonTranslation = {
     },
     {
       q: "ما الخطة التي سأحتاجها؟",
-      a: "ستتطلب Easypaisa Payments خطة Shop أو أعلى، وليست ضمن خطة Light.",
+      a: "Easypaisa Payments ستعمل في كل الخطط، ومنها التجربة المجانية لمدة 14 يومًا.",
     },
   ],
   comingSoonNote:

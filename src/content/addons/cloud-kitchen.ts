@@ -108,14 +108,14 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "The Restaurant add-on switched on",
     "A logo for each brand (optional but recommended)",
     "Your delivery app accounts, if you want their orders tagged by brand",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page.",
-    "Cloud Kitchen Pack needs the Shop plan or above.",
+    "Cloud Kitchen Pack works on every plan, including the 14-day free trial.",
     "Uninstalling keeps your brands and their order history.",
   ],
   faqs: [
@@ -141,11 +141,11 @@ const content: AddonContent = {
     },
     {
       q: "Do I need the Restaurant add-on?",
-      a: "Yes. The Cloud Kitchen Pack builds on the Restaurant add-on, which is also included with Light.",
+      a: "Yes. The Cloud Kitchen Pack builds on the Restaurant add-on, which also works on every plan.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. Cloud Kitchen Pack needs the Shop plan or above.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
   ],
 };

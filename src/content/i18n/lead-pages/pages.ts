@@ -385,7 +385,7 @@ export interface AboutCopy {
   story2After: (city: string, country: string) => string;
   /** "Founded by <name>." under the story; only when the brand names a founder. */
   founder: (name: string, title: string) => string;
-  /** Same order as the page's icons: platforms, languages, offline, Light plan, switching. */
+  /** Same order as the page's icons: platforms, languages, offline, monthly plans, switching. */
   facts: Point[];
   ctaTitle: (product: string) => string;
   ctaBody: string;

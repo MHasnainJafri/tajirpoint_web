@@ -110,14 +110,14 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     `Your products or menu in ${BRAND_NAME}, ideally with photos`,
     "Optional: your own domain name, if you want to use it instead of the free subdomain",
     "Optional: a payment add-on such as Stripe, JazzCash or Easypaisa if you want customers to pay online",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page and can publish the same day.",
-    "Needs the Shop plan or above. A subdomain is included; your own domain is paid to whoever you bought it from.",
+    "Works on every plan, including the 14-day free trial. A subdomain is included; your own domain is paid to whoever you bought it from.",
     "Online card or wallet payments need a payment add-on; for most of them our team sets it up with you. Cash on delivery needs nothing extra.",
     "Uninstalling takes the site offline but keeps your design and settings, so you can switch it back on later.",
   ],
@@ -148,7 +148,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan do I need?",
-      a: "Website Builder needs the Shop plan or above. It is not part of the free Light plan.",
+      a: "Website Builder works on every plan, including the 14-day free trial.",
     },
   ],
 };

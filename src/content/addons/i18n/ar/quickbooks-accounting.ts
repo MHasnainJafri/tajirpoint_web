@@ -86,7 +86,7 @@ const t: AddonTranslation = {
   needs: [
     "اشتراك في QuickBooks Online (QuickBooks Desktop غير مدعوم)",
     "صلاحية ربط التطبيقات بشركتك على QuickBooks",
-    `حساب ${BRAND_NAME} على خطة Shop أو أعلى`,
+    `حساب ${BRAND_NAME} (أي خطة، بما فيها التجربة المجانية لمدة 14 يومًا)`,
     "يُفضَّل حضور محاسبك عند المزامنة الأولى",
   ],
   setup: [
@@ -121,7 +121,7 @@ const t: AddonTranslation = {
     },
     {
       q: "ما الخطة التي أحتاجها؟",
-      a: "تتطلب خطة Shop أو أعلى، وليست ضمن خطة Light.",
+      a: "تعمل في كل الخطط، ومنها التجربة المجانية لمدة 14 يومًا.",
     },
   ],
   comingSoonNote:

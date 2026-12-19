@@ -102,7 +102,7 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     `Your menu set up on your ${BRAND_NAME} online order page`,
     "A Twilio phone number (your own account) for the line",
     "A phone number of your own to put callers through to",
@@ -138,8 +138,8 @@ const content: AddonContent = {
       a: "Leave cash order confirmation on. The caller gets a link and the order only goes ahead once they tap it.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. AI Phone Ordering will need the Shop plan or above.",
+      q: "Which plans can use it?",
+      a: "It will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

@@ -78,7 +78,7 @@ const content: AddonContent = {
   needs: [
     "A PayPal Business account",
     `A ${BRAND_NAME} website or order page to take online orders`,
-    `${BRAND_NAME} on the Shop plan or above`,
+    `${BRAND_NAME} on any plan, including the 14-day free trial`,
   ],
   setup: [
     "This add-on is not open to shops yet.",
@@ -108,7 +108,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan will I need?",
-      a: "PayPal Payments will need the Shop plan or above. It is not part of the free Light plan.",
+      a: "PayPal Payments will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

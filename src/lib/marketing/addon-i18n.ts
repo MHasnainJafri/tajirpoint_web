@@ -1,7 +1,7 @@
 import { ADDON_CONTENT, type AddonContent } from "@/content/addons";
 import { addonChrome, getAddonTranslation, type AddonChrome } from "@/content/addons/i18n";
 import { routing } from "@/i18n/routing";
-import { LIGHT_PLAN_ADDONS, type Addon } from "./addons";
+import type { Addon } from "./addons";
 
 /**
  * Add-on pages in Urdu and Arabic (Crew TP-490, part 3).
@@ -42,10 +42,10 @@ export function localizePrice(price: string, chrome: AddonChrome): string {
   return price;
 }
 
-/** "Included with the free Light plan" / "Needs the Shop plan or above", per locale. */
-export function planLineFor(slug: string, locale: string): string {
+/** Which plans can use an add-on, per locale (every live plan; see planLine). */
+export function planLineFor(_slug: string, locale: string): string {
   const chrome = addonChrome(locale);
-  return LIGHT_PLAN_ADDONS.includes(slug) ? chrome.planLight : chrome.planShop;
+  return chrome.planAll;
 }
 
 /**

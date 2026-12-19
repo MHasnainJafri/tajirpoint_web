@@ -97,7 +97,7 @@ const content: AddonContent = {
   ],
   needs: [
     "A Shopify store (your .myshopify.com address)",
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "Item codes on your products help orders match cleanly",
   ],
   setup: [
@@ -128,7 +128,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan do I need?",
-      a: "Shopify Sync needs the Shop plan or above. It is not part of the free Light plan.",
+      a: "Shopify Sync works on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

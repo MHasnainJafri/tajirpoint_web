@@ -119,7 +119,7 @@ const content: AddonContent = {
     "An account and key with OpenAI, Google Gemini, Anthropic (Claude) or OpenRouter",
     `Your items and prices in ${BRAND_NAME}`,
     "For chat ordering: online ordering set up, with your menu, delivery areas and payment options",
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
   ],
   setup: [
     "Once it is live, our team sets up the WhatsApp connection with you.",
@@ -154,7 +154,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan do I need?",
-      a: "WhatsApp AI Assistant needs the Shop plan or above. It is not part of the free Light plan.",
+      a: "WhatsApp AI Assistant works on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

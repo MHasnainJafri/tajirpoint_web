@@ -76,7 +76,7 @@ const content: AddonContent = {
   needs: [
     "A Square account in a country where Square works",
     "The Square location that should take the payments",
-    `${BRAND_NAME} on the Shop plan or above`,
+    `${BRAND_NAME} on any plan, including the 14-day free trial`,
   ],
   setup: [
     "This add-on is not open to shops yet.",
@@ -106,7 +106,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan will I need?",
-      a: "Square Payments will need the Shop plan or above. It is not part of the free Light plan.",
+      a: "Square Payments will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote: "Built but not open to shops yet. Ask us and we will tell you when it is ready.",

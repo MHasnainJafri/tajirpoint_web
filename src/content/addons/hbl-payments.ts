@@ -83,7 +83,7 @@ const content: AddonContent = {
   needs: [
     "A business in Pakistan taking payments in rupees",
     "An HBL merchant account and the onboarding details HBL sends you",
-    `${BRAND_NAME} on the Shop plan or above`,
+    `${BRAND_NAME} on any plan, including the 14-day free trial`,
   ],
   setup: [
     "This add-on is not open to shops yet.",
@@ -114,7 +114,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan will I need?",
-      a: "HBLPay will need the Shop plan or above. It is not part of the free Light plan.",
+      a: "HBLPay will work on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

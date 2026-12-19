@@ -157,24 +157,13 @@ export function priceLabel(row: {
 }
 
 /**
- * Add-ons included in the free Light plan. Mirrors `LIGHT_EXTENSIONS` in the
- * backend's `domains/tenancy/management/commands/configure_plans.py`; every
- * other add-on needs the Shop plan or above.
+ * Which plans can use an add-on. Since the free Light plan was retired, no live
+ * plan restricts add-ons (`allowed_extension_slugs` is null on the 14-day trial,
+ * Shop, Business and Enterprise; checked on the public plans API 19 Dec 2026).
+ * The slug stays so a per-add-on rule can come back without touching callers.
  */
-export const LIGHT_PLAN_ADDONS: readonly string[] = [
-  "restaurant",
-  "restaurant-toolbox",
-  "pharmacy-pack",
-  "route-dispatch",
-  "cash-management",
-  "coupons",
-  "time-promotions",
-];
-
-export function planLine(slug: string): string {
-  return LIGHT_PLAN_ADDONS.includes(slug)
-    ? "Included with the free Light plan"
-    : "Needs the Shop plan or above";
+export function planLine(_slug: string): string {
+  return "Works on every plan, including the 14-day free trial";
 }
 
 /* ── Catalogue item ───────────────────────────────────────────────── */

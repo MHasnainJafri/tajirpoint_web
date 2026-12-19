@@ -106,13 +106,13 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "Your opening balances (cash, bank, stock, what customers owe you and what you owe suppliers) if you are moving from another system",
     "Ideally, an accountant to check your setup and month-end figures",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page; the starting accounts are created in a moment.",
-    "Accounting & General Ledger needs the Shop plan or above.",
+    "Accounting & General Ledger works on every plan, including the 14-day free trial.",
     "Uninstalling keeps your books. Turning it back on picks up where you left off.",
   ],
   faqs: [
@@ -141,8 +141,8 @@ const content: AddonContent = {
       a: "Yes. If Cash Management is on, your drawers and petty cash are linked to the cash account, and cash movements are posted to the books.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. Accounting & General Ledger needs the Shop plan or above.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
   ],
 };

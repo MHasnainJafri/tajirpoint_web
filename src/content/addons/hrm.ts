@@ -107,13 +107,13 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "Each employee's pay and basic details",
     "Optional: the Accounting & General Ledger add-on, to post salaries to your books",
   ],
   setup: [
     "You switch it on yourself from the Add-ons page.",
-    "HR & Payroll needs the Shop plan or above.",
+    "HR & Payroll works on every plan, including the 14-day free trial.",
     "Uninstalling keeps your staff, attendance and payroll records.",
   ],
   faqs: [
@@ -142,8 +142,8 @@ const content: AddonContent = {
       a: "Yes, if you turn it on. A rider who is also on your staff list can have their delivery earnings paid on the same payslip as their wage.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. HR & Payroll needs the Shop plan or above.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
   ],
 };

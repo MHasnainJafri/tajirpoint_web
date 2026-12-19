@@ -85,7 +85,7 @@ const t: AddonTranslation = {
   ],
   needs: [
     "متجر BigCommerce مع صلاحية الوصول إلى لوحة التحكم",
-    `حساب ${BRAND_NAME} على خطة Shop أو أعلى`,
+    `حساب ${BRAND_NAME} (أي خطة، بما فيها التجربة المجانية لمدة 14 يومًا)`,
     "وجود رموز للأصناف على منتجاتك يساعد على مطابقة الطلبات بدقة",
   ],
   setup: [
@@ -116,7 +116,7 @@ const t: AddonTranslation = {
     },
     {
       q: "ما الخطة التي أحتاجها؟",
-      a: "تتطلب BigCommerce Sync خطة Shop أو أعلى، وليست ضمن خطة Light.",
+      a: "BigCommerce Sync تعمل في كل الخطط، ومنها التجربة المجانية لمدة 14 يومًا.",
     },
   ],
   comingSoonNote:

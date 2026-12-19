@@ -100,13 +100,13 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "A TV or screen for each board, run by a signage provider or player that can show a web page",
     `Your menu in ${BRAND_NAME}, ideally with photos`,
   ],
   setup: [
     "You switch it on yourself from the Add-ons page.",
-    "Digital Signage needs the Shop plan or above.",
+    "Digital Signage works on every plan, including the 14-day free trial.",
     "Your signage provider or screen hardware is your own and is paid to them directly, if they charge.",
     "Uninstalling keeps your screens and layouts, but their links stop showing the menu until you turn it back on.",
   ],
@@ -136,8 +136,8 @@ const content: AddonContent = {
       a: "Each shop has a screen limit. If you need more screens, ask us.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "No. Digital Signage needs the Shop plan or above.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
   ],
 };

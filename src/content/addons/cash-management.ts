@@ -92,7 +92,7 @@ const content: AddonContent = {
     },
   ],
   needs: [
-    `A ${BRAND_NAME} account (any plan, including Light)`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "Nothing else: no extra hardware or outside account",
   ],
   setup: [
@@ -117,8 +117,8 @@ const content: AddonContent = {
       a: "Yes. The opening float and the closing handover of each shift are recorded against the drawer.",
     },
     {
-      q: "Is it included in the free Light plan?",
-      a: "Yes. Cash Management is one of the add-ons included with Light.",
+      q: "Which plans can use it?",
+      a: "It works on every plan, including the 14-day free trial.",
     },
     {
       q: "What happens to my records if I uninstall it?",

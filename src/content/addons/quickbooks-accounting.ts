@@ -98,7 +98,7 @@ const content: AddonContent = {
   needs: [
     "A QuickBooks Online subscription (QuickBooks Desktop is not supported)",
     "Permission to connect apps to your QuickBooks company",
-    `A ${BRAND_NAME} account on the Shop plan or above`,
+    `A ${BRAND_NAME} account (any plan, including the 14-day free trial)`,
     "Ideally your accountant on hand for the first sync",
   ],
   setup: [
@@ -133,7 +133,7 @@ const content: AddonContent = {
     },
     {
       q: "Which plan do I need?",
-      a: "It needs the Shop plan or above. It is not part of the free Light plan.",
+      a: "It works on every plan, including the 14-day free trial.",
     },
   ],
   comingSoonNote:

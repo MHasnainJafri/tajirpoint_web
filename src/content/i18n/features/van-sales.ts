@@ -4,7 +4,7 @@ import type { FeaturePageCopy } from "./types";
 /**
  * /features/van-sales. Audiences: Distribution, Retail.
  * The note is a fact from the Route Dispatch add-on (included on every plan,
- * Light too — src/content/addons/route-dispatch.ts), replacing an unsourced
+ * the free trial too — src/content/addons/route-dispatch.ts), replacing an unsourced
  * "almost no mid-market POS does this" line.
  */
 export const VAN_SALES_COPY: Localized<FeaturePageCopy> = {
@@ -41,7 +41,7 @@ export const VAN_SALES_COPY: Localized<FeaturePageCopy> = {
         "Per-trip and per-route profit",
         "Returns and damages handled on the route",
       ],
-      note: "Included on every plan — even the free Light plan.",
+      note: "Included on every plan, including the 14-day free trial.",
     },
     panel: {
       title: "At day end",

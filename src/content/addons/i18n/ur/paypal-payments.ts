@@ -68,7 +68,7 @@ const t: AddonTranslation = {
   needs: [
     "PayPal Business اکاؤنٹ",
     `آن لائن آرڈرز لینے کے لیے ${BRAND_NAME} ویب سائٹ یا آرڈر پیج`,
-    `Shop پلان یا اس سے اوپر پر ${BRAND_NAME}`,
+    `کسی بھی پلان پر ${BRAND_NAME}، 14 دن کے مفت ٹرائل سمیت`,
   ],
   setup: [
     "یہ ایڈ آن ابھی دکانوں کے لیے کھلا نہیں۔",
@@ -98,7 +98,7 @@ const t: AddonTranslation = {
     },
     {
       q: "مجھے کون سا پلان چاہیے ہو گا؟",
-      a: "PayPal Payments کے لیے Shop پلان یا اس سے اوپر درکار ہو گا۔ یہ Light پلان میں شامل نہیں۔",
+      a: "PayPal Payments ہر پلان پر چلے گا، 14 دن کے مفت ٹرائل سمیت۔",
     },
   ],
   comingSoonNote:
