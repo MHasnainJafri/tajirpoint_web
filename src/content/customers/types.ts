@@ -50,6 +50,12 @@ export interface CustomerStory {
   /** Their own public pages we may link to. */
   links: { label: string; url: string }[];
   image?: StoryImage;
+  /**
+   * The customer's own words, only when they gave them to us (never written
+   * by us). `note` says when and how, e.g. "Told to our team, December 2026,
+   * translated from Urdu".
+   */
+  quote?: { text: string; by: string; note: string };
   blocks: StoryBlock[];
   /** Shown under the story: who wrote it and on what terms. */
   disclosure: string;

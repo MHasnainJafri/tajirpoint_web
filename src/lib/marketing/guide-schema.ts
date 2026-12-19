@@ -35,9 +35,9 @@ function imageFor(path: string): string {
 }
 
 /**
- * One post: a guide as an Article, a news post as a BlogPosting. Posts are
- * English only, so the URL is always the English canonical (an /ur or /ar
- * copy canonicalises to it).
+ * One post: a guide as an Article, a news post as a BlogPosting. The URL is
+ * the canonical for `locale`: the /ur URL for a guide with an Urdu copy, else
+ * the English one (an untranslated /ur or /ar copy canonicalises to it).
  */
 export function guideArticleSchema(guide: Guide, locale: string): WithContext<Article> {
   const path = `/guides/${guide.slug}`;
@@ -53,7 +53,8 @@ export function guideArticleSchema(guide: Guide, locale: string): WithContext<Ar
     url,
     mainEntityOfPage: url,
     image: imageFor(path),
-    inLanguage: "en",
+    // The language the reader gets at `url`: Urdu on an Urdu guide's /ur URL.
+    inLanguage: url.includes("/ur/") ? "ur" : "en",
     datePublished: guide.datePublished,
     dateModified: guide.dateModified,
     author: AUTHOR,

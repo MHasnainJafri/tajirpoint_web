@@ -60,7 +60,7 @@ describe("guides", () => {
     expect(new Set(GUIDE_SLUGS).size).toBe(GUIDES.length);
     // 6 at launch (2 Nov), then best POS in Pakistan and restaurant food cost
     // (5 Nov) and PRA/SRB (20 Nov). News posts from the blog launch (19 Dec).
-    expect(LONG.length).toBe(10);
+    expect(LONG.length).toBe(11);
     expect(NEWS.length).toBeGreaterThanOrEqual(1);
   });
 

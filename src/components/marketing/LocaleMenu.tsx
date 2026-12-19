@@ -62,7 +62,7 @@ export function LocaleMenu({ compact = false }: { compact?: boolean }) {
     // A page with no Urdu or Arabic copy has no URL in that language (the
     // proxy sends it back to English), so the visitor lands on that
     // language's home page instead of seeing nothing change.
-    if (code !== routing.defaultLocale && !looksTranslated(pathname)) {
+    if (code !== routing.defaultLocale && !looksTranslated(pathname, code)) {
       router.replace("/", { locale: code });
       return;
     }

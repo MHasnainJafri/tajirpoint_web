@@ -93,6 +93,18 @@ export function StoryView({ story, locale }: { story: CustomerStory; locale: str
           </p>
         </header>
 
+        {story.quote && (
+          <figure className="mb-[clamp(32px,5vw,56px)] max-w-[860px] rounded-[20px] border border-[var(--color-mint-line)] bg-[var(--color-mint-soft)] p-5 md:p-7">
+            <blockquote className="text-[clamp(18px,2.2vw,22px)] font-semibold leading-[1.5] text-[var(--color-ink)]">
+              <p>“{story.quote.text}”</p>
+            </blockquote>
+            <figcaption className="mt-4 text-[14px] text-[var(--color-ink-3)]">
+              <span className="font-bold text-[var(--color-ink)]">{story.quote.by}</span>
+              <span className="text-[var(--color-muted)]"> · {story.quote.note}</span>
+            </figcaption>
+          </figure>
+        )}
+
         {story.image && (
           <figure className="mb-[clamp(32px,5vw,56px)] max-w-[980px]">
             <Image

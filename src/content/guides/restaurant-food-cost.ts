@@ -406,6 +406,11 @@ const guide: Guide = {
   checked: "5 November 2026",
   links: [
     {
+      label: "Customer story: Meer's Cafe",
+      href: "/customers/meers-cafe",
+      note: "A Rawalpindi fast food café taking orders on its own website",
+    },
+    {
       label: "Food cost calculator",
       href: "/tools/food-cost-calculator",
       note: "Free: food cost % for a dish or a month, and the price for your target",

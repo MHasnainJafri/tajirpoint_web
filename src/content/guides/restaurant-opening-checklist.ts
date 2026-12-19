@@ -249,6 +249,11 @@ const guide: Guide = {
   checked: "2 November 2026",
   links: [
     {
+      label: "Customer story: Meer's Cafe",
+      href: "/customers/meers-cafe",
+      note: "A Rawalpindi fast food café taking orders on its own website",
+    },
+    {
       label: "Restaurant POS",
       href: "/business/restaurants",
       note: "Tables, KDS, waiter app, online orders and delivery",

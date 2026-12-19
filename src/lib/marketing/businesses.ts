@@ -1544,7 +1544,7 @@ const distributorsWholesale: Business = {
   faqs: [
     {
       q: "Is route dispatch included in the free trial?",
-      a: "Yes. The 14-day free trial includes everything. After it, route dispatch and van sales are part of the Business plan.",
+      a: "Yes, and it stays free after the trial, on every plan. Distribution and wholesale businesses get route dispatch switched on when they sign up. Any other shop can switch it on from Extensions.",
     },
   ],
   cta: {

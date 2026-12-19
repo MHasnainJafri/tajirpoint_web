@@ -10,7 +10,9 @@ import restaurantFoodCost from "./restaurant-food-cost";
 import praSrbPosIntegration from "./pra-srb-pos-integration";
 import whatsNewDecember2026 from "./whats-new-december-2026";
 import loadSheddingPos from "./load-shedding-pos";
+import kiryanaStoreSoftware from "./kiryana-store-software";
 import { TOPICS, topicForCategory, type Topic } from "./topics";
+import { URDU_GUIDES } from "./i18n/ur";
 
 export type { Guide, PostKind } from "./types";
 export { TOPICS, getTopic, topicPath, type Topic } from "./topics";
@@ -24,6 +26,7 @@ export const GUIDES: readonly Guide[] = [
   restaurantOpeningChecklist,
   restaurantFoodCost,
   digitalKhata,
+  kiryanaStoreSoftware,
   stockCounting,
   excelToPos,
   loadSheddingPos,
@@ -34,6 +37,19 @@ export const GUIDE_SLUGS: readonly string[] = GUIDES.map((g) => g.slug);
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
+}
+
+/**
+ * The guide as read on a `locale` page: the Urdu copy on /ur when there is
+ * one, else the English guide.
+ */
+export function guideFor(slug: string, locale: string): Guide | undefined {
+  return (locale === "ur" ? URDU_GUIDES[slug] : undefined) ?? getGuide(slug);
+}
+
+/** True when the guide has an Urdu copy at /ur/guides/<slug>. */
+export function hasUrduGuide(slug: string): boolean {
+  return slug in URDU_GUIDES;
 }
 
 /** "guide" unless the post says otherwise. */
@@ -115,9 +131,9 @@ export function readMinutes(g: Guide): number {
   return Math.max(1, Math.ceil(guideWordCount(g) / 200));
 }
 
-/** "2 November 2026" from "2026-11-02". */
-export function formatGuideDate(iso: string): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+/** "2 November 2026" from "2026-11-02" (Urdu month names on Urdu guides). */
+export function formatGuideDate(iso: string, locale = "en"): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale === "ur" ? "ur-PK" : "en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",

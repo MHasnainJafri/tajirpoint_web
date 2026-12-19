@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
-import { isTranslated } from "./lib/seo/metadata";
+import { hasLocale } from "./lib/seo/metadata";
 import { COUNTRY_HOMES, REGION_COOKIE } from "./lib/seo/regions";
 import { isPageShown } from "./lib/config/pages";
 
@@ -32,7 +32,7 @@ export default function proxy(request: NextRequest) {
   const match = PREFIXED.exec(request.nextUrl.pathname);
   if (match && (routing.locales as readonly string[]).includes(match[1]!)) {
     const path = (match[2] ?? "/").replace(/(.)\/$/, "$1");
-    if (!isTranslated(path)) {
+    if (!hasLocale(path, match[1]!)) {
       const url = request.nextUrl.clone();
       url.pathname = path;
       return NextResponse.redirect(url, 308);

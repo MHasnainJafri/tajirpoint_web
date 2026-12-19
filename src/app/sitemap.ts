@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { isPageShown } from "@/lib/config/pages";
-import { isTranslated, localeUrl, marketLanguages } from "@/lib/seo/metadata";
+import { localeUrl, marketLanguages, translatedLocales } from "@/lib/seo/metadata";
 import { RESOURCES } from "@/lib/docs/nav";
 import { SHOWN_BUSINESS_SLUGS } from "@/lib/marketing/businesses";
 import { getAddonCatalogue } from "@/lib/marketing/addons";
@@ -253,7 +253,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const lastModified = new Date(`${updated}T00:00:00Z`);
     // Country versions (/ ↔ /pk) carry the same cluster as the page head.
     const markets = marketLanguages(path);
-    if (!isTranslated(path)) {
+    // English only, every language, or some (the Urdu guides: en + ur).
+    const locales = translatedLocales(path);
+    if (locales.length === 1) {
       return [
         {
           url: localeUrl(path, routing.defaultLocale),
@@ -267,10 +269,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const languages =
       markets ??
       Object.fromEntries([
-        ...routing.locales.map((l) => [l, localeUrl(path, l)]),
+        ...locales.map((l) => [l, localeUrl(path, l)]),
         ["x-default", localeUrl(path, routing.defaultLocale)],
       ]);
-    return routing.locales.map((locale) => ({
+    return locales.map((locale) => ({
       url: localeUrl(path, locale),
       lastModified,
       changeFrequency,

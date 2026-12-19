@@ -4,7 +4,7 @@ import { routing } from "@/i18n/routing";
 import { ogImageForPath, OG_IMAGE_SIZE } from "@/lib/seo/og-cards";
 import { BUSINESS_SLUGS } from "@/lib/marketing/businesses";
 import { TRANSLATED_ADDON_SLUGS } from "@/content/addons/i18n";
-import { TRANSLATED_STATIC_PATHS } from "@/lib/seo/translated-paths";
+import { TRANSLATED_STATIC_PATHS, partialLocales } from "@/lib/seo/translated-paths";
 
 /** Open Graph locale per site locale (language_TERRITORY, as Facebook expects). */
 export const OG_LOCALE_MAP: Record<string, string> = {
@@ -50,6 +50,22 @@ export function isTranslated(path: string): boolean {
 }
 
 /**
+ * Every locale `path` has real body copy in, English first. A fully translated
+ * page has all of them; an Urdu guide has English and Urdu; anything else is
+ * English only.
+ */
+export function translatedLocales(path: string): readonly string[] {
+  if (isTranslated(path)) return routing.locales;
+  const locales = routing.locales as readonly string[];
+  return [routing.defaultLocale, ...partialLocales(path).filter((l) => locales.includes(l))];
+}
+
+/** True when `path` has body copy in `locale` (English always). */
+export function hasLocale(path: string, locale: string): boolean {
+  return translatedLocales(path).includes(locale);
+}
+
+/**
  * Builds the absolute URL for `path` in `locale`.
  * English keeps the bare path under `localePrefix: "as-needed"`.
  */
@@ -61,7 +77,7 @@ export function localeUrl(path: string, locale: string): string {
 
 /** The canonical URL of `path` as seen from `locale` (English unless the page is translated). */
 export function canonicalUrl(path: string, locale: string): string {
-  return localeUrl(path, isTranslated(path) ? locale : routing.defaultLocale);
+  return localeUrl(path, hasLocale(path, locale) ? locale : routing.defaultLocale);
 }
 
 /**
@@ -111,14 +127,17 @@ export function localeAlternates(path: string, locale: string): Metadata["altern
   if (markets && (isTranslated(path) || locale === routing.defaultLocale)) {
     return { canonical, languages: markets };
   }
-  if (!isTranslated(path)) {
+  const locales = translatedLocales(path);
+  if (locales.length === 1) {
     return locale === routing.defaultLocale
       ? { canonical, languages: { en: canonical, "x-default": canonical } }
       : { canonical };
   }
+  // A copy in a language this page has no text in (e.g. /ar on an Urdu guide).
+  if (!locales.includes(locale)) return { canonical };
 
   const languages: Record<string, string> = {};
-  for (const l of routing.locales) {
+  for (const l of locales) {
     languages[l] = localeUrl(path, l);
   }
   languages["x-default"] = localeUrl(path, routing.defaultLocale);
@@ -191,7 +210,8 @@ export function buildMetadata({
   locale = routing.defaultLocale,
   absoluteTitle = false,
 }: BuildMetadataOptions): Metadata {
-  const translated = isTranslated(path);
+  const locales = translatedLocales(path);
+  const translated = locales.length > 1 && locales.includes(locale);
   const url = canonicalUrl(path, locale);
   const src = image ?? ogImageForPath(path) ?? siteConfig.ogImage;
   const imageUrl = src.startsWith("http") ? src : `${siteConfig.url}${src}`;
@@ -200,7 +220,7 @@ export function buildMetadata({
   const contentLocale = translated ? locale : routing.defaultLocale;
   const ogLocale = OG_LOCALE_MAP[contentLocale] ?? "en_US";
   const alternateLocale = translated
-    ? routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE_MAP[l] ?? "en_US")
+    ? locales.filter((l) => l !== locale).map((l) => OG_LOCALE_MAP[l] ?? "en_US")
     : [];
   const alt = imageAlt ?? `${title} — ${siteConfig.name}`;
   const pageTitle = fullTitle(title, absoluteTitle);

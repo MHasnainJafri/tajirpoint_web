@@ -7,6 +7,10 @@ import { BRAND_NAME } from "@/lib/config/brand";
 // delivery and pickup, cash on delivery, free delivery within 2 km by road;
 // six own 80 mm print designs; separate staff logins per role.
 // Owner, 2 Dec 2026: Meer's agreed to a story that we write; no numbers.
+// Owner, 19 Dec 2026: asked Meer's again; they said the story was not right
+// and gave their own words (the quote below): fast POS, works offline, they
+// manage all their drivers with it, a kitchen display (KDS) screen, whole
+// system automated, easy to use. Their words are used as given, in English.
 
 const story: CustomerStory = {
   slug: "meers-cafe",
@@ -29,13 +33,13 @@ const story: CustomerStory = {
   },
   og: {
     eyebrow: "Customer story · Rawalpindi",
-    title: "Meer's Cafe takes orders on its own website.",
-    sub: "Counter, kitchen tickets and delivery on one system. No app commission.",
-    pills: ["Fast food", "Own website", "Delivery", "Kitchen tickets"],
+    title: "Meer's Cafe runs counter, kitchen and drivers on one system.",
+    sub: "Fast POS that works offline, a kitchen screen, own drivers and own website.",
+    pills: ["Fast food", "Offline POS", "Kitchen display", "Own drivers"],
   },
-  headline: "Meer's Cafe takes its delivery orders on its own website, not an app.",
+  headline: "Meer's Cafe runs its counter, kitchen and drivers on one fast system.",
   intro:
-    "Meer's Cafe is a fast food café in Shamsabad, on Murree Road in Rawalpindi, near Maryam Hall. Burgers, broast, pizza and fries, made to order for the neighbourhood. In November 2026 they moved their counter, their kitchen tickets and their online orders onto one system.",
+    "Meer's Cafe is a fast food café in Shamsabad, on Murree Road in Rawalpindi, near Maryam Hall. Burgers, broast, pizza and fries, made to order for the neighbourhood. In November 2026 they moved their counter, their kitchen, their drivers and their online orders onto one system.",
   facts: [
     { label: "Business", value: "Fast food café: counter, pickup and delivery" },
     { label: "Where", value: "Shamsabad, Murree Road, Rawalpindi" },
@@ -44,15 +48,21 @@ const story: CustomerStory = {
     { label: "Payment online", value: "Cash on delivery" },
   ],
   uses: [
-    "Counter POS",
+    "Counter POS, also offline",
     "Order Desk for online orders",
-    "Kitchen tickets (KOT)",
+    "Kitchen display (KDS) and kitchen tickets",
+    "Their own drivers",
     "Own order website",
     "Deals and banners",
     "Delivery areas by road distance",
     "Staff logins per role",
   ],
   links: [{ label: "Meer's Cafe order website", url: "https://meers-cafe.tajirpoint.com" }],
+  quote: {
+    text: "Tajir Point's POS is very fast, and it works offline too. We manage all our drivers with it, they gave us a KDS screen for the kitchen, and our whole system is automated. It is very easy to use.",
+    by: "Meer's Cafe, Rawalpindi",
+    note: "Told to our team in December 2026, translated from Urdu",
+  },
   image: {
     src: "/media/customers/meers-cafe/order-website.webp",
     alt: "Meer's Cafe order website asking the customer to choose delivery or pick-up and their area",
@@ -96,6 +106,15 @@ const story: CustomerStory = {
       ],
     },
     {
+      id: "kitchen-drivers",
+      heading: "Kitchen screen, drivers and offline billing",
+      paragraphs: [
+        "The kitchen works from a kitchen display (KDS) screen: new orders appear on it as soon as they are placed or accepted, so the cooks do not wait for a paper ticket to be carried in.",
+        "Meer's delivers with their own drivers, and they manage all of them from the same system: who is out, which order each driver has, and when it is delivered.",
+        "The counter keeps billing when the internet drops, and the sales sync when it comes back. In Meer's own words, the system is fast, automated and easy to use.",
+      ],
+    },
+    {
       id: "own-website",
       heading: "Why their own website matters",
       paragraphs: [
@@ -111,9 +130,9 @@ const story: CustomerStory = {
       ],
     },
   ],
-  disclosure: `Written by the ${BRAND_NAME} team with Meer's Cafe's permission, from how their account is set up today. We have not included sales figures.`,
+  disclosure: `Written by the ${BRAND_NAME} team with Meer's Cafe's permission, from how their account is set up today. The quote is their own words. We have not included sales figures.`,
   datePublished: "2026-12-02",
-  dateModified: "2026-12-02",
+  dateModified: "2026-12-19",
 };
 
 export default story;
