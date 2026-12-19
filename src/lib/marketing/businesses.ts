@@ -1544,7 +1544,7 @@ const distributorsWholesale: Business = {
   faqs: [
     {
       q: "Is route dispatch included in the free trial?",
-      a: "Yes, and it stays free after the trial, on every plan. Distribution and wholesale businesses get route dispatch switched on when they sign up. Any other shop can switch it on from Extensions.",
+      a: "Yes, and it stays free after the trial, on every plan. Distribution and wholesale businesses get route dispatch switched on when they sign up. Any other shop can switch it on from the Add-ons page.",
     },
   ],
   cta: {

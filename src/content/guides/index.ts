@@ -11,6 +11,7 @@ import praSrbPosIntegration from "./pra-srb-pos-integration";
 import whatsNewDecember2026 from "./whats-new-december-2026";
 import loadSheddingPos from "./load-shedding-pos";
 import kiryanaStoreSoftware from "./kiryana-store-software";
+import vanSalesDistribution from "./van-sales-distribution";
 import { TOPICS, topicForCategory, type Topic } from "./topics";
 import { URDU_GUIDES } from "./i18n/ur";
 
@@ -28,6 +29,7 @@ export const GUIDES: readonly Guide[] = [
   digitalKhata,
   kiryanaStoreSoftware,
   stockCounting,
+  vanSalesDistribution,
   excelToPos,
   loadSheddingPos,
   whatsNewDecember2026,

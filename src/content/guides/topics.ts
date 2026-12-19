@@ -40,11 +40,12 @@ export const TOPICS: readonly Topic[] = [
   {
     slug: "shops-khata-stock",
     name: "Shops, khata & stock",
-    intro: "Customer credit, cash and stock counts for shops that sell over the counter.",
+    intro:
+      "Customer credit, cash and stock for shops that sell over the counter and distributors that sell from a van.",
     seoTitle: "Shop Guides: Digital Khata and Stock Counts",
     seoDescription:
       "Guides for shop owners: moving your khata from paper to a digital ledger, counting stock without closing the shop and keeping credit under control.",
-    categories: ["Credit & cash", "Stock"],
+    categories: ["Credit & cash", "Stock", "Distribution"],
   },
   {
     slug: "choosing-switching",

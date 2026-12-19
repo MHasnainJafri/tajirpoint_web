@@ -23,11 +23,11 @@ export const GUIDE_PLACEMENT: Readonly<Record<string, readonly string[]>> = {
     "choose-restaurant-pos",
     "restaurant-opening-checklist",
   ],
-  "/business/grocery-kiryana": ["digital-khata", "stock-counting", "excel-to-pos"],
+  "/business/grocery-kiryana": ["kiryana-store-software", "digital-khata", "stock-counting"],
   "/business/retail-fashion": ["stock-counting", "excel-to-pos", "fbr-pos-integration"],
   "/business/pharmacy": ["stock-counting", "fbr-pos-integration"],
   "/business/electronics-mobile": ["stock-counting", "digital-khata"],
-  "/business/distributors-wholesale": ["digital-khata", "stock-counting"],
+  "/business/distributors-wholesale": ["van-sales-distribution", "digital-khata", "stock-counting"],
   "/business/furniture-home": ["excel-to-pos", "digital-khata"],
   "/business/factories-mills": ["stock-counting", "digital-khata"],
   "/business/salons-services": ["excel-to-pos", "digital-khata"],
@@ -107,6 +107,7 @@ export const GUIDE_PLACEMENT: Readonly<Record<string, readonly string[]>> = {
   "/tools/break-even-calculator": ["restaurant-food-cost", "restaurant-opening-checklist"],
 
   "/extensions/fbr-integration": ["fbr-pos-integration"],
+  "/extensions/route-dispatch": ["van-sales-distribution", "digital-khata"],
   "/extensions/restaurant": [
     "choose-restaurant-pos",
     "restaurant-food-cost",
