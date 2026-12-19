@@ -51,11 +51,22 @@ export function organizationSchema(): WithContext<Organization> {
     email: legal.email,
     ...phone,
     ...(brand.companyNumber && {
-      identifier: {
-        "@type": "PropertyValue",
-        propertyID: brand.companyRegistry,
-        value: brand.companyNumber,
-      } as any,
+      identifier: [
+        {
+          "@type": "PropertyValue",
+          propertyID: brand.companyRegistry,
+          value: brand.companyNumber,
+        },
+        ...(brand.psebRegistration
+          ? [
+              {
+                "@type": "PropertyValue",
+                propertyID: "PSEB registration",
+                value: brand.psebRegistration,
+              },
+            ]
+          : []),
+      ] as any,
     }),
     // A raster logo: Google's logo guidelines want at least 112×112 and
     // not every consumer of this markup renders SVG.
@@ -106,6 +117,7 @@ export function founderSchema(): Record<string, unknown> | null {
     // @id stays on /about#founder so the entity keeps one stable id.
     url: `${siteConfig.url}${authorPath() ?? "/about"}`,
     worksFor: { "@id": ORG_ID },
+    ...(brand.founderProfiles.length && { sameAs: brand.founderProfiles }),
   };
 }
 

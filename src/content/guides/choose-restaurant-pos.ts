@@ -21,7 +21,6 @@ const guide: Guide = {
     "restaurant POS",
     "how to choose a restaurant POS",
     "best POS for restaurant",
-    "restaurant POS system Pakistan",
     "takeaway POS UK",
     "kitchen display system",
     "restaurant billing software",
@@ -243,11 +242,19 @@ const guide: Guide = {
       a: "Yes. Fast counter ordering, your own online order page, an order board, a packer screen and a rider app all come in the same system.",
     },
   ],
+  // This guide answers "how do I choose?" in any country. "Which POS in
+  // Pakistan?" belongs to the comparison guide and the product page to
+  // /pk/restaurants, so it links to both instead of competing (TP-606).
   links: [
     {
       label: "Restaurant POS",
       href: "/business/restaurants",
       note: "Tables, KDS, waiter app, online orders and delivery",
+    },
+    {
+      label: "Restaurant POS in Pakistan",
+      href: "/pk/restaurants",
+      note: "Deals, Urdu kitchen tickets, own delivery website, offline tills",
     },
     {
       label: "Cloud kitchens",

@@ -11,6 +11,7 @@ import { INDUSTRY_PAGES, industryPath } from "@/content/industries";
 import { CUSTOMERS_HUB, CUSTOMER_STORIES, storyPath } from "@/content/customers";
 import { GUIDES, GUIDES_HUB, TOPICS_WITH_POSTS, postsInTopic, topicPath } from "@/content/guides";
 import { authorPath } from "@/content/guides/author";
+import { GLOSSARY_PAGE } from "@/content/guides/glossary";
 import { TOOL_SLUGS } from "@/content/tools/tools";
 import { CHANGELOG_UPDATED } from "@/content/changelog/entries";
 
@@ -152,6 +153,12 @@ const GUIDE_PAGES: Page[] = [
       updated: g.dateModified,
     })
   ),
+  {
+    path: GLOSSARY_PAGE.path,
+    priority: 0.5,
+    changeFrequency: "monthly",
+    updated: GLOSSARY_PAGE.updated,
+  },
   // Blog categories and the author page (19 Dec 2026).
   ...TOPICS_WITH_POSTS.map(
     (t): Page => ({

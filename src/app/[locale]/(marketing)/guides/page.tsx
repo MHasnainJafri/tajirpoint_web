@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { Rss } from "lucide-react";
+import { BookOpen, Rss } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { CtaPanel, GhostButton, MintButton } from "@/components/design/primitives";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -8,6 +8,7 @@ import { PostCard } from "@/components/marketing/guides/PostCard";
 import { TopicNav } from "@/components/marketing/guides/TopicNav";
 import { GUIDES_HUB, POSTS_BY_DATE, withBlogAlternates } from "@/content/guides";
 import { authorPath } from "@/content/guides/author";
+import { GLOSSARY_PAGE } from "@/content/guides/glossary";
 import { brand } from "@/lib/config/brand";
 import { siteConfig } from "@/lib/config/site";
 import { guidesHubSchema } from "@/lib/marketing/guide-schema";
@@ -76,13 +77,22 @@ export default async function GuidesHubPage({ params }: { params: Promise<{ loca
               {GUIDES_HUB.intro}
             </p>
           </div>
-          <a
-            href="/feed.xml"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--color-line-2)] px-4 text-[14px] font-semibold text-[var(--color-ink-3)] hover:border-[var(--color-mint-line)] hover:text-[var(--color-ink)]"
-          >
-            <Rss className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            RSS feed
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href={GLOSSARY_PAGE.path}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--color-line-2)] px-4 text-[14px] font-semibold text-[var(--color-ink-3)] hover:border-[var(--color-mint-line)] hover:text-[var(--color-ink)]"
+            >
+              <BookOpen className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              Glossary
+            </Link>
+            <a
+              href="/feed.xml"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--color-line-2)] px-4 text-[14px] font-semibold text-[var(--color-ink-3)] hover:border-[var(--color-mint-line)] hover:text-[var(--color-ink)]"
+            >
+              <Rss className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              RSS feed
+            </a>
+          </div>
         </header>
 
         <TopicNav current="all" />

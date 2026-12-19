@@ -105,6 +105,9 @@ export const siteConfig = {
     youtube: profileUrl(process.env.SOCIAL_YOUTUBE_URL),
     tiktok: profileUrl(process.env.SOCIAL_TIKTOK_URL),
     googleBusiness: profileUrl(process.env.SOCIAL_GOOGLE_BUSINESS_URL),
+    // Directory and review profiles the business owns (19 Dec 2026).
+    crunchbase: profileUrl(process.env.SOCIAL_CRUNCHBASE_URL),
+    trustpilot: profileUrl(process.env.SOCIAL_TRUSTPILOT_URL),
     x: xHandle(process.env.SOCIAL_X_HANDLE)
       ? `https://x.com/${xHandle(process.env.SOCIAL_X_HANDLE).slice(1)}`
       : "",

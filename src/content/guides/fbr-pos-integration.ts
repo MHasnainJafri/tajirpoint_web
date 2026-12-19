@@ -1,12 +1,20 @@
 import type { Guide } from "./types";
 import { BRAND_NAME } from "@/lib/config/brand";
 
-// Facts below come ONLY from FBR's own documents (see `sources`), read on
-// 2 Nov 2026: the POS booklet (2025) for the current Sales Tax Act text
-// (s. 2(43A), 3(9A), 8B(6), 14AB, 33 serials 24 and 25A, Income Tax
-// Ordinance s. 21(r) and 64D) and Sales Tax Rules 150R, 150V, 150XB, 150XC,
-// 150XF, 150ZEL; the POS FAQs (2020) for restaurants and bakeries; STGO 01 of
-// 2024 for the 236H threshold and the 31 May 2024 list.
+// Facts below come ONLY from FBR's own documents (see `sources`), first read
+// on 2 Nov 2026 and re-checked on 19 Dec 2026:
+// - Sales Tax Act 1990 as amended up to 30 June 2026 (FBR's compilation):
+//   s. 2(43A) after the Finance Act 2026 (clauses (f) card machine and (g)
+//   236G/236H threshold omitted; (d) and new (gb) use a Rs 200 million
+//   turnover line; Board may exclude), s. 23(6) proviso (the Tier-1 duty to
+//   integrate, moved there from s. 3(9A) by the Finance Act 2025), 8B(6),
+//   14AB, s. 33 serials 24 and 25A (25A also covers not issuing e-invoices
+//   after integrating, Finance Act 2025).
+// - Income Tax Ordinance as amended up to 30 June 2026: s. 21(r), 64D.
+// - POS booklet (2025) for Sales Tax Rules 150R, 150V, 150XB, 150XC, 150XF,
+//   150ZEL; the POS FAQs (2020) for restaurants and bakeries; STGO 01 of 2024
+//   for the 31 May 2024 list; draft S.R.O. 288(I)/2026 (income tax POS rules
+//   for services, still a draft on fbr.gov.pk on 19 Dec 2026).
 // TajirPoint side: domains/fbr in the backend (queue + retries + submissions
 // screen + FBR number and QR on the receipt); the add-on is Coming soon, so the
 // copy says so (same wording as src/content/addons/fbr-integration.ts).
@@ -76,7 +84,7 @@ const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "The law says **Tier-1 retailers** must integrate (Sales Tax Act, 1990, section 3(9A)). Section 2(43A) defines a Tier-1 retailer. FBR's 2025 POS booklet gives the current list. You are a Tier-1 retailer if **any one** of these is true:",
+          text: "The law says **Tier-1 retailers** must integrate. Since the Finance Act, 2025 this duty sits in section 23(6) of the Sales Tax Act, 1990 (it used to be in section 3(9A)). Section 2(43A) defines a Tier-1 retailer. In FBR's copy of the Act as amended up to 30 June 2026, you are a Tier-1 retailer if **any one** of these is true:",
         },
         {
           type: "list",
@@ -84,17 +92,20 @@ const guide: Guide = {
             "You operate as a unit of a national or international chain of stores.",
             "You operate in an air-conditioned shopping mall, plaza or centre (kiosks are excluded).",
             "Your electricity bills over the last 12 months add up to more than Rs 1,200,000.",
-            "You are a wholesaler-cum-retailer: you import and supply consumer goods in bulk to retailers and also sell to the public.",
-            "You have taken a card or digital payment machine from a bank or a payment provider authorised by the State Bank of Pakistan.",
-            "Your withholding tax under section 236G or 236H of the Income Tax Ordinance over the last 12 months is above the limit FBR sets. FBR set the 236H limit at Rs 100,000 (S.R.O. 1842(I)/2023, explained in Sales Tax General Order 01 of 2024).",
+            "You are a wholesaler-cum-retailer with turnover of more than Rs 200 million: you import and supply consumer goods in bulk to retailers and also sell to the public.",
+            "Your turnover over the last 12 months is more than **Rs 200 million**, either as you declared it or as worked back from the tax deducted from you under section 236G or 236H of the Income Tax Ordinance.",
             "You belong to any other group FBR names.",
           ],
         },
         {
+          type: "p",
+          text: "The same clause now lets FBR **exclude** a person or group by notification in the official Gazette.",
+        },
+        {
           type: "note",
           tone: "info",
-          title: "Older documents differ",
-          text: "FBR's 2020 FAQs also list shops of 1,000 square feet or more. In the 2025 booklet that clause is shown as removed. Laws change with every Finance Act, so check the current text on fbr.gov.pk or with your tax adviser before you decide you are not covered.",
+          title: "The list changed on 1 July 2026",
+          text: "The Finance Act, 2026 removed two older groups: shops that took a bank card or digital payment machine, and shops whose 236G or 236H withholding tax passed a limit set by FBR (Rs 100,000 for 236H under S.R.O. 1842(I)/2023). It added the Rs 200 million turnover line instead. FBR's 2025 POS booklet and 2020 FAQs still show the older lists, and the 2020 FAQs also list shops of 1,000 square feet or more, a clause removed in 2023. If you were listed under an old clause, check your position with FBR or your tax adviser before you decide you are not covered.",
         },
         {
           type: "h3",
@@ -107,6 +118,12 @@ const guide: Guide = {
         {
           type: "p",
           text: "Restaurants and other services in the provinces also deal with their **provincial revenue authority** for sales tax on services: PRA in Punjab, SRB in Sindh, KPRA in Khyber Pakhtunkhwa and BRA in Balochistan. Each has its own rules and systems. Ask your tax adviser which authorities your outlets must report to.",
+        },
+        {
+          type: "note",
+          tone: "info",
+          title: "A draft FBR rule for services",
+          text: "On 18 February 2026 FBR published a **draft** change to the Income Tax Rules, S.R.O. 288(I)/2026, that would make air-conditioned restaurants, guest houses, marriage halls, clinics, private schools, couriers and other listed businesses link their tills to FBR for income tax. On 19 December 2026 we found only the draft on fbr.gov.pk, not a final notification. Check its status with FBR or your tax adviser.",
         },
       ],
     },
@@ -172,7 +189,7 @@ const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "These are taken from the Sales Tax Act text in FBR's 2025 POS booklet. They apply to a person who must integrate but does not register, or registers but does not integrate (section 33, serial 25A).",
+          text: "These are taken from FBR's copy of the Sales Tax Act as amended up to 30 June 2026. They apply to a person who must integrate but does not register, registers but does not integrate, or, since the Finance Act, 2025, integrates but does not issue electronic invoices (section 33, serial 25A).",
         },
         {
           type: "table",
@@ -265,7 +282,7 @@ const guide: Guide = {
   faqs: [
     {
       q: "What is a Tier-1 retailer?",
-      a: "A retailer that falls in any group listed in section 2(43A) of the Sales Tax Act, 1990: for example a chain store, a shop in an air-conditioned mall, a shop whose electricity bills over 12 months exceed Rs 1,200,000, a wholesaler-cum-retailer, or a shop with a bank card machine. Check FBR's current list.",
+      a: "A retailer that falls in any group listed in section 2(43A) of the Sales Tax Act, 1990: for example a chain store, a shop in an air-conditioned mall, a shop whose electricity bills over 12 months exceed Rs 1,200,000, or a retailer with turnover over Rs 200 million. Since 1 July 2026 a bank card machine alone no longer makes you Tier-1. Check FBR's current list.",
     },
     {
       q: "Do restaurants have to integrate with FBR?",
@@ -291,7 +308,18 @@ const guide: Guide = {
   sources: [
     {
       label:
-        "POS Booklet (Sales Tax Act, Sales Tax Rules and Income Tax Ordinance provisions on POS integration), 2025",
+        "The Sales Tax Act, 1990, as amended up to 30 June 2026 (Finance Act, 2026 changes shown)",
+      url: "https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf",
+      publisher: "FBR",
+    },
+    {
+      label: "The Income Tax Ordinance, 2001, as amended up to 30 June 2026",
+      url: "https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf",
+      publisher: "FBR",
+    },
+    {
+      label:
+        "POS Booklet (Sales Tax Act, Sales Tax Rules and Income Tax Ordinance provisions on POS integration), 2025; predates the Finance Act, 2026",
       url: "https://download1.fbr.gov.pk/Docs/202551615541769POSBooklet.pdf",
       publisher: "FBR",
     },
@@ -306,6 +334,17 @@ const guide: Guide = {
       publisher: "FBR",
     },
     {
+      label: "POS legal provisions: S.R.O.s, rules and the booklet",
+      url: "https://www.fbr.gov.pk/pos-legal-provisions/163085/163086",
+      publisher: "FBR",
+    },
+    {
+      label:
+        "Draft S.R.O. 288(I)/2026: proposed Income Tax Rules on online integration of businesses (18 February 2026)",
+      url: "https://download1.fbr.gov.pk/SROs/2026218112270512SRO288dated18.02.2026.pdf",
+      publisher: "FBR",
+    },
+    {
       label: "IRIS: FBR's online registration and returns portal",
       url: "https://iris.fbr.gov.pk",
       publisher: "FBR",
@@ -316,7 +355,7 @@ const guide: Guide = {
       publisher: "FBR",
     },
   ],
-  checked: "2 November 2026",
+  checked: "19 December 2026",
   links: [
     {
       label: "FBR Integration add-on",
@@ -347,7 +386,7 @@ const guide: Guide = {
     "excel-to-pos",
   ],
   datePublished: "2026-11-02",
-  dateModified: "2026-11-02",
+  dateModified: "2026-12-19",
   og: {
     eyebrow: "Guide · FBR POS integration",
     title: "FBR POS integration in Pakistan, explained.",

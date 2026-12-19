@@ -2,31 +2,58 @@ import type { Guide } from "./types";
 import { BRAND_NAME } from "@/lib/config/brand";
 
 // Competitor facts come ONLY from each vendor's own public pages (see
-// `sources`), read on 5 Nov 2026 and rechecked on 16 Nov 2026. Where a vendor's pages did not say
+// `sources`), read on 5 Nov 2026, rechecked on 16 Nov 2026 and again on
+// 19 Dec 2026 for the 2027 edition. Where a vendor's pages did not say
 // something, the cell says "Not published" — we never write "No" for a
 // competitor. Prices are in the currency each vendor publishes. No ratings.
 // Notes from the check:
 // - HysabOne: pricing page lists "Offline mode" in the POS plan, but its home
-//   page FAQ says it "requires an internet connection". Both are reported.
+//   page FAQ says it "requires an internet connection" (its mobile section
+//   also says "works offline too"). Both are reported. The 14-day trial is now
+//   stated only on the home page FAQ, not on the pricing page.
 // - HysabOne's FBR feature posts invoices to IRIS from the books (digital
 //   invoicing); real-time POS integration is not stated.
-// - Odoo prices were shown to us in US$ (per user a month); the page may show
-//   another currency to visitors in Pakistan.
+// - Moneypex (19 Dec): the PK retail and restaurant POS pages no longer show
+//   prices. Plans say "Contact for pricing" and every add-on (FBR, KDS, extra
+//   terminal, extra user) says "On request". The old PKR 1,500 / PKR 32,400 /
+//   PKR 1,000 FBR / PKR 10,000 terminal figures were removed from this guide.
+// - Odoo (19 Dec): the page's US$ markup shows Standard at US$7.25 per user a
+//   month on yearly billing (US$9.10 monthly) with a first-12-months discount
+//   footnote, next to US$8.95 / US$11.20. Our 16 Nov reading (8.95 then 11.20)
+//   is replaced with "from US$7.25 ... as shown to us". Fetched from some
+//   places the page shows CAD instead.
+// - Oscar (19 Dec): offline selling is no longer on the home page, but the
+//   restaurant page still says it syncs offline orders later. Unchanged.
+// - CORN POS (19 Dec): pricing page no longer names FBR/PRA/SRB/KPRA (only
+//   "Compliance Ready"); the home page still lists all four. Prices unchanged.
+// - New rows (19 Dec): Mint POS (mintpos.pk: Lahore address, PKR prices, city
+//   pages) and Blink (blinkco.io: "built for Pakistan", Pakistan city pages).
+//   Mint POS lists "Urdu & English support" only in a comparison table on its
+//   offline page, so we quote it and say to ask about the screens. Blink's
+//   POS plans say "Contact sales"; only its online-ordering prices are
+//   published (US$ per branch a month). Blink's pages we read do not mention
+//   FBR, Urdu or customer credit.
+// - The Odoo Apps FBR connector page answered 403 to our fetch on 19 Dec; it
+//   is kept as the source for "connectors are by other companies".
 // - Foodics: its site lists KSA, UAE, Egypt, Kuwait, Jordan, Oman, Qatar; no
-//   Pakistan. So it is a note, not a row.
+//   Pakistan (rechecked 19 Dec). So it is a note, not a row.
 // TajirPoint side: plans API (api.tajirpoint.com/api/v1/public/plans/, USD,
-// 16 Nov 2026), src/content/compare/tajirpoint.ts (offline tills and kitchen
-// screens over shop Wi-Fi on the desktop app since 8 Nov; FBR coming soon; PRA/SRB/KPRA not built; iOS
-// coming soon) and src/lib/marketing/businesses.ts (pharmacy batches/FEFO,
-// clothing variants, grocery carton/kg/piece, van sales).
+// 19 Dec 2026: Shop $29/mo or $290/yr, Business $79/mo or $790/yr, 14-day
+// free trial with everything in Business and no card), src/content/compare/
+// tajirpoint.ts (offline tills and kitchen screens over shop Wi-Fi on the
+// desktop app; Windows desktop app with a Mac build on request; FBR coming
+// soon; PRA/SRB/KPRA not built; iOS coming soon) and
+// src/lib/marketing/businesses.ts (pharmacy batches/FEFO, clothing variants,
+// grocery carton/kg/piece, van sales).
 const guide: Guide = {
   slug: "best-pos-software-pakistan",
   category: "Choosing a POS",
-  title: "Best POS software in Pakistan (2026): an honest comparison",
-  seoTitle: "Best POS Software in Pakistan 2026: 7 Compared",
-  seoDescription: `An honest 2026 look at POS software in Pakistan: Oscar, CORN POS, HysabOne, Moneypex, Loyverse, Odoo and ${BRAND_NAME} on FBR, offline, Urdu, khata and price.`,
+  title: "Best POS software in Pakistan (2027): an honest comparison",
+  seoTitle: "Best POS Software in Pakistan 2027: 9 Compared",
+  seoDescription: `An honest 2027 look at 9 POS systems in Pakistan, from CORN POS, Oscar and Mint POS to ${BRAND_NAME}, compared on FBR, offline, Urdu, khata and price.`,
   keywords: [
     "best POS software in Pakistan",
+    "best POS software in Pakistan 2027",
     "POS software Pakistan",
     "restaurant POS Pakistan",
     "POS system Pakistan",
@@ -36,11 +63,11 @@ const guide: Guide = {
     "POS software for kiryana store",
   ],
   summary:
-    "Seven POS systems sold to Pakistani businesses, compared on what owners ask about most: FBR, offline selling, Urdu, khata and the published price. Every fact comes from the vendor's own site.",
+    "Nine POS systems sold to Pakistani businesses in 2027, compared on what owners ask about most: FBR, offline selling, Urdu, khata and the published price. Every fact comes from the vendor's own site.",
   shortAnswer:
-    "There is no single best POS software in Pakistan; the right one depends on your business. For restaurants that must report to FBR or a provincial authority today, CORN POS, Oscar and Moneypex list those links. For accounting-led traders, HysabOne. For a free start, Loyverse. Compare offline selling, Urdu, khata and the full yearly cost before you sign.",
+    "There is no single best POS software in Pakistan for 2027; the right one depends on your business. For restaurants that must report to FBR or a provincial authority today, CORN POS, Oscar, Mint POS and Moneypex list those links. For accounting-led traders, HysabOne. For a free start, Loyverse. Compare offline selling, Urdu, khata and the full yearly cost before you sign.",
   keyPoints: [
-    "Seven systems side by side, from the vendors' own pages (checked 16 Nov 2026)",
+    "Nine systems side by side, from the vendors' own pages (checked 19 Dec 2026)",
     "Which ones list FBR, PRA, SRB or KPRA links today",
     "What to look for as a restaurant, kiryana, pharmacy, distributor or clothing shop",
     "A criteria table to score each system yourself, with no made-up ratings",
@@ -65,7 +92,7 @@ const guide: Guide = {
           type: "list",
           items: [
             "Every fact about another product comes from **that company's own website**. The pages are listed under Sources.",
-            "We checked every page on **16 November 2026**. Prices and features change, so check again before you buy.",
+            "We checked every page again on **19 December 2026** for this 2027 edition. Prices and features change, so check again before you buy.",
             'Where a vendor\'s pages did not say something, we wrote **"Not published"**. That does not mean the feature is missing. Ask them.',
             "Prices are shown in the currency each vendor publishes (PKR or US$). We did not convert them.",
             "No stars and no scores. You will find a criteria table further down to score systems yourself.",
@@ -88,8 +115,13 @@ const guide: Guide = {
           rows: [
             [
               "A restaurant POS that reports to FBR and your province today",
-              "CORN POS, Oscar POS, Moneypex",
+              "CORN POS, Oscar POS, Mint POS, Moneypex",
               "Their sites list FBR and provincial links (PRA, SRB, KPRA vary by vendor)",
+            ],
+            [
+              "A Windows counter that keeps billing with no internet, FBR included",
+              "Mint POS",
+              "Runs on a local PC and syncs later; FBR invoicing on every plan, from Rs. 2,499 a month billed yearly",
             ],
             [
               "To start free on a phone or tablet",
@@ -102,9 +134,9 @@ const guide: Guide = {
               "Books, ledgers and stock in one system; FBR IRIS posting on HysabOne",
             ],
             [
-              "The lowest published monthly price",
-              "Moneypex",
-              "Retail POS from PKR 1,500 a month; FBR is a paid add-on",
+              "A restaurant chain with its own ordering app and delivery partners",
+              "Blink",
+              "POS, kitchen display, online ordering and foodpanda orders in one hub; POS price on request",
             ],
             [
               "Khata (customer credit), stock, delivery and Urdu in one system",
@@ -132,7 +164,7 @@ const guide: Guide = {
         {
           type: "table",
           caption:
-            "Seven POS systems sold in Pakistan: who they suit and the published price (checked 16 Nov 2026)",
+            "Nine POS systems sold in Pakistan: who they suit and the published price (checked 19 Dec 2026)",
           head: ["System", "What it is", "Who it suits", "Published price"],
           rows: [
             [
@@ -157,7 +189,19 @@ const guide: Guide = {
               "Moneypex",
               "Cloud business software with separate POS products",
               "Retail, restaurants, pharmacies, mobile shops and distributors",
-              "Retail POS PKR 1,500 a month; Restaurant POS PKR 32,400 a year; paid add-ons; 7-day free trial",
+              'Price on request ("Contact for pricing"); add-ons on request; 7-day free trial',
+            ],
+            [
+              "Mint POS",
+              "Windows POS that runs on your own PC, from Lahore",
+              "Shops, pharmacies, clothing, supermarkets, cafes and restaurants",
+              "Solo Rs. 2,499 a month and Zanjeer Rs. 6,999 per branch a month, both billed yearly; Enterprise on request; 7-day free trial",
+            ],
+            [
+              "Blink",
+              "Restaurant POS with online ordering, loyalty and delivery tools",
+              "Restaurants, cafes and chains; also supermarkets for online ordering",
+              "POS price on request; online ordering $50 per branch a month (website) or $100 (website and app)",
             ],
             [
               "Loyverse",
@@ -169,13 +213,13 @@ const guide: Guide = {
               "Odoo POS",
               "POS inside a full business software suite",
               "Businesses that want POS, stock and accounts in one large system",
-              "One app free; Standard from US$8.95 per user a month for the first 12 months, then US$11.20 (as shown to us)",
+              "One app free; Standard from US$7.25 per user a month on yearly billing, with a first-year discount (as shown to us)",
             ],
             [
               BRAND_NAME,
               "POS with khata, stock, accounting and delivery (our own product)",
               "Restaurants first; also shops, grocery, pharmacy and distributors",
-              "Shop $29 a month; Business $79 a month (USD)",
+              "Shop $29 a month; Business $79 a month (USD); 14-day free trial",
             ],
           ],
         },
@@ -224,9 +268,25 @@ const guide: Guide = {
               "Moneypex",
               "Yes",
               "Not published",
-              "FBR add-on (PKR 1,000 a month), real-time to IRIS; PRA",
+              "FBR add-on (price on request), real-time to IRIS; PRA",
               "Not published",
               "Tables, waiter app, KOT, delivery; kitchen display add-on",
+            ],
+            [
+              "Mint POS",
+              "Yes, sales saved on the shop PC and synced later",
+              '"Urdu & English support" listed; screens not stated',
+              "FBR invoicing on every plan; PRA and KPRA for restaurants",
+              'Not published (a "ledger" is listed, not described)',
+              "Kitchen display, station printing, waiter orders to tables, recipe costing",
+            ],
+            [
+              "Blink",
+              "Yes, offline mode listed",
+              "Not published",
+              "Not published",
+              "Not published",
+              "Kitchen display, KOT, foodpanda orders in the POS, delivery fleet and partners",
             ],
             [
               "Loyverse",
@@ -258,7 +318,7 @@ const guide: Guide = {
           type: "note",
           tone: "info",
           title: "What about Foodics?",
-          text: "Foodics is a well-known restaurant POS in the Gulf. Its website lists Saudi Arabia, the UAE, Egypt, Kuwait, Jordan, Oman and Qatar, and does not mention Pakistan (checked 16 Nov 2026). So we have left it out of the tables. If you have a branch in the Gulf, see our [comparison with Foodics](/compare/tajirpoint-vs-foodics).",
+          text: "Foodics is a well-known restaurant POS in the Gulf. Its website lists Saudi Arabia, the UAE, Egypt, Kuwait, Jordan, Oman and Qatar, and does not mention Pakistan (checked 19 Dec 2026). So we have left it out of the tables. If you have a branch in the Gulf, see our [comparison with Foodics](/compare/tajirpoint-vs-foodics).",
         },
       ],
     },
@@ -284,7 +344,17 @@ const guide: Guide = {
         { type: "h3", text: "Moneypex" },
         {
           type: "p",
-          text: "Moneypex sells separate products for retail, restaurants, pharmacies, mobile shops and distribution. Its POS pages list offline billing, FBR integration as a paid add-on and a PRA link. The restaurant plan includes tables, a waiter app and delivery; the kitchen display, extra users and extra terminals are paid add-ons (for restaurants an extra terminal is PKR 10,000 a month, against PKR 1,000 on retail). **Good for:** owners who want a low published starting price and will pay only for the add-ons they use. [Compare Moneypex with us](/compare/tajirpoint-vs-moneypex).",
+          text: 'Moneypex sells separate products for retail, restaurants, pharmacies, mobile shops and distribution. Its POS pages list offline billing, FBR integration as an add-on and a PRA link. The restaurant plan includes tables, a waiter app and delivery; the kitchen display, extra users and extra terminals are add-ons. Since our last check it no longer publishes prices: plans say "Contact for pricing" and add-ons "On request". There is a 7-day free trial. **Good for:** owners who want separate products for their trade and will pay only for the add-ons they use. [Compare Moneypex with us](/compare/tajirpoint-vs-moneypex).',
+        },
+        { type: "h3", text: "Mint POS" },
+        {
+          type: "p",
+          text: "Mint POS is a Lahore-based POS that runs on a Windows PC in the shop. Sales are saved on that PC and sync to the cloud when the internet returns, and several counters can work over the shop network with no internet. FBR invoicing is included on every plan, and for restaurants it lists PRA and KPRA. Restaurant tools include a kitchen display, tickets printed at each station, waiter orders to tables and recipe costing. Prices are in PKR and published. Its pages we read do not describe a customer credit ledger. **Good for:** shops and restaurants that want a PC-based till with FBR included in the price.",
+        },
+        { type: "h3", text: "Blink" },
+        {
+          type: "p",
+          text: "Blink calls BlinkPOS a restaurant POS built for Pakistan. It puts the counter, kitchen display, inventory, food costing, online ordering, accounting and loyalty in one system, and lists an offline mode. Foodpanda orders land in the same order list as counter orders, and you can send deliveries to partners such as Bykea and pandago or run your own fleet. POS prices are on request; online ordering is published at $50 per branch a month for a website, or $100 with an app. Its pages we read do not mention FBR, Urdu or customer credit. **Good for:** restaurant chains that want their own ordering app and delivery tools.",
         },
         { type: "h3", text: "Loyverse" },
         {
@@ -473,13 +543,14 @@ const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "Published prices on the vendors' own pages (checked 16 Nov 2026) range from a free core app to $130 per branch a month, and some vendors give prices only on request. The headline price is rarely the whole bill.",
+          text: "Published prices on the vendors' own pages (checked 19 Dec 2026) range from a free core app to $130 per branch a month, and Oscar, Moneypex and Blink's POS give prices only on request. The headline price is rarely the whole bill.",
         },
         {
           type: "list",
           items: [
-            "**Per branch, per user or per terminal.** CORN POS prices per branch, Odoo per user, and Moneypex charges for extra users, shops and terminals.",
-            "**Add-ons.** Moneypex lists FBR integration, a kitchen display and web ordering as monthly add-ons. Loyverse charges for sales history beyond 31 days, staff management and advanced stock.",
+            "**Per branch, per user or per terminal.** CORN POS, Mint POS's Zanjeer plan and Blink's online ordering price per branch, Odoo per user, and Moneypex sells extra users, shops and terminals as add-ons.",
+            "**Add-ons.** Moneypex lists FBR integration, a kitchen display and web ordering as add-ons, priced on request. Loyverse charges for sales history beyond 31 days, staff management and advanced stock. Mint POS lists FBR invoicing inside every plan.",
+            "**Yearly billing.** Mint POS publishes its prices billed yearly, and Odoo and HysabOne show a lower rate for yearly billing. Ask what the same plan costs month to month.",
             "**Currency.** Some vendors publish in PKR and some in US$. A US$ price moves with the exchange rate.",
             "**Free periods.** Check what you pay when a trial or free period ends, and whether your data stays safe if you do not pay.",
             "**Set-up, training and data migration.** Ask if these are free.",
@@ -504,7 +575,7 @@ const guide: Guide = {
             "Pharmacy batches and expiry with oldest-first selling; clothing sizes and colours as variants; grocery by carton, kg or piece; van sales for distributors",
             "Double-entry accounting posted from sales and purchases (Accounting add-on)",
             "App and receipts in English, Urdu and Arabic",
-            "Runs in any browser, as a Windows and Mac desktop app and on Android",
+            "Runs in any browser, as a Windows desktop app (a Mac build on request) and on Android",
             "Free data move: send us your Excel or old POS export and we load it",
           ],
         },
@@ -526,7 +597,7 @@ const guide: Guide = {
         },
         {
           type: "p",
-          text: "Prices are in US dollars (checked 16 Nov 2026). Shop is $29 a month and Business is $79 a month; the restaurant suite and kitchen display are in Business. See [pricing](/pricing) for the current plans.",
+          text: "Prices are in US dollars (checked 19 Dec 2026). Shop is $29 a month ($290 a year) and Business is $79 a month ($790 a year); the restaurant suite and kitchen display are in Business. You can try everything in Business free for 14 days, with no card to start. See [pricing](/pricing) for the current plans.",
         },
         {
           type: "p",
@@ -537,28 +608,28 @@ const guide: Guide = {
   ],
   faqs: [
     {
-      q: "What is the best POS software in Pakistan?",
-      a: "There is no single best one. Restaurants that must report to FBR and their province today should look at systems that list those links, such as CORN POS, Oscar and Moneypex. Accounting-led traders may prefer HysabOne. A small shop that wants to start free can try Loyverse. Score each one on your own needs.",
+      q: "What is the best POS software in Pakistan in 2027?",
+      a: "There is no single best one. Restaurants that must report to FBR and their province today should look at systems that list those links, such as CORN POS, Oscar, Mint POS and Moneypex. Accounting-led traders may prefer HysabOne. A small shop that wants to start free can try Loyverse. Score each one on your own needs.",
     },
     {
       q: "Which POS software in Pakistan is FBR integrated?",
-      a: `On their own sites (checked 16 Nov 2026), CORN POS lists FBR, PRA, SRB and KPRA; Oscar says "FBR, SRB, PRA ready"; Moneypex sells FBR integration as an add-on and lists PRA; HysabOne posts invoices to FBR IRIS. ${BRAND_NAME}'s FBR integration is coming soon. Always ask to see an FBR invoice number and QR code on a live receipt.`,
+      a: `On their own sites (checked 19 Dec 2026), CORN POS lists FBR, PRA, SRB and KPRA; Oscar says "FBR, SRB, PRA ready"; Mint POS includes FBR invoicing on every plan and lists PRA and KPRA; Moneypex sells FBR integration as an add-on and lists PRA; HysabOne posts invoices to FBR IRIS. ${BRAND_NAME}'s FBR integration is coming soon. Always ask to see an FBR invoice number and QR code on a live receipt.`,
     },
     {
       q: "Is there a free POS software in Pakistan?",
-      a: `Loyverse lists its core POS as free, with paid add-ons. Odoo lists a free plan for one app. Moneypex offers a 7-day free trial, and HysabOne a 14-day one. ${BRAND_NAME} has paid plans from $29 a month. Check the limits of any free option before you rely on it.`,
+      a: `Loyverse lists its core POS as free, with paid add-ons. Odoo lists a free plan for one app. Moneypex and Mint POS offer 7-day free trials, and HysabOne a 14-day one. ${BRAND_NAME} has a 14-day free trial with no card, then paid plans from $29 a month. Check the limits of any free option before you rely on it.`,
     },
     {
       q: "How much does POS software cost in Pakistan?",
-      a: "Published prices we found range from a free core app to $130 per branch a month, and some vendors give prices only on request. Add-ons, extra users, extra terminals and FBR integration can add to the bill, so ask for a written yearly price.",
+      a: "Published prices we found range from a free core app to $130 per branch a month. In PKR, Mint POS starts at Rs. 2,499 a month billed yearly and HysabOne's POS plan at PKR 6,563 a month. Oscar, Moneypex and Blink's POS give prices only on request. Add-ons, extra users, extra terminals and FBR integration can add to the bill, so ask for a written yearly price.",
     },
     {
       q: "Which POS works without internet?",
-      a: "Oscar, CORN POS, Moneypex, Loyverse and Odoo all say on their sites that they keep selling offline. HysabOne's pages say both. Test it yourself: switch the Wi-Fi off during the demo, make a few sales, then check they sync.",
+      a: "Oscar, CORN POS, Mint POS, Moneypex, Blink, Loyverse and Odoo all say on their sites that they keep selling offline. HysabOne's pages say both. Test it yourself: switch the Wi-Fi off during the demo, make a few sales, then check they sync.",
     },
     {
       q: "Is there POS software in Urdu?",
-      a: `Yes. HysabOne has an Urdu interface, Urdu is one of the Loyverse app's languages, and ${BRAND_NAME} has Urdu screens and Urdu receipts. Ask any vendor to show you a printed receipt in Urdu.`,
+      a: `Yes. HysabOne has an Urdu interface, Urdu is one of the Loyverse app's languages, Mint POS lists "Urdu & English support", and ${BRAND_NAME} has Urdu screens and Urdu receipts. Ask any vendor to show you the screens and a printed receipt in Urdu.`,
     },
     {
       q: `Is ${BRAND_NAME} FBR integrated?`,
@@ -625,6 +696,30 @@ const guide: Guide = {
       url: "https://apps.odoo.com/apps/modules/19.0/fbr_pos",
       publisher: "Odoo Apps",
     },
+    { label: "Mint POS home page", url: "https://mintpos.pk/", publisher: "Mint POS" },
+    { label: "Mint POS pricing", url: "https://mintpos.pk/pricing", publisher: "Mint POS" },
+    {
+      label: "Mint POS offline POS",
+      url: "https://mintpos.pk/offline-pos-pakistan",
+      publisher: "Mint POS",
+    },
+    {
+      label: "Mint POS restaurant tax compliance",
+      url: "https://mintpos.pk/features/restaurant-tax-compliance-pakistan",
+      publisher: "Mint POS",
+    },
+    {
+      label: "Mint POS kitchen display",
+      url: "https://mintpos.pk/features/kitchen-display-system",
+      publisher: "Mint POS",
+    },
+    { label: "Blink home page", url: "https://www.blinkco.io/", publisher: "Blink" },
+    {
+      label: "BlinkPOS restaurant POS",
+      url: "https://www.blinkco.io/blink-pos/",
+      publisher: "Blink",
+    },
+    { label: "Blink pricing", url: "https://www.blinkco.io/pricing/", publisher: "Blink" },
     { label: "Foodics home page", url: "https://www.foodics.com/", publisher: "Foodics" },
     {
       label: "POS Integration: Frequently Asked Questions",
@@ -637,13 +732,23 @@ const guide: Guide = {
       publisher: "FBR",
     },
   ],
-  checked: "16 November 2026",
+  checked: "19 December 2026",
   links: [
     { label: "Pricing", href: "/pricing", note: "Shop or Business" },
     {
       label: "Restaurant POS",
       href: "/business/restaurants",
       note: "Tables, kitchen display, waiter app, online orders and riders",
+    },
+    {
+      label: "Restaurant POS in Pakistan",
+      href: "/pk/restaurants",
+      note: "Deals, Urdu kitchen tickets, own delivery website, offline tills",
+    },
+    {
+      label: "How to choose a restaurant POS",
+      href: "/guides/choose-restaurant-pos",
+      note: "The checklist to use in any demo",
     },
     {
       label: "Grocery & kiryana POS",
@@ -679,11 +784,11 @@ const guide: Guide = {
     "digital-khata",
   ],
   datePublished: "2026-11-05",
-  dateModified: "2026-11-16",
+  dateModified: "2026-12-19",
   og: {
-    eyebrow: "Guide · POS software Pakistan",
-    title: "Best POS software in Pakistan, compared honestly.",
-    sub: "Seven systems on FBR, offline, Urdu, khata and price, from the vendors' own pages.",
+    eyebrow: "Guide · POS software Pakistan 2027",
+    title: "Best POS software in Pakistan 2027, compared honestly.",
+    sub: "Nine systems on FBR, offline, Urdu, khata and price, from the vendors' own pages.",
     pills: ["FBR", "Offline", "Urdu", "Khata"],
   },
 };

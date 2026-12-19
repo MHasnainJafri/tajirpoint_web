@@ -180,6 +180,13 @@ const OURS = {
   // Organization's `founder` (owner, 5 Nov 2026).
   founderName: "Muhammad Hasnain",
   founderTitle: "Founder",
+  // The founder's own writing profiles: the Person `sameAs` (19 Dec 2026).
+  founderProfiles: [
+    "https://dev.to/hasnain_tajirpoint",
+    "https://medium.com/@mhasnainjafri51214",
+  ] as string[],
+  // Pakistan Software Export Board registration (approved 12 Dec 2026).
+  psebRegistration: "Z-25-24102/26",
   legalUrl: "https://tajirpoint.com",
   city: "Islamabad",
   founded: "2025-03" as string | undefined,
@@ -210,6 +217,8 @@ function clientDefaults(brandName: string): typeof OURS {
     companyNumber: "",
     founderName: "",
     founderTitle: "",
+    founderProfiles: [] as string[],
+    psebRegistration: "",
     legalUrl: "",
     city: "",
     founded: undefined,
@@ -320,6 +329,9 @@ export const brand = {
   /** Byline of the guides and comparisons; "" = signed by the team. */
   founderName: D.founderName,
   founderTitle: D.founderTitle,
+  founderProfiles: D.founderProfiles,
+  /** PSEB registration number; "" when not registered. */
+  psebRegistration: D.psebRegistration,
   city: env.city ?? D.city,
   /** Footer fine print; undefined = the catalogue's own line (footer.copyright). */
   copyright: env.copyright,

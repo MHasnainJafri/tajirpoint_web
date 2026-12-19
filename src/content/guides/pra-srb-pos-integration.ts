@@ -2,7 +2,11 @@ import type { Guide } from "./types";
 import { BRAND_NAME } from "@/lib/config/brand";
 
 // Facts below come ONLY from the official documents in `sources`, read on
-// 20 Nov 2026:
+// 20 Nov 2026 and re-checked on 19 Dec 2026. 19 Dec changes: SRB notification
+// SRB-3-4/25/2026 (30 June 2026, in force 1 July 2026) replaced the rules'
+// Schedule (restaurants: five groups, online-marketplace entry gone), made
+// the 45 days run from when integration is notified, and added rule 8 on POS
+// vendors; FBR's SRO 288(I)/2026 is still only a draft on fbr.gov.pk.
 // - PRA: Punjab Sales Tax on Services Act 2012, 17th edition 2026-27 (PRA's own
 //   compilation): s. 2(41A) standard rate 16%, Second Schedule Part III S. No. 4
 //   (restaurants 8% card/wallet/QR since the Punjab Finance Act 2026, was 5%),
@@ -131,23 +135,26 @@ const guide: Guide = {
       blocks: [
         {
           type: "p",
-          text: "SRB's power comes from section 54A of the Sindh Sales Tax on Services Act, 2011. The detail is in the **Sindh Sales Tax Special Procedure (Online Integration of Business) Rules, 2022**, notified on 21 February 2022. In SRB's copy updated to 1 July 2024, the schedule lists these restaurants:",
+          text: "SRB's power comes from section 54A of the Sindh Sales Tax on Services Act, 2011. The detail is in the **Sindh Sales Tax Special Procedure (Online Integration of Business) Rules, 2022**, notified on 21 February 2022. SRB replaced the rules' schedule by a notification of 30 June 2026, in force from **1 July 2026**. It now lists restaurants that are:",
         },
         {
           type: "list",
           ordered: true,
           items: [
-            "restaurants located in hotels",
-            "restaurants that are franchisers or franchisees",
-            "restaurants with more than one branch in Sindh",
-            "restaurant outlets in air-conditioned shopping malls",
-            "restaurants selling through an online marketplace",
-            "restaurants whose turnover in the previous 12 tax periods was more than **Rs 5 million**",
+            "located in hotels, motels or guest houses",
+            "franchisers or franchisees",
+            "running more than one branch in Sindh",
+            "located in air-conditioned shopping malls",
+            "over **Rs 5 million** in turnover in the previous 12 tax periods",
           ],
         },
         {
           type: "p",
-          text: "Rule 3 makes them integrate **all** their points of sale, including online ones. The rules gave 45 days from 21 February 2022. They do not set a separate period for a restaurant that joins the list later, so ask SRB if that is you.",
+          text: "The older schedule also listed restaurants selling through an online marketplace as a group of their own. That entry is gone from 1 July 2026; a restaurant in any of the five groups above still has to connect its online sales.",
+        },
+        {
+          type: "p",
+          text: "Rule 3 makes them integrate **all** their points of sale, including online ones, within **45 days** of when the duty to integrate is notified. (Before 1 July 2026 the 45 days ran from 21 February 2022.)",
         },
         {
           type: "list",
@@ -156,6 +163,7 @@ const guide: Guide = {
             "**What the bill must show:** business name, branch address, SRB registration number (SNTN), the POS ID, a sequential invoice number, date and time, the value, tax rate, tax, any discount, the POS service fee and the total, plus the **SRB invoice number**, the SRB-POS logo, a QR code and a line telling customers how to verify it.",
             "**A Rs 1 fee per invoice:** rule 5 adds a service fee of one rupee on every invoice from an integrated POS. You deposit it and show it in your return.",
             "**A notice at the door:** rule 7 says you must display at each branch that it is integrated with SRB.",
+            "**Your POS vendor must be SRB-registered:** since 1 July 2026, rule 8 says the vendor must be registered with SRB, have an address in Sindh on that registration, and show as Active on SRB's taxpayer list. The vendor must make sure the printed bill meets rule 6. A franchisee of a business based outside Pakistan can ask SRB to relax the Sindh-address condition.",
             "**Returns and exchanges:** handled with a credit note or supplementary invoice that refers to the original.",
           ],
         },
@@ -351,7 +359,7 @@ const guide: Guide = {
               "Restaurants that must integrate",
               "FBR's POS FAQs say all restaurants, snack bars and cafes",
               "Turnover of Rs 6 million or more in a year",
-              "The six groups in the rules' schedule, including turnover over Rs 5 million",
+              "The five groups in the rules' schedule, including turnover over Rs 5 million",
               "Every restaurant, hotel and similar food business",
             ],
             ["Restaurant rate, card or QR", "Islamabad: 5%", "8%", "8%", "6%"],
@@ -400,7 +408,7 @@ const guide: Guide = {
           type: "note",
           tone: "info",
           title: "In the news: an FBR proposal for service providers",
-          text: "Profit (Pakistan Today) reported on 11 March 2026 that FBR had issued a **draft** notification, SRO 288(I)/2026, to bring service providers into its own POS and e-invoicing system, and that provincial authorities including SRB objected because many of those services already report to them. The report describes it only as a draft. Check its status with your tax adviser.",
+          text: "Profit (Pakistan Today) reported on 11 March 2026 that FBR had issued a **draft** notification, SRO 288(I)/2026, to bring service providers into its own POS and e-invoicing system, and that provincial authorities including SRB objected because many of those services already report to them. FBR's own site shows the notice of 18 February 2026 as a draft, and on 19 December 2026 we did not find a final version there. Check its status with your tax adviser.",
         },
       ],
     },
@@ -415,6 +423,7 @@ const guide: Guide = {
             "Check whether your turnover, location or format puts you on the list. Do not assume a small-restaurant exemption applies until you have checked every condition.",
             "Register or e-enrol with the authority, and register **every** till, including online ordering.",
             "Ask your POS vendor to show the authority's invoice number and QR code on a **live receipt** from a real customer, not a demo slide.",
+            "In Sindh, check that your POS vendor is registered with SRB and Active on its taxpayer list.",
             "Set the right rate for cash and for card, wallet and QR payments. In Punjab, Sindh and KP these differ.",
             "In Punjab, put up your Raast QR code at the counter.",
             "Agree with your vendor what happens when the internet drops, and who reports the fault.",
@@ -460,11 +469,11 @@ const guide: Guide = {
     },
     {
       q: "Which restaurants in Sindh must integrate with SRB?",
-      a: "Those in the schedule of the Online Integration of Business Rules, 2022: restaurants in hotels, franchise restaurants, those with more than one branch in Sindh, those in air-conditioned malls, those selling through online marketplaces, and those with turnover over Rs 5 million in the previous 12 tax periods.",
+      a: "Those in the schedule of the Online Integration of Business Rules, 2022, as replaced from 1 July 2026: restaurants in hotels, motels or guest houses, franchise restaurants, those with more than one branch in Sindh, those in air-conditioned malls, and those with turnover over Rs 5 million in the previous 12 tax periods.",
     },
     {
       q: "What is the sales tax on a restaurant bill paid by card?",
-      a: "In the authorities' own compilations checked on 20 November 2026: 8% in Punjab, 8% in Sindh, 6% in Khyber Pakhtunkhwa and 5% in Islamabad. Cash bills are 16% in Punjab and 15% in Sindh and Islamabad. Some official pages disagree, so confirm with the authority.",
+      a: "In the authorities' own compilations checked on 19 December 2026: 8% in Punjab, 8% in Sindh, 6% in Khyber Pakhtunkhwa and 5% in Islamabad. Cash bills are 16% in Punjab and 15% in Sindh and Islamabad. Some official pages disagree, so confirm with the authority.",
     },
     {
       q: "How does a customer check a PRA or SRB receipt?",
@@ -505,8 +514,14 @@ const guide: Guide = {
     },
     {
       label:
-        "Sindh Sales Tax Special Procedure (Online Integration of Business) Rules, 2022, updated up to 1 July 2024",
+        "Sindh Sales Tax Special Procedure (Online Integration of Business) Rules, 2022, updated up to 1 July 2024 (rules 5, 6, 7, 14)",
       url: "https://www.srb.gos.pk/srb/wp-content/uploads/2024/09/Sindh-Sales-Tax-Special-Procedure-Online-Integration-of-Business-Rules-2022-updated-upto-1st-July-2024-EOE.pdf",
+      publisher: "Sindh Revenue Board",
+    },
+    {
+      label:
+        "Notification No. SRB-3-4/25/2026 (30 June 2026, in force 1 July 2026): new Schedule, rule 3 timing and rule 8 on POS vendors",
+      url: "https://www.srb.gos.pk/srb/wp-content/uploads/2026/07/NOTIFICATION-SRB-25.pdf",
       publisher: "Sindh Revenue Board",
     },
     {
@@ -553,6 +568,12 @@ const guide: Guide = {
     },
     {
       label:
+        "Draft S.R.O. 288(I)/2026: proposed Income Tax Rules on online integration of businesses (18 February 2026)",
+      url: "https://download1.fbr.gov.pk/SROs/2026218112270512SRO288dated18.02.2026.pdf",
+      publisher: "FBR",
+    },
+    {
+      label:
         "News: Provincial tax authorities oppose FBR's move to link service providers to federal POS e-invoicing system (11 March 2026)",
       url: "https://profit.pakistantoday.com.pk/2026/03/11/provincial-tax-authorities-oppose-fbrs-move-to-link-service-providers-to-federal-pos-e-invoicing-system",
       publisher: "Profit by Pakistan Today (news)",
@@ -563,7 +584,7 @@ const guide: Guide = {
       publisher: "ARY News (news)",
     },
   ],
-  checked: "20 November 2026",
+  checked: "19 December 2026",
   links: [
     {
       label: "FBR POS integration guide",
@@ -609,7 +630,7 @@ const guide: Guide = {
     "restaurant-food-cost",
   ],
   datePublished: "2026-11-20",
-  dateModified: "2026-11-20",
+  dateModified: "2026-12-19",
   og: {
     eyebrow: "Guide · PRA and SRB POS integration",
     title: "PRA and SRB e-invoicing for restaurants, explained.",

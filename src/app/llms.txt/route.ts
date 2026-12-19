@@ -164,6 +164,7 @@ ${COMPARISONS.map((c) => link(c.label, `/compare/${c.slug}`, c.blurb)).join("\n"
 ${link("Blog", "/guides", "Plain guides and product news for shop and restaurant owners, newest first")}
 ${link("Full text of every post", "/llms-full.txt", "All blog posts as one Markdown file")}
 ${link("RSS feed", "/feed.xml", "New posts as they are published")}
+${link("Glossary", "/guides/glossary", "Plain meanings of khata, KOT, KDS, FBR POS integration, PRA, SRB, COD and other terms")}
 ${POSTS_BY_DATE.map((g) => link(g.title, `/guides/${g.slug}`, g.summary)).join("\n")}
 
 ## Free tools
@@ -195,7 +196,7 @@ ${link("Delete your account", "/delete-account", "How to request account and dat
 ## Optional
 
 - [Merchant app](${siteConfig.dashboardUrl}): the logged-in application (not public)
-- [Sign up](${siteConfig.signupUrl}): start the free Light plan
+- [Sign up](${siteConfig.signupUrl}): start the 14-day free trial
 `);
 }
 

@@ -11,6 +11,7 @@ import {
   PillBadge,
 } from "@/components/design/primitives";
 import { NextStep } from "@/components/shared/NextStep";
+import { AtAGlance } from "@/components/marketing/AtAGlance";
 import { brand } from "@/lib/config/brand";
 import { legal, siteConfig } from "@/lib/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -138,6 +139,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </ul>
         </div>
       </section>
+
+      <AtAGlance />
 
       {/* ── CTA ─────────────────────────────────────────────────────── */}
       <section className="px-4 pb-[clamp(64px,10vw,110px)] sm:px-7 md:px-10">
