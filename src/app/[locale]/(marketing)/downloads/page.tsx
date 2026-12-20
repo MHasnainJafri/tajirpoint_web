@@ -31,8 +31,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   return buildMetadata({
-    title: `Download ${BRAND_NAME} POS for Windows, Mac and Android`,
-    description: `Download the ${BRAND_NAME} POS desktop app for Windows and Mac, and see every phone and tablet app: Order Desk, Kitchen, Waiter, Packer, Order Board, Rider and the owner's Business app.`,
+    title: "POS Software Download for PC, Mac & Android",
+    description: `Download the ${BRAND_NAME} POS software for PC (Windows and Mac), free to install with a 14-day free trial, and see every phone and tablet app: Order Desk, Kitchen, Waiter, Packer, Order Board, Rider and the owner's Business app.`,
     path: DOWNLOADS_PATH,
     locale,
   });
@@ -41,7 +41,7 @@ export async function generateMetadata({
 const FAQS = [
   {
     q: "Is the download free?",
-    a: `Yes. The apps are free to download and install. You sign in with your ${BRAND_NAME} account, and what you can use follows your plan.`,
+    a: `Yes. The apps are free to download and install. You sign in with your ${BRAND_NAME} account: a new account starts with a 14-day free trial, and after that what you can use follows your plan.`,
   },
   {
     q: "Do I need a separate login for each app?",

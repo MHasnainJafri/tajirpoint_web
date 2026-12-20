@@ -12,6 +12,7 @@ import whatsNewDecember2026 from "./whats-new-december-2026";
 import loadSheddingPos from "./load-shedding-pos";
 import kiryanaStoreSoftware from "./kiryana-store-software";
 import vanSalesDistribution from "./van-sales-distribution";
+import whatIsAPosSystem from "./what-is-a-pos-system";
 import { TOPICS, topicForCategory, type Topic } from "./topics";
 import { URDU_GUIDES } from "./i18n/ur";
 
@@ -21,6 +22,7 @@ export { TOPICS, getTopic, topicPath, type Topic } from "./topics";
 /** Every guide, in the order the hub lists them. */
 export const GUIDES: readonly Guide[] = [
   bestPosSoftwarePakistan,
+  whatIsAPosSystem,
   fbrPosIntegration,
   praSrbPosIntegration,
   chooseRestaurantPos,
