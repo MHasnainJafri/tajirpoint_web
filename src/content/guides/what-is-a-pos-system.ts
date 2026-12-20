@@ -62,34 +62,26 @@ const guide: Guide = {
         {
           type: "table",
           caption: "What a POS system does, and what it replaces",
-          head: ["Job", "What the POS does", "What it replaces"],
+          head: ["What the POS does", "What it replaces"],
           rows: [
             [
-              "Billing",
-              "Adds items by barcode, search or button, works out tax and discounts, prints or sends the receipt",
+              "Billing: adds items by barcode, search or button, works out tax and discounts, prints or sends the receipt",
               "Hand-written bills, a calculator",
             ],
             [
-              "Stock",
-              "Takes each item off stock as you sell, warns before you run out",
+              "Stock: takes each item off stock as you sell, warns before you run out",
               "Counting shelves, a stock register",
             ],
-            ["Credit", "Records who owes what, with a limit per customer", "The paper khata"],
+            ["Credit: records who owes what, with a limit per customer", "The paper khata"],
             [
-              "Payments",
-              "Splits cash, card and wallet payments, shows what each till should hold",
+              "Payments: splits cash, card and wallet payments, shows what each till should hold",
               "Counting the drawer and guessing",
             ],
             [
-              "Reports",
-              "Shows sales, best sellers and profit by day, shift or branch",
+              "Reports: shows sales, best sellers and profit by day, shift or branch",
               "Adding up bills at night, Excel",
             ],
-            [
-              "Staff",
-              "Gives each cashier their own login and records voids and discounts",
-              "Trust",
-            ],
+            ["Staff: gives each cashier their own login and records voids and discounts", "Trust"],
           ],
         },
         {
