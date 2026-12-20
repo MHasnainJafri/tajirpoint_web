@@ -18,7 +18,7 @@ export const INVENTORY_COPY: Localized<FeaturePageCopy> = {
     meta: {
       title: "Inventory Management Software for Shops & Kitchens",
       description:
-        "Inventory software that updates as you sell: stock per shop and warehouse, cartons to pieces, batches and expiry, counts, transfers and reorder alerts.",
+        "Inventory software that updates as you sell: stock per shop and warehouse, cartons to pieces, recipes for restaurants, batches and expiry, counts, transfers and reorder alerts.",
     },
     breadcrumb: "Inventory",
     badge: "Inventory",
@@ -73,7 +73,7 @@ export const INVENTORY_COPY: Localized<FeaturePageCopy> = {
           "The shop till keeps selling offline, and the stock catches up as soon as it syncs. Nothing is counted twice.",
       },
       {
-        question: "How does it work for a restaurant kitchen?",
+        question: "Can I use it as restaurant inventory management software?",
         answer:
           "Each dish has a recipe, so selling it deducts the ingredients. Prep batches, waste entries and kitchen counts keep the numbers honest, and short-life items like chicken get an alert hours before they expire.",
       },

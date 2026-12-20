@@ -27,7 +27,7 @@ const page: IndustryPage = {
   summary:
     "Restaurant POS for Pakistan: deals and meal upgrades, your own delivery website with no commission, Urdu kitchen tickets, riders and offline tills.",
   seo: {
-    title: "Restaurant POS in Pakistan",
+    title: "Restaurant POS Software in Pakistan",
     description: `Restaurant POS software for Pakistan: deals and combos, your own online order website with cash on delivery and no commission, Urdu kitchen tickets, riders and tills that keep working offline.`,
     keywords: [
       "restaurant pos pakistan",

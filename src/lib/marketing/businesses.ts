@@ -316,12 +316,15 @@ const restaurants: Business = {
   },
   contactLabel: "Restaurant / Food",
   seo: {
-    title: "Restaurant POS with KDS, Waiter App & Delivery",
+    title: "Restaurant POS Software with KDS, Waiter App & Delivery",
     description:
-      "Restaurant POS for dine-in, takeaway and delivery: tables, kitchen display (KDS), a waiter app, your own online order page and a rider app.",
+      "Restaurant POS software for dine-in, takeaway and delivery: tables, kitchen display (KDS), a waiter app, recipe stock, your own online order page and a rider app.",
     keywords: [
       "restaurant POS",
+      "restaurant POS software",
       "restaurant POS system",
+      "restaurant point of sale software",
+      "restaurant inventory management software",
       "takeaway POS",
       "kitchen display system",
       "KDS",
@@ -546,6 +549,14 @@ const restaurants: Business = {
     {
       q: "Can I take online orders without paying commission to an app?",
       a: "Yes. The online order page is your own link that you share with your customers. It is included on the Shop plan and above.",
+    },
+    {
+      q: "Is this restaurant point of sale software or a full restaurant system?",
+      a: `Both. ${BRAND_NAME} is the restaurant point of sale software at the counter, and the same system runs the kitchen display, the waiter app, online orders, riders and the day-end reports. You do not need a separate app for each job.`,
+    },
+    {
+      q: "Does it work as restaurant inventory management software?",
+      a: "Yes. Each dish has a recipe, so selling it deducts the ingredients. Purchases, prep batches, waste entries and kitchen counts keep restaurant stock honest, and you see what the kitchen used by day and by branch.",
     },
   ],
   cta: {

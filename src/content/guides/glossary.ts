@@ -129,7 +129,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     term: "POS (point of sale)",
     definition:
       "The system at the counter where you ring up a sale and take payment. Most POS software also keeps stock, customers, staff and reports.",
-    guide: "best-pos-software-pakistan",
+    guide: "what-is-a-pos-system",
   },
   {
     id: "pra",
