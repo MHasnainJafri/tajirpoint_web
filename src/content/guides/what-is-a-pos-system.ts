@@ -225,7 +225,7 @@ const guide: Guide = {
     },
     {
       q: "Can I use a POS system on my phone?",
-      a: "Yes. Many POS systems, including Tajir Point, have Android apps for billing, taking orders and checking sales.",
+      a: `Yes. Many POS systems, including ${BRAND_NAME}, have Android apps for billing, taking orders and checking sales.`,
     },
     {
       q: `Can I try ${BRAND_NAME} before paying?`,
@@ -234,7 +234,7 @@ const guide: Guide = {
   ],
   links: [
     {
-      label: "Tajir Point POS in Pakistan",
+      label: `${BRAND_NAME} POS in Pakistan`,
       href: "/pk",
       note: "Urdu, khata and offline billing for Pakistani shops",
     },

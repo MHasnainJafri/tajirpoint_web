@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "@/lib/config/brand";
+
 /**
  * Blog categories (19 Dec 2026). Each post's free-text `category` label maps to
  * one topic; the topic has its own page at /guides/category/<slug>.
@@ -59,10 +61,9 @@ export const TOPICS: readonly Topic[] = [
   {
     slug: "product-news",
     name: "Product news",
-    intro: "What changed in Tajir Point this month, in plain words.",
-    seoTitle: "Tajir Point Product News and Updates",
-    seoDescription:
-      "Tajir Point product news: new features for shops and restaurants each month, who they are for and how to switch them on, written in plain words.",
+    intro: `What changed in ${BRAND_NAME} this month, in plain words.`,
+    seoTitle: `${BRAND_NAME} Product News and Updates`,
+    seoDescription: `${BRAND_NAME} product news: new features for shops and restaurants each month, who they are for and how to switch them on, written in plain words.`,
     categories: ["Product news"],
   },
 ];

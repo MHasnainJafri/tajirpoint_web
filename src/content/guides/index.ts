@@ -1,4 +1,5 @@
 import type { Guide, GuideBlock } from "./types";
+import { BRAND_NAME } from "@/lib/config/brand";
 import fbrPosIntegration from "./fbr-pos-integration";
 import digitalKhata from "./digital-khata";
 import chooseRestaurantPos from "./choose-restaurant-pos";
@@ -156,7 +157,7 @@ export function withBlogAlternates<T extends { alternates?: unknown }>(
     alternates: {
       ...alt,
       types: {
-        "application/rss+xml": [{ url: "/feed.xml", title: "Tajir Point blog" }],
+        "application/rss+xml": [{ url: "/feed.xml", title: `${BRAND_NAME} blog` }],
         ...(markdownPath ? { "text/markdown": markdownPath } : {}),
       },
     },
