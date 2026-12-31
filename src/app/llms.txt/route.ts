@@ -112,7 +112,7 @@ ${link("Home", "/", `Product overview — what ${BRAND_NAME} does and who it is 
 ${link("Pricing", "/pricing", pricing)}
 ${link("Book a demo", "/book-demo", "Book a free demo; optional free data migration from your old POS")}
 ${link("Get a call back", "/get-a-call", "Leave a business name and phone number; the team calls within one working day")}
-${link("Download", "/downloads", `The ${BRAND_NAME} POS desktop app for Windows and Mac, and the Android apps (POS, Business, Order Desk, Kitchen, Waiter, Packer, Order Board, Rider)`)}
+${link("Download", "/downloads", `The ${BRAND_NAME} POS desktop app for Windows and Mac, and the Android apps on Google Play (POS, Business, Order Desk, Kitchen, Waiter, Packer, Order Board, Rider)`)}
 ${link("Businesses", "/business", `Every business type ${BRAND_NAME} is set up for`)}
 ${link("Add-ons", "/extensions", "Optional add-ons (extensions) that add features per shop, with status and price")}
 ${link("About", "/about", `Who builds ${BRAND_NAME}`)}

@@ -193,10 +193,9 @@ const OURS = {
   legalUrl: "https://tajirpoint.com",
   city: "Islamabad",
   founded: "2025-03" as string | undefined,
-  // Empty until the Play listing is public: com.tajirpoint.pos is on internal
-  // testing, so its store page 404s for visitors (SEO audit 4 Nov 2026). Put
-  // https://play.google.com/store/apps/details?id=com.tajirpoint.pos back then.
-  androidAppUrl: "",
+  // The POS app's public listing (opened as a visitor on 31 Dec 2026). The
+  // other apps' links are in src/lib/marketing/downloads.ts.
+  androidAppUrl: "https://play.google.com/store/apps/details?id=com.tajirpoint.pos",
   apiEnvPrefix: "TAJIR",
 };
 

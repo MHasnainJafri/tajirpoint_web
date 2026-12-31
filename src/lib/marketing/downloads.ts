@@ -12,13 +12,17 @@
  *    below (version, date, file names, sizes) and release the site.
  *  - Android apps go to Google Play. Put an app's store link in `play` once
  *    its listing is PUBLIC (an internal-testing listing 404s for visitors);
- *    until then the page says "Coming to Google Play".
+ *    until then the page says "Coming to Google Play". All eight were public
+ *    on 31 Dec 2026; Store and Go were not, so they are not listed here.
  *  - Only our own build (Tajir Point) has downloads. Another brand's build
  *    leaves /downloads out (src/lib/config/pages.ts) until it has its own.
  */
 
 /** Where the installers are served from (nginx on the Tajir Point server). */
 const FILES = "https://updates.tajirpoint.com/downloads/desktop";
+
+/** A Google Play listing, by package name. */
+const PLAY = "https://play.google.com/store/apps/details?id=";
 
 export type DesktopOs = "windows" | "mac";
 
@@ -115,7 +119,7 @@ export const MOBILE_APPS: MobileApp[] = [
     icon: "pos",
     audience: "all",
     androidId: "com.tajirpoint.pos",
-    play: "",
+    play: `${PLAY}com.tajirpoint.pos`,
   },
   {
     id: "business",
@@ -125,7 +129,7 @@ export const MOBILE_APPS: MobileApp[] = [
     icon: "chart",
     audience: "all",
     androidId: "com.tajirpoint.business",
-    play: "",
+    play: `${PLAY}com.tajirpoint.business`,
   },
   {
     id: "orderdesk",
@@ -135,7 +139,7 @@ export const MOBILE_APPS: MobileApp[] = [
     icon: "alarmpct",
     audience: "restaurants",
     androidId: "com.tajirpoint.orderdesk",
-    play: "",
+    play: `${PLAY}com.tajirpoint.orderdesk`,
   },
   {
     id: "kitchen",
@@ -145,7 +149,7 @@ export const MOBILE_APPS: MobileApp[] = [
     icon: "restaurant",
     audience: "restaurants",
     androidId: "com.tajirpoint.kitchen",
-    play: "",
+    play: `${PLAY}com.tajirpoint.kitchen`,
   },
   {
     id: "waiter",
@@ -155,7 +159,7 @@ export const MOBILE_APPS: MobileApp[] = [
     icon: "users",
     audience: "restaurants",
     androidId: "com.tajirpoint.waiter",
-    play: "",
+    play: `${PLAY}com.tajirpoint.waiter`,
   },
   {
     id: "packer",
@@ -165,7 +169,7 @@ export const MOBILE_APPS: MobileApp[] = [
     icon: "package",
     audience: "restaurants",
     androidId: "com.tajirpoint.packer",
-    play: "",
+    play: `${PLAY}com.tajirpoint.packer`,
   },
   {
     id: "orderboard",
@@ -175,7 +179,7 @@ export const MOBILE_APPS: MobileApp[] = [
     icon: "monitor",
     audience: "restaurants",
     androidId: "com.tajirpoint.orderboard",
-    play: "",
+    play: `${PLAY}com.tajirpoint.orderboard`,
   },
   {
     id: "rider",
@@ -185,7 +189,7 @@ export const MOBILE_APPS: MobileApp[] = [
     icon: "scooter",
     audience: "all",
     androidId: "com.tajirpoint.rider",
-    play: "",
+    play: `${PLAY}com.tajirpoint.rider`,
   },
 ];
 

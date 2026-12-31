@@ -32,7 +32,7 @@ export async function generateMetadata({
   const { locale } = await params;
   return buildMetadata({
     title: "POS Software Download for PC, Mac & Android",
-    description: `Download the ${BRAND_NAME} POS software for PC (Windows and Mac), free to install with a 14-day free trial, and see every phone and tablet app: Order Desk, Kitchen, Waiter, Packer, Order Board, Rider and the owner's Business app.`,
+    description: `Download the ${BRAND_NAME} POS software for PC (Windows and Mac), free to install with a 14-day free trial, and get the phone and tablet apps on Google Play: Order Desk, Kitchen, Waiter, Packer, Order Board, Rider and the owner's Business app.`,
     path: DOWNLOADS_PATH,
     locale,
   });
@@ -60,8 +60,8 @@ const FAQS = [
     a: "Download the newest version from this page and install it over the old one. Your login and settings stay.",
   },
   {
-    q: "When will the Android apps be on Google Play?",
-    a: "They are being published now. Until then, message us on WhatsApp and we will send you the app for your phone or tablet.",
+    q: "Are the Android apps on Google Play?",
+    a: `Yes, and they are free to install. Press Get it on Google Play next to the app you need on this page. On Google Play the names start with ${brand.playName}, and the developer is ${BRAND_NAME}.`,
   },
   {
     q: "Is there an iPhone or iPad app?",
@@ -240,12 +240,12 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
             </h2>
             <p className="mt-3 text-[15px] leading-[1.65] text-[var(--color-body)]">
               Each Android app does one job, so staff only see their own work. They run on phones,
-              tablets and Android POS terminals with a built-in printer, and are coming to Google
-              Play.
+              tablets and Android POS terminals with a built-in printer. Install them free from
+              Google Play and sign in with your {BRAND_NAME} login.
               {whatsapp && (
                 <>
                   {" "}
-                  Need one today?{" "}
+                  No Google Play on your POS terminal?{" "}
                   <a
                     href={whatsapp}
                     target="_blank"
@@ -254,7 +254,7 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
                   >
                     Message us on WhatsApp
                   </a>{" "}
-                  and we will send it to you.
+                  and we will send you the app.
                 </>
               )}
             </p>
@@ -443,6 +443,7 @@ function AppGroup({ title, sub, apps }: { title: string; sub?: string; apps: Mob
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] bg-[#0A0A0A] px-4 py-2 text-[13.5px] font-bold text-white"
                 >
                   <PlayMark /> Get it on Google Play
+                  <span className="sr-only">: {a.name}</span>
                 </a>
               ) : (
                 <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-surface)] px-3 py-[6px] text-[12.5px] font-semibold text-[var(--color-ink-3)]">
