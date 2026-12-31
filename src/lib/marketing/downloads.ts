@@ -12,8 +12,9 @@
  *    below (version, date, file names, sizes) and release the site.
  *  - Android apps go to Google Play. Put an app's store link in `play` once
  *    its listing is PUBLIC (an internal-testing listing 404s for visitors);
- *    until then the page says "Coming to Google Play". All eight were public
- *    on 31 Dec 2026; Store and Go were not, so they are not listed here.
+ *    until then the page says "Coming to Google Play". All nine were public
+ *    on 31 Dec 2026; Store and Distribution were not, so they are not listed.
+ *  - The footer lists every app here that has a `play` link.
  *  - Only our own build (Tajir Point) has downloads. Another brand's build
  *    leaves /downloads out (src/lib/config/pages.ts) until it has its own.
  */
@@ -122,6 +123,16 @@ export const MOBILE_APPS: MobileApp[] = [
     play: `${PLAY}com.tajirpoint.pos`,
   },
   {
+    id: "go",
+    name: "Tajir Point Go",
+    who: "Small shop",
+    line: "A simple shop app for one phone, in English or Urdu. Make bills, scan barcodes, keep stock and credit (khata), and print price labels. Keeps selling when the internet is down.",
+    icon: "package",
+    audience: "all",
+    androidId: "com.tajirpoint.go",
+    play: `${PLAY}com.tajirpoint.go`,
+  },
+  {
     id: "business",
     name: "Tajir Point Business",
     who: "Owner · manager",
@@ -218,8 +229,9 @@ export const SETUPS = [
   {
     id: "shop",
     title: "Shops and every other business",
-    body: "Retail, grocery, pharmacy, salons, distributors and more need just two apps, plus the back office in any browser.",
+    body: "Retail, grocery, pharmacy, salons, distributors and more need just two apps, plus the back office in any browser. A small shop can start with Tajir Point Go on one phone.",
     items: [
+      { app: "Tajir Point Go", where: "One phone, for a small shop without a computer" },
       {
         app: "Tajir Point POS",
         where: "Counter PC or laptop (Windows or Mac), or an Android phone or till",

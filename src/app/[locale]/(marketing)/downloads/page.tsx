@@ -18,6 +18,7 @@ import {
   SETUPS,
   type MobileApp,
 } from "@/lib/marketing/downloads";
+import { PlayMark } from "@/components/marketing/PlayMark";
 import { BRAND_APP_HOST, BRAND_NAME, brand } from "@/lib/config/brand";
 import { assertPageShown } from "@/lib/config/pages";
 import { siteConfig } from "@/lib/config/site";
@@ -61,7 +62,7 @@ const FAQS = [
   },
   {
     q: "Are the Android apps on Google Play?",
-    a: `Yes, and they are free to install. Press Get it on Google Play next to the app you need on this page. On Google Play the names start with ${brand.playName}, and the developer is ${BRAND_NAME}.`,
+    a: `Yes, and they are free to install. Press Get it on Google Play next to the app you need on this page. On Google Play the developer of all of them is ${BRAND_NAME}.`,
   },
   {
     q: "Is there an iPhone or iPad app?",
@@ -455,13 +456,5 @@ function AppGroup({ title, sub, apps }: { title: string; sub?: string; apps: Mob
         ))}
       </ul>
     </div>
-  );
-}
-
-function PlayMark() {
-  return (
-    <svg viewBox="0 0 24 24" width={15} height={15} aria-hidden="true" fill="currentColor">
-      <path d="M4.2 2.3a1 1 0 0 0-.5.9v17.6a1 1 0 0 0 .5.9l9.4-9.7-9.4-9.7zm10.7 8.4 2.9-3-9.1-5.2 6.2 8.2zm0 2.6-6.2 8.2 9.1-5.2-2.9-3zm1.3-1.3 3.3-1.9c.7-.4.7-1.4 0-1.8l-3.3-1.9-2 2.8 2 2.8z" />
-    </svg>
   );
 }

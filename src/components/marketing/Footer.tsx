@@ -6,7 +6,7 @@ import { BUSINESSES, businessLabel } from "@/lib/marketing/businesses";
 import { legal } from "@/lib/config/site";
 import { brand } from "@/lib/config/brand";
 import { isPageShown } from "@/lib/config/pages";
-import { DOWNLOADS_PATH } from "@/lib/marketing/downloads";
+import { DOWNLOADS_PATH, MOBILE_APPS } from "@/lib/marketing/downloads";
 import { uxCopy } from "@/content/ux/copy";
 import { COMPARE_LABEL } from "@/content/compare/label";
 import {
@@ -19,6 +19,7 @@ import {
 import { guidesNavLabel } from "@/content/guides/labels";
 import { FREE_TOOLS_LABEL } from "@/content/tools/tools";
 import { EXTRA_FOOTER_LINKS, footerLabel } from "@/content/extras/footer-links";
+import { PlayMark } from "@/components/marketing/PlayMark";
 import { RegionLinks } from "@/components/marketing/RegionLinks";
 
 /**
@@ -106,6 +107,23 @@ export function Footer() {
                 Best POS in Pakistan
               </FooterLink>
             )}
+          </FooterColumn>
+        )}
+
+        {isPageShown(DOWNLOADS_PATH) && (
+          <FooterColumn heading={t("getApps")}>
+            {MOBILE_APPS.filter((a) => a.play).map((a) => (
+              <a
+                key={a.id}
+                href={a.play}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${TAP} inline-flex items-center gap-[7px] text-[var(--color-ink-3)] transition-colors hover:text-[var(--color-ink)]`}
+              >
+                <PlayMark size={12} />
+                <span dir="ltr">{a.name}</span>
+              </a>
+            ))}
           </FooterColumn>
         )}
 
