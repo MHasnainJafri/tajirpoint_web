@@ -51,8 +51,12 @@ function summary(): string {
     return `> ${BRAND_NAME} is a point-of-sale and back-office system for shops, restaurants,
 > pharmacies, distributors and other small and medium businesses — POS,
 > inventory, khata (customer and supplier credit), purchasing, staff, online
-> ordering and delivery, in English, Urdu and Arabic. Shop and
-> Business are the paid plans.
+> ordering and delivery, in English, Urdu and Arabic. In Pakistan, a month, shops
+> pay Rs 2,500 (Shop, 1 branch), Rs 6,000 (Business, 2 branches) or Rs 10,000
+> (Business Pro, 4 branches). Restaurants pay Rs 3,000 (Basic, 1 branch),
+> Rs 6,000 (Standard, 2 branches) or Rs 15,000 (Pro, 4 branches). A website is
+> Rs 1,500 extra on Shop and Rs 2,000 on Restaurant Basic and Standard. Five or
+> more branches: contact us for a price.
 
 ${BRAND_NAME} keeps selling while offline and syncs when the connection returns.
 It runs in the browser, as a Windows and Mac desktop app and on Android. Switching from

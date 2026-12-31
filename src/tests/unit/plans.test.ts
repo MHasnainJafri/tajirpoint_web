@@ -12,6 +12,9 @@ import {
   planPriceLabel,
   planSummary,
   pkrAmount,
+  regionalLabels,
+  restaurantPlans,
+  retailPlans,
   type MarketingPlan,
 } from "@/lib/api/plans";
 
@@ -246,5 +249,50 @@ describe("PKR prices (TP-491)", () => {
     expect(pricing?.plans[0]?.pkr_monthly_price).toBeUndefined();
     expect(pricing?.plans[1]?.pkr_monthly_price).toBe("4500.0000");
     vi.restoreAllMocks();
+  });
+});
+
+describe("the price list of 30 Dec 2026", () => {
+  const plan = (over: Partial<MarketingPlan>): MarketingPlan => ({
+    id: "x",
+    name: "Shop",
+    tier: "basic",
+    tagline: "",
+    price: "$29",
+    price_amount: "29",
+    currency_code: "USD",
+    annual_price: "290",
+    is_priced: true,
+    bullets: [],
+    cta: "",
+    highlighted: false,
+    audience: "shop",
+    card_checkout: true,
+    ...over,
+  });
+  const cafe = plan({
+    name: "Restaurant Basic",
+    price: "$39",
+    audience: "food",
+    card_checkout: false,
+    regional_prices: { low: "19", gulf: "39", high: "49" },
+  });
+  const old = plan({ name: "Enterprise", audience: undefined, card_checkout: undefined });
+
+  it("keeps restaurant plans and shop plans apart", () => {
+    expect(retailPlans([plan({}), cafe, old]).map((p) => p.name)).toEqual(["Shop", "Enterprise"]);
+    expect(restaurantPlans([plan({}), cafe, old]).map((p) => p.name)).toEqual(["Restaurant Basic"]);
+    expect(restaurantPlans(null)).toEqual([]);
+  });
+
+  it("shows a country's own price only where no card can buy the plan", () => {
+    expect(regionalLabels(cafe)).toEqual({ low: "$19", gulf: "$39", high: "$49" });
+    expect(regionalLabels(plan({ regional_prices: { high: "39" } }))).toBeNull();
+    expect(regionalLabels(old)).toBeNull();
+  });
+
+  it("never quotes one dollar price for a plan that has several", () => {
+    expect(planSummary([plan({}), cafe])).toBe("Shop $29/month");
+    expect(planSummary([cafe])).toBeNull();
   });
 });

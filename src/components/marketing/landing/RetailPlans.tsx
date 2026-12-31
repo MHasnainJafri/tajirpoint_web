@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PlanCards } from "./PlanCards";
 import { getPlanLabels } from "./planLabels";
-import { getPricing } from "@/lib/api/plans";
+import { getPricing, retailPlans } from "@/lib/api/plans";
 import { localizePlans } from "@/content/i18n/plans";
 import { siteConfig } from "@/lib/config/site";
 
@@ -27,7 +27,7 @@ export async function RetailPlans({
     getPlanLabels(),
     getPricing(),
   ]);
-  const plans = pricing ? localizePlans(pricing.plans, locale ?? current) : null;
+  const plans = pricing ? localizePlans(retailPlans(pricing.plans), locale ?? current) : null;
   if (!plans) return null;
 
   return (

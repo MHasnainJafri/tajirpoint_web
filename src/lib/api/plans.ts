@@ -52,11 +52,26 @@ const PlanSchema = z.object({
       products: z.number().nullish(),
       orders_per_day: z.number().nullish(),
       warehouses: z.number().nullish(),
+      /** Tills, all branches together. Absent from a backend before 30 Dec 2026. */
+      registers: z.number().nullish(),
+      kitchen_screens: z.number().nullish(),
+      /** Average bills a day the price covers. It never stops a till. */
+      bills_per_day: z.number().nullish(),
     })
     .nullish(),
   extensions_restricted: z.boolean().nullish(),
   /** What this plan does NOT include (Light only). */
   not_included: z.array(z.string()).nullish(),
+
+  /** "food" (restaurants and cafes), "shop", or "" for every business. */
+  audience: z.string().nullish(),
+  /** False: sold by rupee invoice only. Abroad the price is a quote. */
+  card_checkout: z.boolean().nullish(),
+  /** USD a month by group of countries, for a plan no card can buy yet. */
+  regional_prices: z
+    .object({ low: z.string(), gulf: z.string(), high: z.string() })
+    .partial()
+    .nullish(),
 
   // ── PKR prices (TP-491). Sent only when the owner has set a PKR price above
   //    zero, never on a contact-sales row. Shown next to USD to visitors in
@@ -199,6 +214,30 @@ export async function getPricing(): Promise<MarketingPricing | null> {
   }
 }
 
+/**
+ * The plans for the "Shops and retail" cards. Restaurant plans have their own
+ * section on every page that shows these, so they are not cards here as well.
+ */
+export function retailPlans(plans: MarketingPlan[]): MarketingPlan[] {
+  return plans.filter((p) => p.audience !== "food");
+}
+
+/** The restaurant plans, smallest first. Empty on a backend without them. */
+export function restaurantPlans(plans: MarketingPlan[] | null | undefined): MarketingPlan[] {
+  return (plans ?? []).filter((p) => p.audience === "food");
+}
+
+/** "$39" by group of countries, for a plan that is quoted abroad; else null. */
+export function regionalLabels(plan: MarketingPlan): RegionalLabels | null {
+  if (plan.card_checkout !== false || !plan.regional_prices) return null;
+  const label = (value: string | undefined) =>
+    Number(value) > 0 ? formatMoney(Number(value), "USD") : null;
+  const { low, gulf, high } = plan.regional_prices;
+  return { low: label(low), gulf: label(gulf), high: label(high) };
+}
+
+export type RegionalLabels = Record<"low" | "gulf" | "high", string | null>;
+
 /** Plans only. */
 export async function getPlans(): Promise<MarketingPlan[] | null> {
   return (await getPricing())?.plans ?? null;
@@ -212,10 +251,10 @@ export async function getPlans(): Promise<MarketingPlan[] | null> {
  * then fall back to wording that names no plan and quotes no price.
  */
 export function planSummary(plans: MarketingPlan[] | null | undefined): string | null {
-  if (!plans?.length) return null;
-  return plans
-    .map((p) => `${p.name} ${planPriceLabel(p)}${p.is_priced ? "/month" : ""}`)
-    .join(", ");
+  // A plan no card can buy has no one price to quote in dollars.
+  const sold = plans?.filter((p) => p.card_checkout !== false);
+  if (!sold?.length) return null;
+  return sold.map((p) => `${p.name} ${planPriceLabel(p)}${p.is_priced ? "/month" : ""}`).join(", ");
 }
 
 /** "Light, Shop, Business and Enterprise", from the API rows. */

@@ -518,7 +518,7 @@
     "pricing": {
       "eyebrow": "Pricing",
       "headline": "Simple, published POS pricing.",
-      "sub": "Shops and retail: pick Shop or Business, billed monthly or yearly in USD, cancel any time. Restaurants: one plan with full setup, maintenance and priority support.",
+      "sub": "Shops and retail: pick Shop, Business or Business Pro and add only what you need. Restaurants: Basic, Standard or Pro, by size. Cancel any time.",
       "basic": {
         "name": "14-day free trial",
         "who": "Everything in Business, free for 14 days",
@@ -564,19 +564,22 @@
         "title": "Compare plans",
         "feature": "Plan",
         "price": "Price",
-        "shops": "Shops",
+        "shops": "Branches",
         "users": "Staff logins",
         "products": "Products",
         "ordersPerDay": "Orders a day",
-        "warehouses": "Warehouses",
+        "warehouses": "Store rooms in each branch",
         "extensions": "Extensions",
         "unlimited": "Unlimited",
         "extRestricted": "Starter set",
-        "extAll": "All"
+        "extAll": "All",
+        "registers": "Tills, all branches together"
       },
       "jumpRetail": "Shops and retail",
       "jumpRestaurants": "Restaurants",
-      "plansNotePk": "In Pakistan, plans are billed in rupees and can be cancelled any time, with a 15-day refund window on payments."
+      "plansNotePk": "In Pakistan, plans are billed in rupees and can be cancelled any time, with a 15-day refund window on payments.",
+      "onRequest": "Price on request",
+      "contactUs": "Contact us"
     },
     "faq": {
       "headline": "Questions merchants ask us",
@@ -646,7 +649,7 @@
           "items": {
             "0": {
               "q": "Which plans are there?",
-              "a": "Shop ($29 a month, Rs 5,000 in Pakistan) for one small shop: POS, stock and khata. Business ($79 a month, Rs 15,000 in Pakistan) for several branches, with your own website and order page. Restaurants have their own plan with full setup and support. Enterprise is for chains and franchises."
+              "a": "Shops: Shop ($29 a month, Rs 2,500 in Pakistan) for one branch with till, stock, purchases and khata; Business ($79 a month, Rs 6,000 in Pakistan) for two branches with a website, accounting, payroll and your own riders; Business Pro (Rs 10,000 in Pakistan) for four branches. Restaurants in Pakistan: Basic Rs 3,000 for one branch, Standard Rs 6,000 for two and Pro Rs 15,000 for four, a month. With five or more branches, contact us for a price."
             },
             "1": {
               "q": "Can I cancel, or get a refund?",
@@ -654,7 +657,7 @@
             },
             "2": {
               "q": "Which currencies can I pay in?",
-              "a": "Plans are priced and billed in US dollars (USD). We charge no transaction fees — payment-gateway processing fees are set by the gateway, not by us."
+              "a": "In Pakistan, plans are billed in rupees. Elsewhere they are billed in US dollars (USD). We charge no transaction fees — payment-gateway processing fees are set by the gateway, not by us."
             },
             "3": {
               "q": "Is there a contract?",
@@ -705,29 +708,6 @@
     },
     "restaurantPlan": {
       "eyebrow": "Restaurants",
-      "title": "The restaurant plan: we set it up and look after it",
-      "sub": "Everything your restaurant needs, set up at your restaurant by our team, kept running with maintenance and priority support.",
-      "includesTitle": "Included",
-      "includes": {
-        "till": "Counter till with deals and add-ons",
-        "kitchen": "Kitchen screens and Urdu kitchen tickets",
-        "website": "Your own website and order page, no commission",
-        "orderDesk": "Order Desk that rings for every online order",
-        "tables": "Tables, waiter phones and QR ordering",
-        "riders": "Your own riders, with cash per shift",
-        "dashboard": "Owner dashboard and reports",
-        "offline": "Desktop till that works with no internet",
-        "setup": "Full setup at your restaurant and staff training",
-        "support": "Maintenance, updates and priority support"
-      },
-      "first": "First 6 months",
-      "firstNote": "Full setup, maintenance and 6 months of the full system",
-      "renew": "Then every 6 months",
-      "renewNote": "Maintenance and the full system",
-      "monthly": "Or month by month",
-      "monthlyNote": "After the first 6 months",
-      "perMonth": "/ month",
-      "pkNote": "Prices in Pakistani rupees, for one branch. Hardware is not included.",
       "onRequest": "Price on request",
       "onRequestNote": "Tell us about your restaurant and we'll send you a price for setup, maintenance and support.",
       "ctaDemo": "Book a free demo",
@@ -748,7 +728,46 @@
           "text": "Something you need that we don't have yet? We build it for you."
         }
       },
-      "seePricing": "See restaurant pricing"
+      "seePricing": "See restaurant pricing",
+      "title": "Restaurant plans: from one small cafe to four branches",
+      "sub": "Pick the size that fits. Every plan has the till, tables, kitchen tickets, stock and khata, and keeps selling without internet.",
+      "billsNote": "Bills a day are an average for all your branches together. We never stop your till over them; if you stay above the number for two months, we call you about a bigger plan.",
+      "pkNote": "Prices in Pakistani rupees, before tax. Hardware is not included.",
+      "large": "5 or more branches, or more than 800 bills a day",
+      "largeNote": "We look at your branches and how busy they are, and give you one price.",
+      "full": "We set it up and look after it",
+      "fullNote": "For one branch. First 6 months: setup at your restaurant, training, maintenance and the full system. Then {renew} every 6 months, or {monthly} a month."
+    },
+    "planExtras": {
+      "title": "Add to your plan",
+      "sub": "Start small and add what you need, when you need it.",
+      "perMonth": "/ month",
+      "each": "for each",
+      "min": "minimum {n}",
+      "included": "Included in {plans}",
+      "note": "Added to your monthly bill. Stop any time; it works until the end of the period you paid for.",
+      "items": {
+        "website": "Your own website, for a shop",
+        "branch": "Extra branch, for a shop",
+        "till": "Extra till",
+        "login": "Extra staff login",
+        "kitchen-screen": "Extra kitchen screen",
+        "accounting": "Accounting",
+        "payroll": "Attendance and payroll",
+        "riders": "Your own riders",
+        "signage": "Screen for adverts and menus",
+        "cloud-kitchen": "Several restaurant brands from one kitchen",
+        "restaurant-website": "Ordering website, for a restaurant",
+        "field-team": "Field team: salesmen or delivery people"
+      },
+      "units": {
+        "branch": "branch",
+        "till": "till",
+        "staff login": "login",
+        "screen": "screen"
+      },
+      "cap": "You pay for {n} extra in each branch at most; any more are free",
+      "covers": "{price} for up to {people} people"
     }
   },
   "home": {
@@ -839,7 +858,7 @@
     "pricing": {
       "eyebrow": "Pricing",
       "headline": "Prices for shops and restaurants",
-      "sub": "A simple POS for shops from $29 a month. Restaurants get full setup, maintenance and priority support.",
+      "sub": "A POS for shops with stock and khata, from $29 a month (Rs 2,500 in Pakistan). Restaurants have their own plans, from Rs 3,000 a month in Pakistan.",
       "more": "White label or many branches?",
       "moreLink": "Talk to us",
       "all": "See full pricing"

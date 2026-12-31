@@ -674,7 +674,7 @@ export const cornPos: Comparison = {
     {
       heading: "Price",
       paragraphs: [
-        `CORN POS lists Starter and Pro prices per branch per month on its pricing page. ${BRAND_NAME} is a monthly plan from $29; the Business plan covers more than one shop. See both pricing pages for current numbers.`,
+        `CORN POS lists Starter and Pro prices per branch per month on its pricing page. ${BRAND_NAME} is a monthly plan from $29; the Business plan covers two branches. See both pricing pages for current numbers.`,
       ],
     },
   ],

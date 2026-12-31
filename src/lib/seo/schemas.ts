@@ -195,7 +195,10 @@ export function softwareApplicationSchema(
     operatingSystem: "Web, Windows, Android",
     publisher: { "@id": ORG_ID } as any,
     inLanguage: [...routing.locales],
-    offers: (plans?.length ? plans : []).map((plan) => planOffer(plan)) as any,
+    // A plan sold by rupee invoice only has no one dollar price to publish.
+    offers: (plans ?? [])
+      .filter((plan) => plan.card_checkout !== false)
+      .map((plan) => planOffer(plan)) as any,
   };
 }
 

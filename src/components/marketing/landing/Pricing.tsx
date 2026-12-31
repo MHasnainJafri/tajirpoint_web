@@ -9,9 +9,11 @@ import {
   pkrLabel,
   hasPkrPrices,
   planPriceLabel,
+  retailPlans,
   type MarketingPlan,
 } from "@/lib/api/plans";
 import { PlanCards } from "./PlanCards";
+import { PlanExtras } from "./PlanExtras";
 import { PkPriceSwap } from "./PkrPrice";
 import { getPlanLabels } from "./planLabels";
 import { localizePlans } from "@/content/i18n/plans";
@@ -39,7 +41,7 @@ export async function Pricing({
   const t = await getTranslations("landing.pricing");
   const tRetail = await getTranslations("landing.retailPlans");
   const [pricing, labels, locale] = await Promise.all([getPricing(), getPlanLabels(), getLocale()]);
-  const plans = pricing ? localizePlans(pricing.plans, locale) : null;
+  const plans = pricing ? localizePlans(retailPlans(pricing.plans), locale) : null;
 
   return (
     <section id="pricing" className="mt-[clamp(64px,9vw,120px)] scroll-mt-[86px]">
@@ -69,6 +71,7 @@ export async function Pricing({
           <p className="mx-auto mt-5 max-w-[70ch] text-center text-[13px] text-[var(--color-muted)]">
             <PkPriceSwap usd={t("plansNote")} pkr={hasPkrPrices(plans) ? t("plansNotePk") : null} />
           </p>
+          {showCompare && <PlanExtras />}
           {showCompare && hasLimits(plans) && <CompareTable plans={plans} t={t} />}
         </>
       ) : (
@@ -101,6 +104,15 @@ function CompareTable({ plans, t }: { plans: MarketingPlan[]; t: T }) {
       },
     },
     { label: t("compare.shops"), cell: (p) => limitCell(p.limits?.shops, t) },
+    // Only once the backend sends it: "Unlimited" for a missing number is a false claim.
+    ...(plans.some((p) => p.limits?.registers != null)
+      ? [
+          {
+            label: t("compare.registers"),
+            cell: (p: MarketingPlan) => limitCell(p.limits?.registers, t),
+          },
+        ]
+      : []),
     { label: t("compare.users"), cell: (p) => limitCell(p.limits?.users, t) },
     { label: t("compare.products"), cell: (p) => limitCell(p.limits?.products, t) },
     { label: t("compare.ordersPerDay"), cell: (p) => limitCell(p.limits?.orders_per_day, t) },

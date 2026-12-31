@@ -2,7 +2,7 @@ import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PlanCards } from "@/components/marketing/landing/PlanCards";
 import { getPlanLabels } from "@/components/marketing/landing/planLabels";
-import { getPlans } from "@/lib/api/plans";
+import { getPlans, retailPlans } from "@/lib/api/plans";
 import { localizePlans } from "@/content/i18n/plans";
 import { businessUi } from "@/content/i18n/businesses";
 import { siteConfig } from "@/lib/config/site";
@@ -36,7 +36,7 @@ export async function PlanTeaser({ id = "plans", locale }: { id?: string; locale
       </div>
       {plans ? (
         <PlanCards
-          plans={localizePlans(plans, pageLocale)}
+          plans={localizePlans(retailPlans(plans), pageLocale)}
           labels={labels}
           signupUrl={siteConfig.signupUrl}
           compact

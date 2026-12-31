@@ -53,7 +53,7 @@ export const TP = {
   },
   multiBranch: {
     mark: "partial",
-    text: "More than one shop on the Business plan, with stock moves between them.",
+    text: "Two branches on the Business plan and more as an extra, with stock moves between them.",
     href: "/pricing",
   },
   staff: {

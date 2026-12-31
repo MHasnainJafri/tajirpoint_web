@@ -178,14 +178,17 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
       <LegalSection {...S.billing}>
         <ul>
           <li>
-            Our current plans are a 14-day free trial, then Shop, Business and Enterprise. Plan
-            names, prices and limits are shown on the <Link href="/pricing">pricing page</Link>.
+            Our current plans are a 14-day free trial, then Shop, Business and Business Pro for
+            shops, Restaurant Basic, Standard and Pro for businesses that prepare food to order, and
+            Enterprise for five or more branches. Extras such as a website, another branch or
+            another till can be added to a plan and are billed with it. Plan names, prices and
+            limits are shown on the <Link href="/pricing">pricing page</Link>.
           </li>
           <li>
-            Shop and Business are paid plans, billed monthly or annually in advance, in US dollars.
-            Invoices in Pakistani rupees (payable by bank transfer, JazzCash or Easypaisa) are
-            available on request. Enterprise is priced by custom quote and may be covered by a
-            separate written agreement.
+            All of these except the trial are paid plans, billed monthly or annually in advance, in
+            US dollars. Businesses in Pakistan can be invoiced in Pakistani rupees (payable by bank
+            transfer, JazzCash or Easypaisa). Enterprise is priced by custom quote and may be
+            covered by a separate written agreement.
           </li>
           <li>
             Online card payments for {legal.product} subscriptions are processed by Lemon Squeezy,

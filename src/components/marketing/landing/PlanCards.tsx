@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { Stroke, Tick } from "./Stroke";
 import { PlanBilling } from "./PlanBilling";
-import { PkPriceSwap } from "./PkrPrice";
+import { PkPriceSwap, RegionPrice } from "./PkrPrice";
 import {
   annualAmount,
   annualMonthsSaved,
@@ -10,6 +10,7 @@ import {
   isFreePlan,
   planPriceLabel,
   pkrLabel,
+  regionalLabels,
   type MarketingPlan,
 } from "@/lib/api/plans";
 
@@ -25,6 +26,9 @@ export interface PlanCardLabels {
   billingLabel: string;
   /** Shown after "Free" when the API sends no `price_display` (older backend). */
   freePeriod: string;
+  /** Abroad, for a plan no card can buy yet, where we have set no price. */
+  onRequest: string;
+  contactUs: string;
 }
 
 /**
@@ -103,6 +107,8 @@ function PlanCard({
   const contactSales = isContactSalesPlan(plan);
   const yearlyAmount = annualAmount(plan);
   const saved = yearlyAmount !== null ? annualMonthsSaved(plan) : 0;
+  // Sold by rupee invoice only: abroad we show the country's price and talk.
+  const quoted = regionalLabels(plan);
 
   const price = planPriceLabel(plan);
   // Older backends send "Free" with no period; the free plan is time-limited
@@ -135,6 +141,42 @@ function PlanCard({
         ? "text-[clamp(24px,2.6vw,30px)]"
         : "text-[clamp(30px,3.4vw,42px)]"
     }`;
+
+  const signup = (
+    <a
+      href={signupUrl}
+      {...trackData}
+      className={
+        dark
+          ? "relative inline-flex items-center justify-center gap-[10px] self-start rounded-full bg-[var(--color-mint)] py-3 ps-6 pe-3 text-[14px] font-bold text-[#0A0A0A] transition-transform duration-200 hover:-translate-y-[2px]"
+          : "relative inline-flex items-center justify-center gap-[10px] self-start rounded-full bg-[#0A0A0A] py-3 ps-6 pe-3 text-[14px] font-bold text-white transition-transform duration-200 hover:-translate-y-[2px]"
+      }
+    >
+      <bdi>{plan.cta}</bdi>
+      <span
+        className={`grid h-[26px] w-[26px] place-items-center rounded-full ${
+          dark ? "bg-[#0A0A0A] text-[var(--color-mint)]" : "bg-white text-[#0A0A0A]"
+        }`}
+      >
+        <Stroke name="arrowRight" size={14} width={2.2} />
+      </span>
+    </a>
+  );
+  const talk = (text: string) => (
+    <Link
+      href="/book-demo"
+      {...trackData}
+      data-contact-sales="1"
+      className={`relative inline-flex items-center justify-center gap-2 self-start rounded-full border px-5 py-3 text-[13.5px] font-semibold transition-colors duration-200 ${
+        dark
+          ? "border-white/30 hover:bg-white/10"
+          : "border-[var(--color-line-3)] hover:bg-[var(--color-surface)]"
+      }`}
+    >
+      <Stroke name="calendar" size={16} />
+      <bdi>{text}</bdi>
+    </Link>
+  );
 
   return (
     <div
@@ -172,12 +214,22 @@ function PlanCard({
           <PkPriceSwap
             force={pk}
             usd={
-              <>
-                <span className={priceCls(price)}>
-                  <bdi>{price}</bdi>
-                </span>
-                {period && <span className={periodCls}>{period}</span>}
-              </>
+              quoted ? (
+                <RegionPrice
+                  prices={quoted}
+                  period={labels.perMonth}
+                  fallback={labels.onRequest}
+                  className={priceCls("")}
+                  periodClassName={periodCls}
+                />
+              ) : (
+                <>
+                  <span className={priceCls(price)}>
+                    <bdi>{price}</bdi>
+                  </span>
+                  {period && <span className={periodCls}>{period}</span>}
+                </>
+              )
             }
             pkr={
               pkrMonthly && (
@@ -199,12 +251,23 @@ function PlanCard({
             <PkPriceSwap
               force={pk}
               usd={
-                <>
-                  <span className={priceCls("")}>
-                    {formatMoney(yearlyAmount, plan.currency_code)}
-                  </span>
-                  <span className={periodCls}>{labels.perYear}</span>
-                </>
+                quoted ? (
+                  // Quoted plans have a monthly price abroad, no yearly one.
+                  <RegionPrice
+                    prices={quoted}
+                    period={labels.perMonth}
+                    fallback={labels.onRequest}
+                    className={priceCls("")}
+                    periodClassName={periodCls}
+                  />
+                ) : (
+                  <>
+                    <span className={priceCls("")}>
+                      {formatMoney(yearlyAmount, plan.currency_code)}
+                    </span>
+                    <span className={periodCls}>{labels.perYear}</span>
+                  </>
+                )
               }
               pkr={
                 pkrAnnual && (
@@ -228,34 +291,12 @@ function PlanCard({
         )}
       </div>
 
-      {!contactSales ? (
-        <a
-          href={signupUrl}
-          {...trackData}
-          className={
-            dark
-              ? "relative inline-flex items-center justify-center gap-[10px] self-start rounded-full bg-[var(--color-mint)] py-3 ps-6 pe-3 text-[14px] font-bold text-[#0A0A0A] transition-transform duration-200 hover:-translate-y-[2px]"
-              : "relative inline-flex items-center justify-center gap-[10px] self-start rounded-full bg-[#0A0A0A] py-3 ps-6 pe-3 text-[14px] font-bold text-white transition-transform duration-200 hover:-translate-y-[2px]"
-          }
-        >
-          <bdi>{plan.cta}</bdi>
-          <span
-            className={`grid h-[26px] w-[26px] place-items-center rounded-full ${
-              dark ? "bg-[#0A0A0A] text-[var(--color-mint)]" : "bg-white text-[#0A0A0A]"
-            }`}
-          >
-            <Stroke name="arrowRight" size={14} width={2.2} />
-          </span>
-        </a>
+      {quoted ? (
+        <PkPriceSwap force={pk} pkr={signup} usd={talk(labels.contactUs)} />
+      ) : contactSales ? (
+        talk(plan.cta)
       ) : (
-        <Link
-          href="/book-demo"
-          {...trackData}
-          className="relative inline-flex items-center justify-center gap-2 self-start rounded-full border border-[var(--color-line-3)] px-5 py-3 text-[13.5px] font-semibold transition-colors duration-200 hover:bg-[var(--color-surface)]"
-        >
-          <Stroke name="calendar" size={16} />
-          <bdi>{plan.cta}</bdi>
-        </Link>
+        signup
       )}
 
       <ul className="relative flex flex-col gap-[9px] pt-1 text-[13.5px]">

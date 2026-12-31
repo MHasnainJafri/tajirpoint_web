@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { isPakistanVisitor, readVisitorHints } from "@/lib/marketing/pk-visitor";
+import {
+  isPakistanVisitor,
+  priceRegion,
+  readVisitorHints,
+  type PriceRegion,
+} from "@/lib/marketing/pk-visitor";
 import { brand } from "@/lib/config/brand";
 
 /**
@@ -51,6 +56,41 @@ export function PkrPrice({
       </bdi>
       {period ? <> {period}</> : null}
     </span>
+  );
+}
+
+/**
+ * The dollar price for the visitor's country, for a plan we quote abroad, and
+ * *fallback* ("Price on request") where no price is set or while the page loads.
+ */
+export function RegionPrice({
+  prices,
+  period,
+  fallback,
+  className = "",
+  periodClassName = "",
+}: {
+  prices: Record<PriceRegion, string | null>;
+  period: string;
+  fallback: string;
+  className?: string;
+  periodClassName?: string;
+}) {
+  const [region, setRegion] = useState<PriceRegion | null>(null);
+  useEffect(() => {
+    // Same one-time read after hydration as usePakistanVisitor.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setRegion(priceRegion(readVisitorHints()));
+  }, []);
+  const price = region ? prices[region] : null;
+  if (!price) return <span className="text-[22px] font-extrabold leading-tight">{fallback}</span>;
+  return (
+    <>
+      <bdi dir="ltr" className={className}>
+        {price}
+      </bdi>
+      <span className={periodClassName}>{period}</span>
+    </>
   );
 }
 

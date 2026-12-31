@@ -219,7 +219,7 @@ const guide: Guide = {
               BRAND_NAME,
               "POS with khata, stock, accounting and delivery (our own product)",
               "Restaurants first; also shops, grocery, pharmacy and distributors",
-              "Shop $29 a month; Business $79 a month (USD); 14-day free trial",
+              "Shops Rs 2,500, 6,000 or 10,000 a month; restaurants Rs 3,000, 6,000 or 15,000; website from Rs 1,500 extra on the smaller plans; 14-day free trial",
             ],
           ],
         },
@@ -597,7 +597,7 @@ const guide: Guide = {
         },
         {
           type: "p",
-          text: "Prices are in US dollars (checked 19 Dec 2026). Shop is $29 a month ($290 a year) and Business is $79 a month ($790 a year); the restaurant suite and kitchen display are in Business. You can try everything in Business free for 14 days, with no card to start. See [pricing](/pricing) for the current plans.",
+          text: "In Pakistan, Shop is Rs 2,500 a month (Rs 25,000 a year) with till, stock, purchases and khata. Business is Rs 6,000 a month with a second branch, a website, accounting and payroll. Business Pro is Rs 10,000 for four branches. Restaurants pay Rs 3,000 for one small branch with tables and kitchen tickets, Rs 6,000 for up to two branches with the waiter app and kitchen screens, and Rs 15,000 for up to four branches with an ordering website and accounting. A Shop customer can add a website for Rs 1,500 a month, a smaller restaurant for Rs 2,000. You can try everything in Business free for 14 days, with no card to start. See [pricing](/pricing) for the current plans.",
         },
         {
           type: "p",
@@ -617,7 +617,7 @@ const guide: Guide = {
     },
     {
       q: "Is there a free POS software in Pakistan?",
-      a: `Loyverse lists its core POS as free, with paid add-ons. Odoo lists a free plan for one app. Moneypex and Mint POS offer 7-day free trials, and HysabOne a 14-day one. ${BRAND_NAME} has a 14-day free trial with no card, then paid plans from $29 a month. Check the limits of any free option before you rely on it.`,
+      a: `Loyverse lists its core POS as free, with paid add-ons. Odoo lists a free plan for one app. Moneypex and Mint POS offer 7-day free trials, and HysabOne a 14-day one. ${BRAND_NAME} has a 14-day free trial with no card, then paid plans from Rs 2,500 a month. Check the limits of any free option before you rely on it.`,
     },
     {
       q: "How much does POS software cost in Pakistan?",

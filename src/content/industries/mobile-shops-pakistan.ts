@@ -168,7 +168,7 @@ const page: IndustryPage = {
       id: "plans",
       heading: "Which plan a mobile shop needs",
       paragraphs: [
-        "Entering stock with IMEIs (goods receipts) and running more than one branch are on the Business plan. We will tell you honestly which plan fits during the demo.",
+        "The Shop plan covers one shop, including entering stock with IMEIs (goods receipts). A second branch, a website and accounting come with the Business plan. We will tell you honestly which plan fits during the demo.",
       ],
     },
   ],

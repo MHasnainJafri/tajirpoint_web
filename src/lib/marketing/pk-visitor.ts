@@ -19,8 +19,40 @@ export function isPakistanVisitor(hints: VisitorHints): boolean {
   if (hints.timeZone === "Asia/Karachi") return true;
   return (hints.languages ?? []).some((tag) => {
     const lower = tag.toLowerCase().replace("_", "-");
-    return lower === "ur" || lower.startsWith("ur-") || lower === "en-pk" || lower.startsWith("en-pk-");
+    return (
+      lower === "ur" || lower.startsWith("ur-") || lower === "en-pk" || lower.startsWith("en-pk-")
+    );
   });
+}
+
+/** The groups of countries the restaurant plans are priced for (30 Dec 2026). */
+export type PriceRegion = "low" | "gulf" | "high";
+
+const REGION_ZONES: Record<PriceRegion, readonly string[]> = {
+  low: ["Africa/Cairo"],
+  // Not Saudi Arabia: we cannot sell there until our e-invoicing link works.
+  gulf: ["Asia/Dubai", "Asia/Kuwait", "Asia/Qatar", "Asia/Bahrain", "Asia/Muscat"],
+  high: [
+    "Europe/London",
+    "Europe/Belfast",
+    "America/New_York",
+    "America/Detroit",
+    "America/Chicago",
+    "America/Denver",
+    "America/Phoenix",
+    "America/Los_Angeles",
+    "America/Anchorage",
+    "Pacific/Honolulu",
+  ],
+};
+
+/** The visitor's price group from the time zone, or null: then we quote. */
+export function priceRegion(hints: VisitorHints): PriceRegion | null {
+  const zone = hints.timeZone ?? "";
+  const found = (Object.keys(REGION_ZONES) as PriceRegion[]).find((r) =>
+    REGION_ZONES[r].includes(zone)
+  );
+  return found ?? null;
 }
 
 /** The current browser's hints. Call only on the client (inside an effect). */

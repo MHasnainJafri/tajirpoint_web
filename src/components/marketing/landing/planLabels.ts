@@ -14,5 +14,7 @@ export async function getPlanLabels(): Promise<PlanCardLabels> {
     notIncluded: t("notIncluded"),
     billingLabel: t("billingLabel"),
     freePeriod: t("freePeriod"),
+    onRequest: t("onRequest"),
+    contactUs: t("contactUs"),
   };
 }

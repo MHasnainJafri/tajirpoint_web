@@ -278,7 +278,7 @@ export const MIGRATION = {
 export const COMMON_FAQS: Faq[] = [
   {
     q: `How much does ${BRAND_NAME} cost?`,
-    a: "For shops and retail, Shop is $29 a month for one shop and Business is $79 a month for several branches, billed in USD; you can cancel any time. Restaurants have their own plan with full setup at the restaurant, maintenance and priority support: see the restaurant plan on our pricing page. We move your data for free.",
+    a: "For shops and retail, Shop is $29 a month for one shop (Rs 2,500 in Pakistan) and Business is $79 a month for two branches with a website, accounting and payroll (Rs 6,000 in Pakistan); you can cancel any time. Restaurants have their own three plans by size, from Rs 3,000 a month in Pakistan: see the restaurant plans on our pricing page. We move your data for free.",
   },
   {
     q: "Can you move my data from my old POS?",
@@ -847,7 +847,7 @@ const cloudKitchens: Business = {
   faqs: [
     {
       q: "Is the multi-brand setup included in the free trial?",
-      a: "Yes. The 14-day free trial includes everything. After it, the online order pages come with the Business plan, which allows up to 5 branches. Ask us which plan fits your brands.",
+      a: "Yes. The 14-day free trial includes everything. After it, the online order page is included in Restaurant Pro and an extra on Basic and Standard, and running several brands from one kitchen is an extra on every restaurant plan. Ask us which plan fits your brands.",
     },
   ],
   cta: {

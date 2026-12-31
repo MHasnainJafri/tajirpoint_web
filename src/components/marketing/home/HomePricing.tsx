@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PlanCards } from "@/components/marketing/landing/PlanCards";
 import { getPlanLabels } from "@/components/marketing/landing/planLabels";
-import { getPricing } from "@/lib/api/plans";
+import { getPricing, retailPlans } from "@/lib/api/plans";
 import { localizePlans } from "@/content/i18n/plans";
 import { isPageShown } from "@/lib/config/pages";
 import { siteConfig } from "@/lib/config/site";
@@ -23,7 +23,7 @@ export async function HomePricing() {
     getLocale(),
     getPricing(),
   ]);
-  const plans = pricing ? localizePlans(pricing.plans, locale) : null;
+  const plans = pricing ? localizePlans(retailPlans(pricing.plans), locale) : null;
   const talkHref = isPageShown("/white-label") ? "/white-label#enquiry" : "/book-demo";
 
   return (

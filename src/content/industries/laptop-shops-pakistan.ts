@@ -189,7 +189,7 @@ const page: IndustryPage = {
       id: "plans",
       heading: "Which plan a laptop shop needs",
       paragraphs: [
-        "Buying stock with serial numbers (goods receipts) and running more than one branch are on the Business plan. A shop that only sells, with stock entered another way, can start smaller. We will tell you honestly which plan fits during the demo.",
+        "The Shop plan covers one shop, including buying stock with serial numbers (goods receipts). A second branch, a website and accounting come with the Business plan. We will tell you honestly which plan fits during the demo.",
       ],
     },
   ],
