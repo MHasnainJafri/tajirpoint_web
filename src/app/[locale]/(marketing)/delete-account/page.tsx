@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { MintButton, PillBadge } from "@/components/design/primitives";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { BRAND_EMAIL, BRAND_NAME } from "@/lib/config/brand";
+import { brand, BRAND_APP_HOST, BRAND_EMAIL, BRAND_NAME } from "@/lib/config/brand";
 
 export async function generateMetadata({
   params,
@@ -13,7 +13,7 @@ export async function generateMetadata({
   const { locale } = await params;
   return buildMetadata({
     title: "Delete Your Account",
-    description: `How to delete your ${BRAND_NAME} account and data from the POS, Business, Order Desk, Rider and Store apps: the steps, what is deleted, what is kept and when.`,
+    description: `How to delete your ${BRAND_NAME} account and data from any of our apps, in the app or by email: the steps, what is deleted, what is kept and when.`,
     path: "/delete-account",
     locale,
   });
@@ -23,14 +23,43 @@ const DELETION_EMAIL = `${BRAND_EMAIL}`;
 const DELETION_SUBJECT = "Delete my account";
 const MAILTO = `mailto:${DELETION_EMAIL}?subject=${encodeURIComponent(DELETION_SUBJECT)}`;
 
-/** Names as they appear on the Google Play listings. */
-const APPS = [
-  { name: `${BRAND_NAME} POS`, who: "Shop owners and staff" },
-  { name: `${BRAND_NAME} Business`, who: "Shop owners and managers" },
-  { name: `${BRAND_NAME} Order Desk`, who: "Shop staff taking orders (“Order Desk”)" },
-  { name: `${BRAND_NAME} Rider`, who: "Delivery riders" },
-  { name: `${BRAND_NAME} Store`, who: "Customers ordering from a shop" },
-];
+/** `ownOnly`: true of our own apps; another brand's build leaves it out. */
+const shown = <T extends { ownOnly?: boolean }>(items: T[]) =>
+  items.filter((item) => brand.isOwnBrand || !item.ownOnly);
+
+const POS_APP = `${brand.playName} POS`;
+const RIDER_APP = `${brand.playName} Rider`;
+const STORE_APP = `${brand.playName} Store`;
+const GO_APP = `${BRAND_NAME} Go`;
+
+/**
+ * Names exactly as on the Google Play listings: Google checks that this page
+ * names every app. Add a new app here before it goes public.
+ */
+const APPS = shown([
+  { name: POS_APP, who: "Shop owners and staff" },
+  { name: `${brand.playName} Business`, who: "Shop owners and managers" },
+  { name: `${brand.playName} Order Desk`, who: "Shop staff taking orders (“Order Desk”)" },
+  { name: `${brand.playName} Waiter`, who: "Waiters taking orders at the table", ownOnly: true },
+  { name: `${brand.playName} Kitchen`, who: "Kitchen staff preparing the orders", ownOnly: true },
+  { name: `${brand.playName} Packer`, who: "Staff packing the orders", ownOnly: true },
+  {
+    name: `${brand.playName} Order Board`,
+    who: "Shops showing order numbers to customers on a screen",
+    ownOnly: true,
+  },
+  { name: RIDER_APP, who: "Delivery riders" },
+  { name: STORE_APP, who: "Customers ordering from a shop" },
+  { name: GO_APP, who: "Owners of small shops and their staff", ownOnly: true },
+]);
+
+/** Where each app keeps it. The words are the app's own menu names. */
+const IN_APP: { name: string; steps: string[]; ownOnly?: boolean }[] = shown([
+  { name: POS_APP, steps: ["Settings", "Delete account"], ownOnly: true },
+  { name: RIDER_APP, steps: ["Me", "My profile", "Delete my account"], ownOnly: true },
+  { name: STORE_APP, steps: ["Account", "Delete my account"] },
+  { name: GO_APP, steps: ["Settings", "Delete account"], ownOnly: true },
+]);
 
 export default async function DeleteAccountPage({
   params,
@@ -76,9 +105,33 @@ export default async function DeleteAccountPage({
                 </li>
               ))}
             </ul>
+            {brand.isOwnBrand && (
+              <p>
+                The names are written as on Google Play, where our developer name is{" "}
+                <strong>{BRAND_NAME}</strong>.
+              </p>
+            )}
           </LegalSection>
 
-          <LegalSection title="How to request deletion">
+          <LegalSection title="Delete it yourself in the app">
+            <p>
+              Open the menu shown here, read what will be deleted, then confirm. You do not need to
+              write to us.
+            </p>
+            <ul>
+              {IN_APP.map((app) => (
+                <li key={app.name}>
+                  <strong>{app.name}</strong> — {app.steps.join(" → ")}
+                </li>
+              ))}
+            </ul>
+            <p>
+              Our other apps have no sign-up of their own, so they have no delete button. For those,
+              email us as described below.
+            </p>
+          </LegalSection>
+
+          <LegalSection title="How to request deletion by email">
             <ol>
               <li>
                 Email <a href={MAILTO}>{DELETION_EMAIL}</a> from the email address registered on
@@ -98,13 +151,21 @@ export default async function DeleteAccountPage({
             </ol>
             <p>
               <strong>Staff and rider accounts</strong>
-              {` can also ask their shop owner to remove them. The owner can do this in the ${BRAND_NAME} POS app under`}{" "}
-              <strong>Settings → Users</strong>. To delete your personal data as well, email us as
-              described above.
+              {` can also ask their shop owner to remove them. The owner can do this in the ${POS_APP} app, or on a computer at ${BRAND_APP_HOST}, under`}{" "}
+              <strong>Settings → Staff &amp; access → Staff roles &amp; permissions</strong>. To
+              delete your personal data as well, email us as described above.
             </p>
+            {brand.isOwnBrand && (
+              <p>
+                <strong>{`Staff who joined ${GO_APP} with a code from the shop`}</strong> have no
+                email or password with us. Ask the shop owner to remove you, or write to{" "}
+                <a href={MAILTO}>{DELETION_EMAIL}</a>
+                {" from any email address with your name and the shop’s name."}
+              </p>
+            )}
             <p>
               <strong>Customers of a shop</strong>
-              {` (${BRAND_NAME} Store app) can delete their account themselves, straight away: open `}
+              {` (${STORE_APP} app) can delete their account themselves, straight away: open `}
               <strong>Account</strong> in the app and choose <strong>Delete my account</strong>,
               then confirm. On the shop&rsquo;s online order page it is the same:{" "}
               <strong>Your account</strong>, then <strong>Delete my account</strong>. Each shop also

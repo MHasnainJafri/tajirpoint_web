@@ -221,7 +221,7 @@ const PAGES: Page[] = [
   { path: "/terms", priority: 0.3, changeFrequency: "yearly", updated: "2026-10-11" },
   { path: "/cookies", priority: 0.2, changeFrequency: "yearly", updated: "2026-10-12" },
   { path: "/refund-policy", priority: 0.2, changeFrequency: "yearly", updated: "2026-10-11" },
-  { path: "/delete-account", priority: 0.2, changeFrequency: "yearly", updated: "2026-10-15" },
+  { path: "/delete-account", priority: 0.2, changeFrequency: "yearly", updated: "2026-12-31" },
 ];
 
 /** One page per add-on in the backend catalogue (snapshot if the API is down). */

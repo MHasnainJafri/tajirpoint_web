@@ -162,6 +162,9 @@ const env = {
 const OURS = {
   name: "Tajir Point",
   alternateNames: ["TajirPoint", "Tajir Point POS", "TajirPoint POS"],
+  // How our app names start on Google Play ("TajirPoint Waiter"): one word
+  // there, while the developer name is "Tajir Point" (read 31 Dec 2026).
+  playName: "TajirPoint",
   description:
     "Point of sale, inventory, customer credit and accounting for stores, restaurants and distributors. Multi-currency support on web, desktop and Android.",
   tagline: "Run your shop. Everywhere.",
@@ -204,6 +207,7 @@ function clientDefaults(brandName: string): typeof OURS {
   return {
     name: brandName,
     alternateNames: [],
+    playName: brandName,
     description: brandName,
     tagline: brandName,
     website: site,
@@ -281,6 +285,8 @@ export const brand = {
   name,
   /** Other spellings for structured data ("Tajir Point"). */
   alternateNames: env.altNames ? list(env.altNames, "|") : D.alternateNames,
+  /** The brand as its app names are written on Google Play ("TajirPoint" POS). */
+  playName: D.playName,
   description: env.description ?? D.description,
   tagline: env.tagline ?? D.tagline,
 
