@@ -31,6 +31,7 @@ const POS_APP = `${brand.playName} POS`;
 const RIDER_APP = `${brand.playName} Rider`;
 const STORE_APP = `${brand.playName} Store`;
 const GO_APP = `${BRAND_NAME} Go`;
+const DISTRIBUTION_APP = `${BRAND_NAME} Distribution`;
 
 /**
  * Names exactly as on the Google Play listings: Google checks that this page
@@ -51,6 +52,11 @@ const APPS = shown([
   { name: RIDER_APP, who: "Delivery riders" },
   { name: STORE_APP, who: "Customers ordering from a shop" },
   { name: GO_APP, who: "Owners of small shops and their staff", ownOnly: true },
+  {
+    name: DISTRIBUTION_APP,
+    who: "Businesses that deliver on routes, their office and delivery people",
+    ownOnly: true,
+  },
 ]);
 
 /** Where each app keeps it. The words are the app's own menu names. */
@@ -59,6 +65,7 @@ const IN_APP: { name: string; steps: string[]; ownOnly?: boolean }[] = shown([
   { name: RIDER_APP, steps: ["Me", "My profile", "Delete my account"], ownOnly: true },
   { name: STORE_APP, steps: ["Account", "Delete my account"] },
   { name: GO_APP, steps: ["Settings", "Delete account"], ownOnly: true },
+  { name: DISTRIBUTION_APP, steps: ["Menu", "Settings", "Delete account"], ownOnly: true },
 ]);
 
 export default async function DeleteAccountPage({

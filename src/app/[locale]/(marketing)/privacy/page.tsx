@@ -11,7 +11,7 @@ import {
 } from "@/components/legal/LegalPage";
 import { legal } from "@/lib/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { BRAND_HOST, BRAND_NAME } from "@/lib/config/brand";
+import { brand, BRAND_HOST, BRAND_NAME } from "@/lib/config/brand";
 
 export async function generateMetadata({
   params,
@@ -58,6 +58,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   return (
     <LegalPage
       title="Privacy Policy"
+      // Only this page changed; the other legal pages keep the shared date.
+      badge={brand.isOwnBrand ? "Last updated: 1 January 2027" : undefined}
       toc={Object.values(S)}
       intro={
         <p>
@@ -79,8 +81,9 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             — plus, on our website, which ad or link brought you to us.
           </li>
           <li>
-            Location is only used in the rider app while a rider is on shift, and on order pages if
-            a customer chooses to share it for delivery.
+            {brand.isOwnBrand
+              ? "Location is only used in our delivery apps while a rider is on shift or a delivery person is on a trip, for an address a user marks on the map, and on order pages if a customer chooses to share it for delivery."
+              : "Location is only used in the rider app while a rider is on shift, and on order pages if a customer chooses to share it for delivery."}
           </li>
           <li>
             You can export your data any time and ask us to delete it. Email{" "}
@@ -157,8 +160,9 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         </p>
         <h3>Location data</h3>
         <p>
-          Only in the rider/delivery app while a rider is on shift, and on order pages when a
-          customer chooses to share their location for delivery. See section 6.
+          {brand.isOwnBrand
+            ? "Only in our delivery apps while a rider is on shift or a delivery person is on a trip, when a user marks an address on the map, and on order pages when a customer chooses to share their location for delivery. See section 6."
+            : "Only in the rider/delivery app while a rider is on shift, and on order pages when a customer chooses to share their location for delivery. See section 6."}
         </p>
         <h3>Communications</h3>
         <p>Support emails, WhatsApp messages and other messages you send us, and our replies.</p>
@@ -206,6 +210,16 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             on shift, so the merchant can assign and track deliveries. It is not collected when the
             rider is off shift.
           </li>
+          {brand.isOwnBrand && (
+            <li>
+              <strong>{`Delivery people who use ${BRAND_NAME} Distribution:`}</strong> if their
+              business has location sharing on, the app asks them first. If they agree, it collects
+              the device’s location during their trip or round and sends it to their business, also
+              when the app is closed or not in use. It stops when they end the trip or hand in the
+              round, and a notice shows on the phone while it is on. They can say no and still
+              deliver.
+            </li>
+          )}
           <li>
             <strong>Customers ordering online:</strong> an order page may ask for your location to
             help with delivery. Sharing it is your choice.
