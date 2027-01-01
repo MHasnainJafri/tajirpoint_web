@@ -187,7 +187,10 @@ export default async function DeleteAccountPage({
               <li>Devices and sessions you are signed in on.</li>
               <li>Push notification tokens.</li>
               <li>
-                <strong>Riders:</strong> location history and uploaded documents.
+                <strong>Riders:</strong>{" "}
+                {brand.isOwnBrand
+                  ? "vehicle details, ID and licence numbers, uploaded documents and location history."
+                  : "location history and uploaded documents."}
               </li>
               <li>
                 <strong>Customers:</strong> saved delivery addresses, loyalty points and wallet

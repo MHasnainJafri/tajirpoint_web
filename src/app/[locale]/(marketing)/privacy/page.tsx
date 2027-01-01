@@ -141,6 +141,18 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           Name, email address, phone number, business name and type, city and country, and the
           logins and roles of staff users you create.
         </p>
+        {brand.isOwnBrand && (
+          <>
+            <h3>Rider data</h3>
+            <p>
+              If you use the rider app: your vehicle type and number plate, and your national ID
+              number and driving licence number if you or the shop enter them. If the shop asks for
+              documents, the files you upload, such as a photo of you, your ID card or passport,
+              your driving licence or your insurance. We also keep the deliveries you made, the cash
+              you collected, and the photos or signatures you take at the door as proof of delivery.
+            </p>
+          </>
+        )}
         <h3>Billing data</h3>
         <p>
           Card payments for subscriptions are handled by Lemon Squeezy. We see your plan, the
@@ -206,9 +218,10 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       <LegalSection {...S.location}>
         <ul>
           <li>
-            <strong>Riders:</strong> the rider app collects the device’s location while the rider is
-            on shift, so the merchant can assign and track deliveries. It is not collected when the
-            rider is off shift.
+            <strong>Riders:</strong>{" "}
+            {brand.isOwnBrand
+              ? "while a rider is online, the rider app collects the phone’s location, also when the app is closed or not in use. The app says so before it asks. The shop sees where the rider is, so it can give out and follow deliveries. During a delivery, the customer of that order also sees the rider’s first name, vehicle type, the last digits of the phone number and place on the map. This ends when the order is delivered. The app stops collecting location when the rider goes offline."
+              : "the rider app collects the device’s location while the rider is on shift, so the merchant can assign and track deliveries. It is not collected when the rider is off shift."}
           </li>
           {brand.isOwnBrand && (
             <li>
@@ -368,6 +381,19 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             reasonable period afterwards. After an account is closed we delete or anonymise personal
             data — our target is within 90 days — except what we must keep by law.
           </li>
+          {brand.isOwnBrand && (
+            <>
+              <li>
+                <strong>Riders’ location history:</strong> up to 90 days. Then it is deleted
+                automatically.
+              </li>
+              <li>
+                <strong>Riders who delete their account:</strong> ID and licence numbers, vehicle
+                details, documents and location history are deleted with the account, within 30
+                days. The shop keeps its delivery and cash records.
+              </li>
+            </>
+          )}
           <li>
             <strong>Demo and contact requests:</strong> up to 24 months, unless the person becomes a
             customer.
