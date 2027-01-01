@@ -220,7 +220,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           <li>
             <strong>Riders:</strong>{" "}
             {brand.isOwnBrand
-              ? "while a rider is online, the rider app collects the phone’s location, also when the app is closed or not in use. The app says so before it asks. The shop sees where the rider is, so it can give out and follow deliveries. During a delivery, the customer of that order also sees the rider’s first name, vehicle type, the last digits of the phone number and place on the map. This ends when the order is delivered. The app stops collecting location when the rider goes offline."
+              ? "while a rider is online, the rider app collects the phone’s location, also when the app is closed or not in use. The app says so before it asks. The shop sees where the rider is, so it can give out and follow deliveries. The customer of an order also sees the rider’s first name, vehicle type and the last digits of the phone number, and, from pick-up until the order is delivered, the rider’s place on the map. The app stops collecting location when the rider goes offline."
               : "the rider app collects the device’s location while the rider is on shift, so the merchant can assign and track deliveries. It is not collected when the rider is off shift."}
           </li>
           {brand.isOwnBrand && (
